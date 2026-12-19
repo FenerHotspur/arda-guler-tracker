@@ -24,7 +24,11 @@
     "Tribuna.com (Dec 5, 2026) — Real Madrid teammates referee voice video",
     "Turkish-Football (Apr 16, 2026) — Erling Haaland Instagram repost",
     "DolphinRadar (Dec 8, 2026) — @ardaguler follower snapshot",
-    "Goal.com (Nov 18, 2026) — Contract extension Instagram post"
+    "Goal.com (Nov 18, 2026) — Contract extension Instagram post",
+    "Total Football Analysis — Real Madrid & Fenerbahçe scout reports",
+    "Fanatik EN (Aug 6, 2025) — Arda Güler physical transformation",
+    "The Spanish Football Desk (Oct 2026) — La Liga tactical coverage",
+    "Real France (Sep 26, 2026) — Post-Kroos/Modrić era coverage"
   ],
   "competitions_2026_27": {
     "la_liga": {
@@ -628,5 +632,120 @@
       "source": "DolphinRadar",
       "url": "https://www.dolphinradar.com/instagram/ardaguler"
     }
-  ]
+  ],
+  "x_community": {
+    "note": "Listed in no particular order (unranked). Curated from verified public football coverage and community submission; X does not publish an official fan loyalty ranking.",
+    "accounts": [
+      {
+        "handle": "@Gilld",
+        "url": "https://x.com/Gilld",
+        "focus": "Community-nominated Arda Güler & Real Madrid watcher; quoted by Real France and Fanatik EN."
+      },
+      {
+        "handle": "@MadridXtra",
+        "url": "https://x.com/MadridXtra",
+        "focus": "Fast Real Madrid news, match stats, and Arda Güler creative-leader updates."
+      },
+      {
+        "handle": "@xaosland",
+        "url": "https://x.com/xaosland",
+        "focus": "Multilingual Real Madrid & Arda Güler matchday commentary."
+      },
+      {
+        "handle": "@nur8992nur",
+        "url": "https://x.com/nur8992nur",
+        "focus": "Passionate Turkish-language Arda Güler & Hala Madrid coverage."
+      },
+      {
+        "handle": "@10ArdagulerFan",
+        "url": "https://x.com/10ArdagulerFan",
+        "focus": "Independent dedicated Arda Güler fan & transfer-news account."
+      }
+    ]
+  },
+  "best_articles": [
+    {
+      "title": "Arda Güler Scout Report At Real Madrid 2025/2026",
+      "outlet": "Total Football Analysis",
+      "date": "2025-10-31",
+      "summary": "Deep tactical breakdown of his evolution into Real Madrid's right half-space No. 10 and tempo-regulator — pre-scan habits, disguised passes, and pressing.",
+      "url": "https://totalfootballanalysis.com/player-analysis/arda-guler-scout-report-real-madrid-2025-2026-analysis-tactics"
+    },
+    {
+      "title": "Xabi Alonso's New Florian Wirtz? — Real Madrid Scout Report",
+      "outlet": "Total Football Analysis",
+      "date": "2025-07-11",
+      "summary": "Compares Arda's creative half-space role and build-up flexibility to Florian Wirtz's function under Xabi Alonso.",
+      "url": "https://totalfootballanalysis.com/player-analysis/arda-guler-scout-report-real-madrid-2025-2026-analysis"
+    },
+    {
+      "title": "Arda Güler Scouting Report At Fenerbahçe",
+      "outlet": "Total Football Analysis",
+      "date": "2025-04-29",
+      "summary": "Revisiting the technical foundation at Fenerbahçe: deep ball progression, scanning, and Süper Lig conversion rate second only to Mesut Özil.",
+      "url": "https://totalfootballanalysis.com/article/arda-guler-202122-scout-report-tactical-analysis-tactics"
+    },
+    {
+      "title": "The New Arda Güler: Physical Transformation That Shook Real Madrid",
+      "outlet": "Fanatik EN",
+      "date": "2025-08-06",
+      "summary": "How added strength and endurance unlocked his transition from teenage cameo spark to 90-minute midfield staple.",
+      "url": "https://www.fanatik.com.tr/en/the-new-arda-guler-physical-transformation-that-shook-real-madrid-2590296"
+    },
+    {
+      "title": "Turning Patience Into Leverage — La Liga Tactical Note",
+      "outlet": "The Spanish Football Desk",
+      "date": "2026-10-18",
+      "summary": "English-language La Liga tactical digest covering Arda's contract rise and growing influence inside Madrid's midfield.",
+      "url": "https://spanishfootballdesk.com/"
+    },
+    {
+      "title": "Güler envoie un message à Mourinho (FR)",
+      "outlet": "Real France",
+      "date": "2026-09-26",
+      "summary": "French editorial framing Arda's breakout form in the post-Kroos and post-Modrić midfield transition.",
+      "url": "https://real-france.fr/guler-envoie-un-message-a-mourinho/"
+    }
+  ],
+  "player_comparisons": {
+    "legends": [
+      {
+        "name": "Mesut Özil",
+        "era": "Legend · Left-footed No. 10",
+        "trait": "Disguised final passes, effortless scanning, right half-space vision — former Fenerbahçe teammate whose conversion benchmark Arda trailed closely as a teen."
+      },
+      {
+        "name": "Guti",
+        "era": "Legend · Real Madrid No. 14",
+        "trait": "Creative flair and line-breaking through balls; the classic Bernabéu taste for the unexpected pass nobody else sees."
+      },
+      {
+        "name": "David Silva",
+        "era": "Legend · El Mago",
+        "trait": "Tight-space ball manipulation using body feints, micro-changes of direction, and calm control inside crowded half-spaces."
+      },
+      {
+        "name": "Luka Modrić",
+        "era": "Legend · Midfield Orchestrator",
+        "trait": "Press resistance and tempo regulation — stepping into the creative void left after the Kroos–Modrić era at Real Madrid."
+      }
+    ],
+    "modern_and_prospects": [
+      {
+        "name": "Florian Wirtz",
+        "era": "Modern Benchmark · Attacking Midfielder",
+        "trait": "Highlighted by Total Football Analysis as the closest tactical template for a high-volume receiving, chance-creating half-space No. 10."
+      },
+      {
+        "name": "Martin Ødegaard",
+        "era": "Modern Benchmark · Left-footed Creator",
+        "trait": "Fellow Real Madrid alumni who evolved from prodigy to right half-space conductor, set-piece specialist, and pressing trigger."
+      },
+      {
+        "name": "Isco",
+        "era": "Modern Benchmark · Between-the-Lines",
+        "trait": "Ball-carrying poise and close control in narrow pockets when unlocking low defensive blocks in La Liga."
+      }
+    ]
+  }
 }
