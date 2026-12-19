@@ -3,7 +3,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Arda Güler — Football Intelligence Platform</title>
+  <title>Arda Güler — The Art of Football</title>
+  <meta name="description" content="Arda Güler Tracker — A luxury football intelligence platform. The Art of Football, measured with verified statistics." />
+  <meta name="theme-color" content="#06070a" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #08090c; --surface: #101217; --elevated: #151820;
@@ -201,30 +206,441 @@
     .ops-pill.ok { background: rgba(34,197,94,0.16); color: #86EFAC; border: 1px solid rgba(34,197,94,0.35); }
     .ops-pill.warn { background: rgba(201,164,76,0.18); color: #DFC378; border: 1px solid rgba(201,164,76,0.4); }
     .ops-pill.err { background: rgba(239,68,68,0.16); color: #FCA5A5; border: 1px solid rgba(239,68,68,0.35); }
+
+    /* === CINEMATIC LUXURY REDESIGN — THE ART OF FOOTBALL === */
+    :root {
+      --obsidian: #06070a;
+      --bg: #06070a;
+      --surface: #0d0f14;
+      --elevated: #13161d;
+      --border: rgba(255,255,255,0.09);
+      --border-soft: rgba(255,255,255,0.06);
+      --white: #f8f9fb;
+      --silver: #c2cad6;
+      --muted: #7f8999;
+      --gold: #c9a44c;
+      --gold-soft: #e2c980;
+      --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+    }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-sans);
+      background:
+        radial-gradient(ellipse 64% 38% at 86% 18%, rgba(201,164,76,0.08), transparent 65%),
+        var(--obsidian);
+      color: var(--white);
+      overflow-x: clip;
+    }
+    .wrap { max-width: 1240px; margin: 0 auto; padding: 36px 28px 80px; }
+
+    /* Floating Luxury Navigation Bar */
+    .lux-nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      padding: 16px clamp(18px, 4vw, 48px);
+      background: linear-gradient(180deg, rgba(6,7,10,0.82) 0%, rgba(6,7,10,0.28) 72%, transparent 100%);
+      transition: background 0.35s ease, border-color 0.35s ease, padding 0.3s ease, backdrop-filter 0.35s ease;
+      border-bottom: 1px solid transparent;
+    }
+    .lux-nav.scrolled {
+      padding: 12px clamp(18px, 4vw, 48px);
+      background: rgba(6,7,10,0.86);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom-color: rgba(201,164,76,0.22);
+    }
+    .lux-brand {
+      display: inline-flex; align-items: center; gap: 12px;
+      text-decoration: none; color: var(--white);
+      font-size: 11.5px; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase;
+    }
+    .lux-brand .mono-badge {
+      width: 32px; height: 32px; border-radius: 50%;
+      border: 1px solid rgba(201,164,76,0.65);
+      background: rgba(6,7,10,0.65); color: var(--gold-soft);
+      display: grid; place-items: center;
+      font-family: var(--font-display); font-size: 15px; font-weight: 700; letter-spacing: 0.04em;
+    }
+    .lux-links { display: flex; align-items: center; gap: 26px; }
+    .lux-links a {
+      text-decoration: none; color: rgba(248,249,251,0.78);
+      font-size: 11px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase;
+      position: relative; padding: 6px 0; transition: color 0.25s ease;
+    }
+    .lux-links a::after {
+      content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px;
+      background: var(--gold-soft); transform: scaleX(0); transform-origin: right;
+      transition: transform 0.3s cubic-bezier(0.22,1,0.36,1);
+    }
+    .lux-links a:hover, .lux-links a.active { color: var(--white); }
+    .lux-links a:hover::after, .lux-links a.active::after { transform: scaleX(1); transform-origin: left; }
+    .lux-burger {
+      display: none; background: rgba(6,7,10,0.55); border: 1px solid rgba(255,255,255,0.18);
+      color: var(--white); width: 38px; height: 38px; border-radius: 50%;
+      align-items: center; justify-content: center; cursor: pointer;
+    }
+    .lux-drawer {
+      position: fixed; inset: 0; z-index: 120;
+      background: rgba(6,7,10,0.96); backdrop-filter: blur(20px);
+      display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 26px;
+      opacity: 0; pointer-events: none; transition: opacity 0.3s ease;
+    }
+    .lux-drawer.open { opacity: 1; pointer-events: auto; }
+    .lux-drawer a {
+      text-decoration: none; color: var(--white);
+      font-family: var(--font-display); font-size: clamp(28px, 6vw, 40px);
+      letter-spacing: 0.14em; text-transform: uppercase;
+      transition: color 0.2s ease;
+    }
+    .lux-drawer a:hover { color: var(--gold-soft); }
+    .lux-drawer-close {
+      position: absolute; top: 20px; right: 24px;
+      background: none; border: 1px solid rgba(255,255,255,0.2); color: var(--white);
+      width: 42px; height: 42px; border-radius: 50%; font-size: 20px; cursor: pointer;
+    }
+    @media (max-width: 860px) {
+      .lux-links { display: none; }
+      .lux-burger { display: inline-flex; }
+    }
+
+    /* Full-Width Cinematic Image Carousel */
+    .cine-carousel {
+      position: relative; width: 100%; height: min(88vh, 760px); min-height: 520px;
+      background: #040507; overflow: hidden; user-select: none;
+    }
+    .cine-track { position: relative; width: 100%; height: 100%; }
+    .cine-slide {
+      position: absolute; inset: 0; opacity: 0; visibility: hidden;
+      transition: opacity 1.15s cubic-bezier(0.22, 1, 0.36, 1), visibility 1.15s ease;
+      overflow: hidden;
+    }
+    .cine-slide.active { opacity: 1; visibility: visible; z-index: 2; }
+    .cine-img {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; object-position: center;
+      transform: scale(1.0);
+      transition: transform 7s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    .cine-slide.active .cine-img { transform: scale(1.065); }
+    .cine-vignette {
+      position: absolute; inset: 0; z-index: 3; pointer-events: none;
+      background:
+        linear-gradient(90deg, rgba(6,7,10,0.88) 0%, rgba(6,7,10,0.52) 44%, rgba(6,7,10,0.16) 78%, rgba(6,7,10,0.38) 100%),
+        linear-gradient(180deg, rgba(6,7,10,0.55) 0%, rgba(6,7,10,0.08) 32%, rgba(6,7,10,0.18) 68%, rgba(6,7,10,0.96) 100%);
+    }
+    .cine-content {
+      position: relative; z-index: 4; height: 100%;
+      max-width: 1240px; margin: 0 auto;
+      padding: 0 clamp(22px, 5vw, 56px) clamp(76px, 10vh, 112px);
+      display: flex; flex-direction: column; justify-content: flex-end;
+    }
+    .cine-eyebrow {
+      display: inline-flex; align-items: center; gap: 12px;
+      font-size: 11px; font-weight: 700; letter-spacing: 0.28em; text-transform: uppercase;
+      color: var(--gold-soft); margin-bottom: 14px;
+      opacity: 0; transform: translateY(16px);
+      transition: opacity 0.7s ease 0.25s, transform 0.7s cubic-bezier(0.22,1,0.36,1) 0.25s;
+    }
+    .cine-eyebrow::before { content: ""; width: 32px; height: 1px; background: var(--gold); }
+    .cine-title {
+      font-family: var(--font-display); font-weight: 500;
+      font-size: clamp(42px, 7.6vw, 96px); line-height: 0.94; letter-spacing: 0.02em;
+      color: var(--white); max-width: 820px; text-transform: uppercase;
+      opacity: 0; transform: translateY(22px);
+      transition: opacity 0.8s ease 0.35s, transform 0.8s cubic-bezier(0.22,1,0.36,1) 0.35s;
+    }
+    .cine-sub {
+      margin-top: 18px; font-size: clamp(13.5px, 1.4vw, 16px); font-weight: 400;
+      color: rgba(248,249,251,0.78); max-width: 520px; line-height: 1.55; letter-spacing: 0.01em;
+      opacity: 0; transform: translateY(16px);
+      transition: opacity 0.8s ease 0.45s, transform 0.8s cubic-bezier(0.22,1,0.36,1) 0.45s;
+    }
+    .cine-slide.active .cine-eyebrow,
+    .cine-slide.active .cine-title,
+    .cine-slide.active .cine-sub { opacity: 1; transform: translateY(0); }
+
+    .cine-controls {
+      position: absolute; left: 0; right: 0; bottom: 28px; z-index: 6;
+      max-width: 1240px; margin: 0 auto; padding: 0 clamp(22px, 5vw, 56px);
+      display: flex; align-items: center; justify-content: space-between; gap: 18px;
+    }
+    .cine-dots { display: flex; align-items: center; gap: 10px; flex: 1; max-width: 340px; }
+    .cine-dot {
+      flex: 1; height: 2px; background: rgba(255,255,255,0.22); border: none; padding: 0;
+      cursor: pointer; position: relative; overflow: hidden; border-radius: 99px;
+      transition: background 0.25s ease;
+    }
+    .cine-dot::after {
+      content: ""; position: absolute; inset: 0; background: var(--gold-soft);
+      transform: scaleX(0); transform-origin: left;
+    }
+    .cine-dot.active::after { transform: scaleX(1); transition: transform 6.2s linear; }
+    .cine-carousel.paused .cine-dot.active::after { transition: none; transform: scaleX(1); opacity: 0.7; }
+    .cine-nav-right { display: flex; align-items: center; gap: 10px; }
+    .cine-counter {
+      font-size: 11px; font-weight: 600; letter-spacing: 0.2em; color: var(--silver);
+      font-variant-numeric: tabular-nums; margin-right: 6px;
+    }
+    .cine-arrow, .cine-pause {
+      width: 40px; height: 40px; border-radius: 50%;
+      background: rgba(6,7,10,0.48); backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.22); color: var(--white);
+      display: grid; place-items: center; cursor: pointer; font-size: 15px;
+      transition: border-color 0.25s ease, background 0.25s ease, color 0.25s ease;
+    }
+    .cine-arrow:hover, .cine-pause:hover {
+      border-color: var(--gold-soft); color: var(--gold-soft); background: rgba(6,7,10,0.78);
+    }
+    .cine-credit {
+      position: absolute; right: clamp(18px, 4vw, 48px); top: 82px; z-index: 5;
+      font-size: 9.5px; letter-spacing: 0.16em; text-transform: uppercase;
+      color: rgba(255,255,255,0.44);
+    }
+    @media (max-width: 640px) {
+      .cine-carousel { height: 74vh; min-height: 460px; }
+      .cine-credit { display: none; }
+      .cine-arrow, .cine-pause { width: 34px; height: 34px; font-size: 13px; }
+      .cine-dots { max-width: 150px; }
+    }
+
+    /* Dramatic Oversized Player Identity Hero Section */
+    .identity-hero {
+      position: relative; background: var(--obsidian);
+      padding: clamp(56px, 9vw, 108px) clamp(22px, 5vw, 56px) clamp(44px, 7vw, 76px);
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+      text-align: center; overflow: hidden;
+    }
+    .identity-hero::before {
+      content: ""; position: absolute; left: 50%; top: 0; transform: translateX(-50%);
+      width: min(760px, 85vw); height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(201,164,76,0.55), transparent);
+    }
+    .id-kicker {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.34em; text-transform: uppercase;
+      color: var(--gold-soft); margin-bottom: 18px;
+    }
+    .id-name {
+      font-family: var(--font-display); font-weight: 500;
+      font-size: clamp(54px, 11vw, 148px); line-height: 0.88; letter-spacing: 0.04em;
+      background: linear-gradient(180deg, #ffffff 0%, #d4dae3 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      text-transform: uppercase; margin: 0;
+    }
+    .id-title {
+      font-family: var(--font-display); font-style: italic; font-weight: 400;
+      font-size: clamp(22px, 3.2vw, 38px); color: var(--gold-soft);
+      letter-spacing: 0.08em; margin-top: 14px;
+    }
+    .id-sub {
+      font-size: 11.5px; font-weight: 600; letter-spacing: 0.3em; text-transform: uppercase;
+      color: var(--silver); margin-top: 22px;
+    }
+    .id-meta-bar {
+      max-width: 920px; margin: 42px auto 0; padding-top: 30px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px;
+    }
+    .id-stat-val {
+      font-family: var(--font-display); font-size: clamp(32px, 4vw, 48px);
+      font-weight: 600; color: var(--white); line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+    .id-stat-val.gold { color: var(--gold-soft); }
+    .id-stat-lbl {
+      margin-top: 8px; font-size: 10px; font-weight: 700;
+      letter-spacing: 0.22em; text-transform: uppercase; color: var(--muted);
+    }
+    .id-actions {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; margin-top: 34px;
+    }
+    .lux-cta {
+      display: inline-flex; align-items: center; gap: 8px; text-decoration: none;
+      padding: 12px 26px; border-radius: 999px;
+      font-size: 11px; font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase;
+      transition: all 0.25s ease;
+    }
+    .lux-cta.primary {
+      background: var(--gold); color: #06070a; border: 1px solid var(--gold);
+    }
+    .lux-cta.primary:hover { background: var(--gold-soft); border-color: var(--gold-soft); transform: translateY(-1px); }
+    .lux-cta.ghost {
+      background: transparent; color: var(--white); border: 1px solid rgba(255,255,255,0.22);
+    }
+    .lux-cta.ghost:hover { border-color: var(--gold-soft); color: var(--gold-soft); }
+    @media (max-width: 640px) {
+      .id-meta-bar { grid-template-columns: repeat(2, 1fr); gap: 22px 12px; }
+    }
+
+    /* Editorial Upgrade for Existing Sections & Cards */
+    .p2-nav { display: none; }
+    .ops-strip {
+      margin: 0 0 28px; padding: 11px 18px;
+      background: rgba(255,255,255,0.02);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-left: 2px solid var(--gold);
+      border-radius: 10px;
+    }
+    .sec-head { margin: 44px 0 18px; padding-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.06); }
+    .sec-head h2 {
+      font-family: var(--font-display); font-size: clamp(24px, 2.8vw, 32px);
+      font-weight: 500; letter-spacing: 0.04em; text-transform: none; color: var(--white);
+    }
+    .kpi {
+      background: linear-gradient(180deg, rgba(255,255,255,0.03) 0%, rgba(255,255,255,0.01) 100%);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px; padding: 22px 20px;
+      transition: border-color 0.25s ease, transform 0.25s ease;
+    }
+    .kpi:hover { border-color: rgba(201,164,76,0.4); transform: translateY(-2px); }
+    .kpi-val {
+      font-family: var(--font-display); font-size: 38px; font-weight: 600;
+      letter-spacing: -0.01em; line-height: 1.05;
+    }
+    .panel {
+      background: var(--surface);
+      border: 1px solid rgba(255,255,255,0.075);
+      border-radius: 18px; padding: 28px; margin-bottom: 22px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.28);
+    }
+    .panel-title {
+      font-family: var(--font-display); font-size: 20px; font-weight: 600;
+      letter-spacing: 0.03em; text-transform: none; color: var(--white);
+    }
+    .reveal {
+      opacity: 0; transform: translateY(20px);
+      transition: opacity 0.7s cubic-bezier(0.22,1,0.36,1), transform 0.7s cubic-bezier(0.22,1,0.36,1);
+    }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .cine-img, .cine-slide, .cine-eyebrow, .cine-title, .cine-sub, .reveal, .cine-dot::after {
+        transition: none !important; animation: none !important; transform: none !important;
+      }
+      .cine-slide.active .cine-img { transform: none !important; }
+    }
+
   </style>
 </head>
 <body>
   <div id="tooltip"></div>
+  <!-- Floating Luxury Navigation -->
+  <nav class="lux-nav" id="lux-nav" aria-label="Primary navigation">
+    <a href="#home" class="lux-brand"><span class="mono-badge">AG</span><span>Arda Güler</span></a>
+    <div class="lux-links" id="lux-links">
+      <a href="#home" class="active">Home</a>
+      <a href="#sec-performance">Performance</a>
+      <a href="#sec-timeline">Match Center</a>
+      <a href="#sec-compare">Comparison</a>
+      <a href="#sec-career">Career</a>
+      <a href="#sec-scouting">Scouting</a>
+    </div>
+    <button class="lux-burger" id="lux-burger" aria-label="Open menu" aria-expanded="false" aria-controls="lux-drawer">☰</button>
+  </nav>
+
+  <div class="lux-drawer" id="lux-drawer" role="dialog" aria-modal="true" aria-label="Mobile navigation">
+    <button class="lux-drawer-close" id="lux-drawer-close" aria-label="Close menu">×</button>
+    <a href="#home">Home</a>
+    <a href="#sec-performance">Performance</a>
+    <a href="#sec-timeline">Match Center</a>
+    <a href="#sec-compare">Comparison</a>
+    <a href="#sec-career">Career</a>
+    <a href="#sec-scouting">Scouting</a>
+  </div>
+
+  <!-- Signature Full-Width Cinematic Image Carousel -->
+  <section class="cine-carousel" id="cine-carousel" aria-roledescription="carousel" aria-label="Arda Güler Editorial Gallery">
+    <span class="cine-credit">Original Editorial Artwork · Zero Watermarks</span>
+    <div class="cine-track" id="cine-track">
+      <article class="cine-slide active" aria-roledescription="slide" aria-label="1 of 5">
+        <img class="cine-img" src="assets/slide-01-next-chapter.jpg" alt="Obsidian stadium tunnel opening onto a floodlit European football pitch at night" loading="eager" fetchpriority="high" />
+        <div class="cine-vignette"></div>
+        <div class="cine-content">
+          <div class="cine-eyebrow">Edition 2026–27 · Real Madrid CF</div>
+          <h2 class="cine-title">The Next Chapter</h2>
+          <p class="cine-sub">A luxury digital portrait tracking the creativity, vision, and statistical evolution of #15 at the highest level of European football.</p>
+        </div>
+      </article>
+      <article class="cine-slide" aria-roledescription="slide" aria-label="2 of 5">
+        <img class="cine-img" src="assets/slide-02-art-of-control.jpg" alt="Minimalist white and champagne-gold football resting on dark wet stadium grass under a spotlight" loading="lazy" />
+        <div class="cine-vignette"></div>
+        <div class="cine-content">
+          <div class="cine-eyebrow">Midfield Craft · Verified Data</div>
+          <h2 class="cine-title">The Art of Control</h2>
+          <p class="cine-sub">90% passing accuracy across 646 attempts and 53 chances created in the 2026–27 La Liga campaign.</p>
+        </div>
+      </article>
+      <article class="cine-slide" aria-roledescription="slide" aria-label="3 of 5">
+        <img class="cine-img" src="assets/slide-03-big-stage.jpg" alt="Monumental Madrid-inspired modern football stadium facade illuminated in silver and champagne gold at night" loading="lazy" />
+        <div class="cine-vignette"></div>
+        <div class="cine-content">
+          <div class="cine-eyebrow">European Nights · UCL 2026–27</div>
+          <h2 class="cine-title">Made for the Big Stage</h2>
+          <p class="cine-sub">11.79 km covered per 90 minutes and 30.95 km/h tracked top speed under the UEFA Champions League lights.</p>
+        </div>
+      </article>
+      <article class="cine-slide" aria-roledescription="slide" aria-label="4 of 5">
+        <img class="cine-img" src="assets/slide-04-turkish-magic.jpg" alt="Dramatic crimson and champagne-gold stadium light beams intersecting through night mist over a wet corner flag" loading="lazy" />
+        <div class="cine-vignette"></div>
+        <div class="cine-content">
+          <div class="cine-eyebrow">Türkiye National Team · World Cup 2026</div>
+          <h2 class="cine-title">Turkish Magic</h2>
+          <p class="cine-sub">Representing the crescent and star on the global stage — 270 minutes played, 1 goal, and 6 chances created in FIFA World Cup 2026™.</p>
+        </div>
+      </article>
+      <article class="cine-slide" aria-roledescription="slide" aria-label="5 of 5">
+        <img class="cine-img" src="assets/slide-05-beyond-numbers.jpg" alt="Aerial minimalist night view of a dark football pitch center circle traced with champagne-gold geometric arcs" loading="lazy" />
+        <div class="cine-vignette"></div>
+        <div class="cine-content">
+          <div class="cine-eyebrow">Autonomous Intelligence Engine</div>
+          <h2 class="cine-title">Beyond the Numbers</h2>
+          <p class="cine-sub">Interactive analytics, honest unavailable-data transparency, and self-updating match records synced via GitHub Actions.</p>
+        </div>
+      </article>
+    </div>
+
+    <div class="cine-controls">
+      <div class="cine-dots" role="tablist" aria-label="Choose editorial slide">
+        <button class="cine-dot active" data-slide="0" aria-label="Slide 1: The Next Chapter" aria-selected="true"></button>
+        <button class="cine-dot" data-slide="1" aria-label="Slide 2: The Art of Control" aria-selected="false"></button>
+        <button class="cine-dot" data-slide="2" aria-label="Slide 3: Made for the Big Stage" aria-selected="false"></button>
+        <button class="cine-dot" data-slide="3" aria-label="Slide 4: Turkish Magic" aria-selected="false"></button>
+        <button class="cine-dot" data-slide="4" aria-label="Slide 5: Beyond the Numbers" aria-selected="false"></button>
+      </div>
+      <div class="cine-nav-right">
+        <span class="cine-counter" id="cine-counter">01 / 05</span>
+        <button class="cine-pause" id="cine-pause" aria-label="Pause slideshow" title="Pause / Resume">❚❚</button>
+        <button class="cine-arrow" id="cine-prev" aria-label="Previous slide">‹</button>
+        <button class="cine-arrow" id="cine-next" aria-label="Next slide">›</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Dramatic Oversized Player Identity Hero Section -->
+  <header class="identity-hero" id="home">
+    <div class="id-kicker">Real Madrid CF · Midfielder · #15 · <span id="live-status">2026–27 Season</span></div>
+    <h1 class="id-name">Arda Güler</h1>
+    <div class="id-title">The Art of Football</div>
+    <p class="id-sub">Turkish Talent. World-Class Ambition.</p>
+
+    <div class="id-meta-bar" aria-label="2026–27 La Liga verified headline figures">
+      <div><div class="id-stat-val">17</div><div class="id-stat-lbl">La Liga Apps</div></div>
+      <div><div class="id-stat-val gold">5</div><div class="id-stat-lbl">Goals</div></div>
+      <div><div class="id-stat-val gold">7</div><div class="id-stat-lbl">Assists</div></div>
+      <div><div class="id-stat-val">53</div><div class="id-stat-lbl">Chances Created</div></div>
+    </div>
+
+    <div class="id-actions">
+      <a href="#sec-performance" class="lux-cta primary">Explore Intelligence</a>
+      <a href="#sec-compare" class="lux-cta ghost">Compare Players</a>
+    </div>
+    <div style="margin-top:26px;font-size:11px;letter-spacing:0.16em;text-transform:uppercase;color:#6d7686;">
+      <span id="snapshot-meta">Snapshot: 2026-12-20</span>
+    </div>
+  </header>
+
   <div class="wrap">
-    <header class="hero">
-      <svg class="hero-pitch" viewBox="0 0 400 400" fill="none" aria-hidden="true">
-        <circle cx="240" cy="200" r="185" stroke="#fff" stroke-opacity="0.06" stroke-width="1.5"/>
-        <circle cx="240" cy="200" r="102" stroke="#fff" stroke-opacity="0.06" stroke-width="1.5"/>
-        <circle cx="240" cy="200" r="14" stroke="#C9A44C" stroke-opacity="0.34" stroke-width="1.5"/>
-        <text x="235" y="255" text-anchor="middle" font-size="180" font-weight="800" fill="#fff" fill-opacity="0.036">15</text>
-      </svg>
-      <div class="hero-top">
-        <div class="brand"><span class="mono">AG</span><span>Real Madrid CF · Midfielder · #15</span></div>
-        <div class="pill"><span class="dot"></span><span id="live-status">2026–27 Season</span></div>
-      </div>
-      <h1>ARDA GÜLER</h1>
-      <div class="hero-sub">The Turkish Magician — Football Performance Tracker</div>
-      <p class="hero-desc">Tracking the performances, development, creativity, and statistical evolution of one of Europe’s most exciting Turkish football talents.</p>
-      <div class="hero-foot">
-        <span class="tagline">The Art of Football, Measured.</span>
-        <span id="snapshot-meta">Snapshot: 2026-12-20</span>
-      </div>
-    </header>
 
     <nav class="p2-nav" aria-label="Platform sections">
       <a href="#sec-pitch">Pitch Lab</a>
@@ -242,7 +658,7 @@
       <div id="ops-sources">Sources: ESPN Roster/Schedule · Google Sports Data · UEFA</div>
     </div>
 
-    <div class="sec-head">
+    <div class="sec-head" id="sec-performance">
       <h2>Competition Snapshot</h2>
       <div class="tabs" id="comp-tabs">
         <button class="active" data-comp="la_liga">2026–27 La Liga</button>
@@ -534,6 +950,9 @@
     <footer>
       <div><strong>Arda Güler — The Art of Football, Measured.</strong> Independent fan analytics project; not affiliated with Real Madrid CF, UEFA, or FIFA.</div>
       <div>Data source: <code>data/stats.json</code></div>
+      <div style="width:100%;font-size:11px;color:#6f7887;margin-top:6px;">
+        <strong>Visuals &amp; Licensing:</strong> Carousel hero plates are original editorial artwork generated exclusively for this project (no watermarks, no trademarked crests). For Creative Commons-licensed player photography, visit <a href="https://commons.wikimedia.org/wiki/Category:Arda_G%C3%BCler" target="_blank" rel="noopener noreferrer" style="color:#DFC378;text-decoration:none;">Wikimedia Commons · Arda Güler</a>.
+      </div>
     </footer>
   </div>
 
@@ -969,5 +1388,109 @@
     }
     fetch("data/update_status.json").then(r => r.ok ? r.json() : null).then(renderOps).catch(() => {});
   </script>
+
+  <script>
+    (function initLuxuryExperience() {
+      const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      // Floating nav scroll state
+      const nav = document.getElementById("lux-nav");
+      const updateNav = () => nav && nav.classList.toggle("scrolled", window.scrollY > 40);
+      window.addEventListener("scroll", updateNav, { passive: true });
+      updateNav();
+
+      // Mobile drawer
+      const burger = document.getElementById("lux-burger");
+      const drawer = document.getElementById("lux-drawer");
+      const closeBtn = document.getElementById("lux-drawer-close");
+      const toggleDrawer = (open) => {
+        if (!drawer || !burger) return;
+        drawer.classList.toggle("open", open);
+        burger.setAttribute("aria-expanded", String(open));
+        document.body.style.overflow = open ? "hidden" : "";
+      };
+      if (burger) burger.addEventListener("click", () => toggleDrawer(true));
+      if (closeBtn) closeBtn.addEventListener("click", () => toggleDrawer(false));
+      if (drawer) drawer.querySelectorAll("a").forEach(a => a.addEventListener("click", () => toggleDrawer(false)));
+      document.addEventListener("keydown", e => { if (e.key === "Escape") toggleDrawer(false); });
+
+      // Cinematic Carousel
+      const carousel = document.getElementById("cine-carousel");
+      const slides = Array.from(document.querySelectorAll(".cine-slide"));
+      const dots = Array.from(document.querySelectorAll(".cine-dot"));
+      const counter = document.getElementById("cine-counter");
+      const prevBtn = document.getElementById("cine-prev");
+      const nextBtn = document.getElementById("cine-next");
+      const pauseBtn = document.getElementById("cine-pause");
+      if (carousel && slides.length) {
+        let idx = 0;
+        let paused = reducedMotion;
+        let timer = null;
+        const INTERVAL = 6200;
+
+        const render = (nextIdx) => {
+          idx = (nextIdx + slides.length) % slides.length;
+          slides.forEach((s, i) => s.classList.toggle("active", i === idx));
+          dots.forEach((d, i) => {
+            d.classList.remove("active");
+            void d.offsetWidth;
+            if (i === idx) d.classList.add("active");
+            d.setAttribute("aria-selected", String(i === idx));
+          });
+          if (counter) counter.textContent = String(idx + 1).padStart(2, "0") + " / " + String(slides.length).padStart(2, "0");
+        };
+
+        const setPaused = (val) => {
+          paused = val;
+          carousel.classList.toggle("paused", paused);
+          if (pauseBtn) {
+            pauseBtn.textContent = paused ? "▶" : "❚❚";
+            pauseBtn.setAttribute("aria-label", paused ? "Resume slideshow" : "Pause slideshow");
+          }
+          if (paused) { clearInterval(timer); timer = null; }
+          else if (!timer) { timer = setInterval(() => render(idx + 1), INTERVAL); }
+        };
+
+        if (prevBtn) prevBtn.addEventListener("click", () => { render(idx - 1); setPaused(true); });
+        if (nextBtn) nextBtn.addEventListener("click", () => { render(idx + 1); setPaused(true); });
+        if (pauseBtn) pauseBtn.addEventListener("click", () => setPaused(!paused));
+        dots.forEach((d, i) => d.addEventListener("click", () => { render(i); setPaused(true); }));
+
+        // Keyboard navigation
+        carousel.setAttribute("tabindex", "0");
+        carousel.addEventListener("keydown", (e) => {
+          if (e.key === "ArrowLeft") { render(idx - 1); setPaused(true); }
+          else if (e.key === "ArrowRight") { render(idx + 1); setPaused(true); }
+          else if (e.key === " ") { e.preventDefault(); setPaused(!paused); }
+        });
+
+        // Pause on hover
+        carousel.addEventListener("mouseenter", () => { if (!paused && timer) { clearInterval(timer); timer = null; } });
+        carousel.addEventListener("mouseleave", () => { if (!paused && !timer) { timer = setInterval(() => render(idx + 1), INTERVAL); } });
+
+        // Touch swipe support
+        let startX = 0;
+        carousel.addEventListener("touchstart", (e) => { startX = e.touches[0].clientX; }, { passive: true });
+        carousel.addEventListener("touchend", (e) => {
+          const dx = e.changedTouches[0].clientX - startX;
+          if (Math.abs(dx) > 45) { render(dx < 0 ? idx + 1 : idx - 1); setPaused(true); }
+        }, { passive: true });
+
+        setPaused(reducedMotion);
+      }
+
+      // Smooth scroll-reveal for panels
+      if (!reducedMotion && "IntersectionObserver" in window) {
+        const targets = document.querySelectorAll(".panel, .sec-head");
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach(en => {
+            if (en.isIntersecting) { en.target.classList.add("visible"); io.unobserve(en.target); }
+          });
+        }, { threshold: 0.08 });
+        targets.forEach(el => { el.classList.add("reveal"); io.observe(el); });
+      }
+    })();
+  </script>
+
 </body>
 </html>
