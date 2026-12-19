@@ -1,19 +1,19 @@
 {
-  "last_attempted_utc": "2026-12-20T01:00:00Z",
-  "last_successful_utc": null,
-  "overall_health": "pending_first_live_run",
-  "data_freshness": "baseline_verified",
-  "matches_checked": 0,
+  "last_attempted_utc": "2026-12-19T22:22:33Z",
+  "last_successful_utc": "2026-12-19T22:22:33Z",
+  "overall_health": "healthy",
+  "data_freshness": "fresh",
+  "matches_checked": 17,
   "new_matches_discovered": 0,
   "records_updated": 0,
   "validation_passed": true,
   "sources": {
     "espn_roster": {
-      "status": "ready",
+      "status": "ok",
       "error": null
     },
     "espn_schedule": {
-      "status": "ready",
+      "status": "ok",
       "error": null
     },
     "football_data_org": {
@@ -23,5 +23,5 @@
   },
   "api_errors": [],
   "validation_errors": [],
-  "notes": "Baseline dataset verified Dec 20, 2026 (Google Sports Data & UEFA). Live GitHub Actions execution not yet verified in this repo."
+  "notes": "Autonomous pipeline checks ESPN public Real Madrid endpoints. Missing advanced metrics (xG, xA, heatmaps) are never fabricated."
 }
