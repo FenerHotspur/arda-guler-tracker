@@ -26,6 +26,18 @@
 
 <img src="./assets/divider.svg" alt="" width="100%" />
 
+## Phase 2 — Football Intelligence Platform
+
+The live interactive dashboard (`index.html`) now includes **7 intelligence modules** while preserving all Phase 1 analytics, video vault, and community sections:
+
+1. **Interactive Pitch & Tactical Zones:** Verified qualitative role overlay (Right Half-Space No. 10, Wide Right Rotation, Build-Up Pocket) with honest unavailable-data states for coordinate layers (`Heatmap`, `Shot Map`, `Pass Network`, `Touch Zones`) ready for future `data/events.json` integration.
+2. **Player Comparison Lab (2026–27):** Interactive inline SVG radar chart, side-by-side table, and **Per 90 / Totals** toggle comparing Arda Güler against **Jude Bellingham**, **Pedri**, **Florian Wirtz**, **Martin Ødegaard**, and **Jamal Musiala** (with explicit league/sample-size notes and `N/A` for missing metrics).
+3. **Interactive Match Timeline:** Clickable match-by-match rail covering 9 verified recent fixtures (Nov–Dec 2026) with venue, minutes, G/A, shots/SOT, passes, and tackles won.
+4. **Digital Player Card:** Original collectible card featuring **transparent, formula-derived analytical estimate scores** (clearly labeled *Project Estimate · Not EA/FIFA*).
+5. **Career Journey:** Chronological verified timeline from Fenerbahçe (2021–22) through Türkiye's Euro 2024 & 2026 World Cup milestones, UCL Breakthrough Player 2025–26, and Real Madrid's 2032 contract extension.
+6. **Form & Performance Tracker:** Switchable **Last 5 / All 9** window with dynamic inline SVG bar charts for G+A progression and minutes played.
+7. **Scouting Intelligence:** Two-column separation between **Objective Statistical Findings** and **Tactical Interpretation**.
+
 ## Current Season Overview
 
 Competitions are intentionally kept **separate** to preserve analytical accuracy. Snapshot dated **December 20, 2026**.
