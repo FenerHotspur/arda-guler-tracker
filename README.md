@@ -224,6 +224,20 @@ Verified senior club career statistics separated by division, domestic cup, Euro
 
 <img src="./assets/divider.svg" alt="" width="100%" />
 
+## Autonomous Data & Operations Engine
+
+The repository includes a zero-dependency Python pipeline (`scripts/update_stats.py`) orchestrated by a single GitHub Actions workflow (`.github/workflows/update-stats.yml`):
+
+```
+FETCH -> NORMALIZE -> VALIDATE -> RECONCILE -> SAVE -> STATUS/LOG
+```
+
+- **Schedule:** Runs daily at `08:30 UTC` (`11:30 TRT`), plus post-matchday evening checks on Tue/Wed/Sat/Sun at `23:15 UTC`, and supports manual `workflow_dispatch`.
+- **Sources queried:** ESPN public Real Madrid CF roster & schedule endpoints (`esp.1/teams/86`), plus per-match summaries for newly completed fixtures. Supports an optional `FOOTBALL_DATA_API_KEY` GitHub Actions secret without ever exposing credentials in code.
+- **Integrity safeguards:** Schema & numeric-range validation, duplicate prevention via stable event/composite keys, historical season preservation, automatic card-estimate recalculation, atomic file replacement, and bounded audit logging (`data/update_log.json`, max 30 entries).
+- **Monitoring:** Machine-readable run health is written to `data/update_status.json` and surfaced live in the dashboard's **Operations Status Strip**. Failed runs never overwrite valid existing data.
+- **Honest limitations:** Free public endpoints do not uniformly supply advanced metrics (`xG`, `xA`, heatmaps, shot coordinates, or minute-by-minute event timestamps); missing values remain `N/A` and are never fabricated.
+
 ## Installation & Usage
 
 ```bash

@@ -195,6 +195,12 @@
     .scout-card { background: rgba(255,255,255,0.025); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 12px 14px; margin-bottom: 10px; }
     .scout-card strong { display: block; color: #F7F8FA; font-size: 0.88rem; margin-bottom: 4px; }
     .scout-card span { font-size: 0.82rem; color: #B8C0CC; line-height: 1.45; }
+
+    .ops-strip { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 16px; margin: -10px 0 20px; background: rgba(255,255,255,0.025); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; font-size: 0.78rem; color: #B8C0CC; }
+    .ops-pill { display: inline-flex; align-items: center; gap: 6px; padding: 3px 9px; border-radius: 999px; font-size: 0.68rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.08em; }
+    .ops-pill.ok { background: rgba(34,197,94,0.16); color: #86EFAC; border: 1px solid rgba(34,197,94,0.35); }
+    .ops-pill.warn { background: rgba(201,164,76,0.18); color: #DFC378; border: 1px solid rgba(201,164,76,0.4); }
+    .ops-pill.err { background: rgba(239,68,68,0.16); color: #FCA5A5; border: 1px solid rgba(239,68,68,0.35); }
   </style>
 </head>
 <body>
@@ -230,6 +236,11 @@
       <a href="#sec-scouting">Scouting</a>
       <a href="#sec-community">Community</a>
     </nav>
+
+    <div class="ops-strip" id="ops-strip" aria-live="polite">
+      <div><span class="ops-pill warn" id="ops-pill">BASELINE</span> <strong id="ops-health" style="color:#F7F8FA;">Engine Ready</strong> · <span id="ops-meta">Awaiting first live GitHub Actions run</span></div>
+      <div id="ops-sources">Sources: ESPN Roster/Schedule · Google Sports Data · UEFA</div>
+    </div>
 
     <div class="sec-head">
       <h2>Competition Snapshot</h2>
@@ -939,6 +950,24 @@
     }
     try { initPhase2(FALLBACK); } catch (e) {}
     fetch("data/stats.json").then(r => r.ok ? r.json() : FALLBACK).then(initPhase2).catch(() => {});
+
+    function renderOps(st) {
+      const pill = document.getElementById("ops-pill");
+      const hl = document.getElementById("ops-health");
+      const meta = document.getElementById("ops-meta");
+      const src = document.getElementById("ops-sources");
+      if (!st || !pill) return;
+      const h = st.overall_health || "unknown";
+      pill.className = "ops-pill " + (h === "healthy" ? "ok" : (h === "offline" || h === "validation_failed" ? "err" : "warn"));
+      pill.textContent = h.replace(/_/g, " ");
+      if (hl) hl.textContent = "Data freshness: " + (st.data_freshness || "unknown").replace(/_/g, " ");
+      const ts = st.last_successful_utc || ("attempted " + (st.last_attempted_utc || "N/A"));
+      if (meta) meta.textContent = `Last update: ${ts} · Matches checked: ${st.matches_checked ?? 0} · New: ${st.new_matches_discovered ?? 0}`;
+      if (src && st.sources) {
+        src.textContent = Object.entries(st.sources).map(([k, v]) => `${k}: ${v.status}`).join(" · ");
+      }
+    }
+    fetch("data/update_status.json").then(r => r.ok ? r.json() : null).then(renderOps).catch(() => {});
   </script>
 </body>
 </html>
