@@ -28,7 +28,11 @@
     "Total Football Analysis — Real Madrid & Fenerbahçe scout reports",
     "Fanatik EN (Aug 6, 2025) — Arda Güler physical transformation",
     "The Spanish Football Desk (Oct 2026) — La Liga tactical coverage",
-    "Real France (Sep 26, 2026) — Post-Kroos/Modrić era coverage"
+    "Real France (Sep 26, 2026) — Post-Kroos/Modrić era coverage",
+    "OddAlerts / Statz AI (Dec 2026) — Jude Bellingham 2026–27 La Liga stats",
+    "TheStatsAPI / Statz AI (Dec 2026) — Pedri 2026–27 La Liga stats",
+    "PremierLeague.com / TheStatsAPI / Statz AI (Dec 2026) — Martin Ødegaard 2026–27 PL stats",
+    "Google Sports Data (Dec 20, 2026) — Florian Wirtz & Jamal Musiala 2026–27 league stats"
   ],
   "competitions_2026_27": {
     "la_liga": {
@@ -745,6 +749,310 @@
         "name": "Isco",
         "era": "Modern Benchmark · Between-the-Lines",
         "trait": "Ball-carrying poise and close control in narrow pockets when unlocking low defensive blocks in La Liga."
+      }
+    ]
+  },
+  "platform_version": "2.0 — Football Intelligence Platform",
+  "pitch_intelligence": {
+    "coordinate_data_available": false,
+    "expected_future_file": "data/events.json",
+    "missing_reason": "Verified x/y event-coordinate feeds (match heatmaps, exact shot locations, pass vectors, and touch clusters) require licensed Opta/StatsBomb-style tracking data not yet connected to this static repository. No fictional coordinates are plotted.",
+    "qualitative_zones": [
+      {
+        "id": "rhs10",
+        "label": "Primary: Right Half-Space No. 10",
+        "detail": "Receives between the lines, scans early, and delivers disguised vertical passes or in-swinging left-footed crosses (Total Football Analysis)."
+      },
+      {
+        "id": "rw",
+        "label": "Secondary: Wide Right Rotation",
+        "detail": "Starts or drifts wide right before inverting inside to free the overlapping full-back or striker."
+      },
+      {
+        "id": "buildup",
+        "label": "Build-Up Pocket: Deep Right CM",
+        "detail": "Drops alongside midfielders to regulate tempo and progress play against high pressing."
+      }
+    ]
+  },
+  "comparison_players": [
+    {
+      "id": "arda_guler",
+      "name": "Arda Güler",
+      "club": "Real Madrid CF",
+      "league": "La Liga",
+      "season": "2026–27",
+      "source": "Google Sports Data",
+      "apps": 17,
+      "minutes": 1128,
+      "goals": 5,
+      "assists": 7,
+      "shots": 26,
+      "sot": 15,
+      "chances_created": 53,
+      "key_passes": null,
+      "pass_pct": 90,
+      "dribbles": 17,
+      "xg": null,
+      "xa": null,
+      "yellow_cards": 1,
+      "red_cards": 0,
+      "sample_note": null
+    },
+    {
+      "id": "jude_bellingham",
+      "name": "Jude Bellingham",
+      "club": "Real Madrid CF",
+      "league": "La Liga",
+      "season": "2026–27",
+      "source": "OddAlerts / Statz AI",
+      "apps": 16,
+      "minutes": 1306,
+      "goals": 5,
+      "assists": 7,
+      "shots": 40,
+      "sot": null,
+      "chances_created": null,
+      "key_passes": 35,
+      "pass_pct": 89,
+      "dribbles": null,
+      "xg": 3.9,
+      "xa": null,
+      "yellow_cards": 3,
+      "red_cards": 0,
+      "sample_note": null
+    },
+    {
+      "id": "pedri",
+      "name": "Pedri",
+      "club": "FC Barcelona",
+      "league": "La Liga",
+      "season": "2026–27",
+      "source": "TheStatsAPI / Statz AI",
+      "apps": 16,
+      "minutes": 1150,
+      "goals": 1,
+      "assists": 4,
+      "shots": 12,
+      "sot": null,
+      "chances_created": null,
+      "key_passes": 34,
+      "pass_pct": null,
+      "dribbles": null,
+      "xg": 0.7,
+      "xa": 3.0,
+      "yellow_cards": 1,
+      "red_cards": 0,
+      "sample_note": null
+    },
+    {
+      "id": "florian_wirtz",
+      "name": "Florian Wirtz",
+      "club": "Liverpool FC",
+      "league": "Premier League",
+      "season": "2026–27",
+      "source": "Google Sports Data",
+      "apps": 16,
+      "minutes": 1328,
+      "goals": 3,
+      "assists": 6,
+      "shots": 18,
+      "sot": 13,
+      "chances_created": 49,
+      "key_passes": null,
+      "pass_pct": 84,
+      "dribbles": 8,
+      "xg": null,
+      "xa": null,
+      "yellow_cards": 1,
+      "red_cards": 0,
+      "sample_note": "Different league (Premier League)"
+    },
+    {
+      "id": "martin_odegaard",
+      "name": "Martin Ødegaard",
+      "club": "Arsenal FC",
+      "league": "Premier League",
+      "season": "2026–27",
+      "source": "PremierLeague.com / Statz AI",
+      "apps": 15,
+      "minutes": 1218,
+      "goals": 5,
+      "assists": 1,
+      "shots": 24,
+      "sot": 10,
+      "chances_created": null,
+      "key_passes": 31,
+      "pass_pct": 89,
+      "dribbles": 17,
+      "xg": 3.68,
+      "xa": 3.64,
+      "yellow_cards": 1,
+      "red_cards": 0,
+      "sample_note": "Different league (Premier League)"
+    },
+    {
+      "id": "jamal_musiala",
+      "name": "Jamal Musiala",
+      "club": "FC Bayern Munich",
+      "league": "Bundesliga",
+      "season": "2026–27",
+      "source": "Google Sports Data / TheStatsAPI",
+      "apps": 4,
+      "minutes": 171,
+      "goals": 1,
+      "assists": 1,
+      "shots": 2,
+      "sot": 2,
+      "chances_created": 5,
+      "key_passes": null,
+      "pass_pct": 84,
+      "dribbles": 2,
+      "xg": 0.4,
+      "xa": 0.5,
+      "yellow_cards": 0,
+      "red_cards": 0,
+      "sample_note": "Small sample (171 mins) · Bundesliga"
+    }
+  ],
+  "player_card_estimate": {
+    "disclaimer": "Independent project-generated analytical estimate based solely on verified 2026–27 La Liga stats (1,128 min). NOT an official EA Sports FC or FIFA rating.",
+    "overall": 89,
+    "season": "2026–27 La Liga",
+    "attributes": [
+      {
+        "code": "PAS",
+        "label": "Passing",
+        "score": 90,
+        "formula": "Direct pass completion (90%)"
+      },
+      {
+        "code": "CRE",
+        "label": "Creation",
+        "score": 92,
+        "formula": "Scaled from 4.23 chances created/90"
+      },
+      {
+        "code": "DRI",
+        "label": "Dribbling",
+        "score": 83,
+        "formula": "Scaled from 1.36 dribbles completed/90"
+      },
+      {
+        "code": "SHO",
+        "label": "Shooting",
+        "score": 88,
+        "formula": "SOT% (57.7%) + goals/90 (0.40)"
+      },
+      {
+        "code": "IMP",
+        "label": "Output",
+        "score": 87,
+        "formula": "Scaled from 0.96 G+A/90"
+      },
+      {
+        "code": "DSC",
+        "label": "Discipline",
+        "score": 92,
+        "formula": "95 minus card rate (0.08/90)"
+      }
+    ]
+  },
+  "career_journey": [
+    {
+      "period": "2021–22",
+      "org": "Fenerbahçe SK",
+      "title": "Senior Breakthrough",
+      "detail": "16 apps, 3 goals across Süper Lig (12/3) and Europe (4/0). Inherited early creative duties as a teenager."
+    },
+    {
+      "period": "2022–23",
+      "org": "Fenerbahçe SK",
+      "title": "No. 10 Season & Cup Spark",
+      "detail": "35 apps, 6 goals across Süper Lig (20/4), Turkish Cup (5/1), and Europe (10/1)."
+    },
+    {
+      "period": "Nov 2022",
+      "org": "Türkiye National Team",
+      "title": "Senior International Debut",
+      "detail": "Debuted on 19 Nov 2022 in a 2–1 friendly win vs Czech Republic; reached 38 caps & 8 goals by Dec 2026."
+    },
+    {
+      "period": "2023–24",
+      "org": "Real Madrid CF",
+      "title": "Clinical Debut Campaign",
+      "detail": "12 total apps, 6 goals (all in La Liga in just 373 minutes — 62.2 mins per goal)."
+    },
+    {
+      "period": "Jun–Jul 2024",
+      "org": "Türkiye · UEFA Euro 2024",
+      "title": "Record-Breaking Euro Debut",
+      "detail": "Youngest Euro debut scorer (19y 114d, breaking Ronaldo's mark) and 3rd teenager with a goal & assist in one Euro."
+    },
+    {
+      "period": "2024–25",
+      "org": "Real Madrid CF",
+      "title": "Squad Expansion",
+      "detail": "49 total apps, 6 goals across La Liga (28/3), Copa del Rey (6/2), UCL (7/0), and other competitions (8/1)."
+    },
+    {
+      "period": "2025–26",
+      "org": "Real Madrid CF",
+      "title": "UCL Breakthrough Player of the Season",
+      "detail": "51 total apps, 6 goals. Named UEFA Champions League Breakthrough Player of the Season (2G, 4A in 14 UCL games)."
+    },
+    {
+      "period": "Jun 2026",
+      "org": "Türkiye · 2026 FIFA World Cup",
+      "title": "Youngest World Cup Scorer for Türkiye",
+      "detail": "Scored in a 3–2 win over the United States (26 Jun 2026) and earned Man of the Match honors."
+    },
+    {
+      "period": "Nov 2026",
+      "org": "Real Madrid CF",
+      "title": "Contract Extension Through 2032",
+      "detail": "Signed a long-term renewal on 18 Nov 2026, cementing his central role in Madrid's midfield through 2032."
+    }
+  ],
+  "scouting_intelligence": {
+    "objective_findings": [
+      {
+        "title": "Elite Chance Creation",
+        "detail": "53 chances created in 1,128 La Liga minutes (4.23/90) — outpacing Florian Wirtz (3.32/90) in the 2026–27 sample."
+      },
+      {
+        "title": "High-Volume Passing Security",
+        "detail": "90% pass completion in 2026–27 La Liga (585/646) and 89% in UCL (162/182), matching veteran midfield standards."
+      },
+      {
+        "title": "Efficient Shot Selection",
+        "detail": "15 of 26 La Liga shots on target (57.7%) and 3 of 3 in UCL — rarely forcing speculative low-value attempts."
+      },
+      {
+        "title": "Verified Physical Engine",
+        "detail": "35.23 km in 269 UCL minutes (11.79 km/90) and 30.95 km/h top speed per UEFA tracking."
+      },
+      {
+        "title": "Exceptional Discipline",
+        "detail": "Only 6 yellow cards and 1 red card across 113 Real Madrid La Liga & UCL appearances."
+      }
+    ],
+    "tactical_interpretation": [
+      {
+        "title": "Right Half-Space Tempo Regulator",
+        "detail": "Tactical scouting (Total Football Analysis) highlights his shift from touchline winger to central/half-space playmaker controlling rhythm."
+      },
+      {
+        "title": "Pre-Scanning & Disguised Passing",
+        "detail": "Reads surrounding defenders before receiving, disguising pass direction and weight in tight corridors."
+      },
+      {
+        "title": "Set-Piece Specialist",
+        "detail": "Primary corner and dead-ball taker (268 tracked corners across senior club & national competitions)."
+      },
+      {
+        "title": "Development Watch-Areas",
+        "detail": "Reports note ongoing strength gains for crowded central duels and reducing heavy reliance on his left foot."
       }
     ]
   }
