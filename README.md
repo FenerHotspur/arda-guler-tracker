@@ -124,6 +124,46 @@ Verified senior club career statistics separated by division, domestic cup, Euro
 
 <img src="./assets/divider.svg" alt="" width="100%" />
 
+## Distance Lab & Fun Stats
+
+> **Methodology note:** Official full-career GPS/optical running distance is not uniformly published across every league. The numbers below separate verified UEFA tracking figures from a clearly labeled estimate across **8,099 tracked official minutes** (excludes Fenerbahçe, Copa del Rey, and friendlies).
+
+| Metric | Value | Notes |
+| --- | --- | --- |
+| **2026–27 UCL Distance Covered** | **35.23 km** | Verified by UEFA (4 matches, 269 min — 8.81 km/match, **11.79 km/90**) |
+| **2026–27 UCL Top Speed** | **30.95 km/h** | Peak recorded sprint speed (avg 29.76 km/h) |
+| **Est. Tracked Career Distance** | **~900–1,060 km** | Estimate across 8,099 tracked mins (**21–25 marathons** / ~2× Istanbul–Ankara) |
+| **2025–26 UCL Second-Half Engine** | **+8% Sprints** | 55.6 km in 556 min sample; sprint distance **+6%** after halftime |
+| **Corners Taken (Tracked)** | **268** | 168 in 2025–26 & 2026–27 La Liga alone |
+| **Chances Created** | **152** | 2025–26 & 2026–27 La Liga/UCL + 2026 FIFA World Cup |
+| **Tracked Pass Accuracy** | **89.7%** | 3,643 completed / 4,061 attempted |
+| **Times Fouled** | **88** | 2025–26 & 2026–27 La Liga/UCL + 2026 FIFA World Cup |
+| **Discipline (Real Madrid)** | **6 YC / 1 RC** | Across 113 La Liga & Champions League appearances |
+| **2023–24 La Liga Goal Rate** | **62.2 min/goal** | 6 goals in 373 debut-season minutes |
+| **Instagram Audience** | **20.6M+** | Official `@ardaguler` account (Dec 2026 snapshot) |
+| **Famous Nickname** | **Turkish Messi** | Earned at Fenerbahçe wearing the iconic No. 10 shirt |
+
+## YouTube Vault — Best Goals & Funny Moments
+
+### Best Goals & Compilations
+- [ALL OF ARDA GÜLER'S GOALS! | Real Madrid](https://www.youtube.com/watch?v=JFVXD26WDyk) — Real Madrid Official (`1:53`)
+- [All 25 Goals for Real Madrid (2024–2026) | Every Year](https://www.youtube.com/watch?v=g2ZQt6T1UoY) — GOALLYFOOT (`6:43`)
+- [Arda Güler — Top 10 Goals Ever](https://www.youtube.com/watch?v=c5i6sjpE6Zw) — AbsoluteBruno (`2:30`)
+- [All Goals and Assists for Real Madrid](https://www.youtube.com/watch?v=-1MUt8_hY-0) — Annxs (`8:24`)
+
+### Funny & Viral Moments
+- [Arda Güler's Voice Made The Referee LAUGH](https://www.youtube.com/watch?v=pQAzb2xLoOI) — ETBC (`0:36`)
+- [Arda Asked For A Yellow... So Softly (RefCam)](https://www.youtube.com/watch?v=FMkguwQcSR8) — The Kickoff Lab (`0:13`)
+- [Ranking The Funniest Arda Güler Memes](https://www.youtube.com/watch?v=MfYm87NndZM) — kesikfutboll (`0:42`)
+- [Mbappé Laughs at Arda Güler](https://www.youtube.com/watch?v=xHiTGXsKIiY) — D'Football Genius (`0:20`)
+- [Bellingham & Arda Güler Funny Duo Moments](https://www.youtube.com/watch?v=-G3cNOevIHY) — BallBlitz (`0:32`)
+
+## Viral Instagram & Locker Room Moments
+
+- **“Very funny guys, very funny.” (`@ardaguler`, Dec 5, 2026):** After his voice cracked asking a referee *“¿Árbitro, amarilla?”*, teammates Brahim Díaz, Dean Huijsen, and Pitarch hilariously imitated him on the trip to Athletic Bilbao — Arda filmed it and posted the clip on Instagram. [Read via Tribuna.com](https://tribuna.com/en/blogs/real-madrid-teammates-hilariously-troll-arda-guler-over-vira/)
+- **Contract Extension Through 2032 (`@ardaguler`, Nov 18, 2026):** Marked his long-term Real Madrid renewal with a celebratory message to fans on Instagram. [Read via Goal.com](https://www.goal.com/en/news/official-real-madrid-extend-arda-gueler-s-contract/blt82fa7164fc476d8c)
+- **Erling Haaland's “Born For This Moment” Repost (`@erling`, Apr 16, 2026):** Haaland reposted Arda's iconic goal celebration against Bayern Munich, sparking a massive viral wave. [Read via Turkish-Football](https://turkish-football.com/born-for-this-moment-erling-haaland-stunned-by-real-madrids-arda-guler-against-bayern-munich/)
+
 ## Data Sources & Methodology
 
 - **Snapshot data (Dec 20, 2026):** Google Sports Data, Wikipedia career tables (Dec 14, 2026), and Real Madrid CF official 2026/27 squad numbers.
