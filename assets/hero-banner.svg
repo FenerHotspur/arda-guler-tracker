@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 390" width="1280" height="390" role="img" aria-label="Arda Guler Football Performance Tracker">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0E1015"/>
+      <stop offset="55%" stop-color="#090A0D"/>
+      <stop offset="100%" stop-color="#14110B"/>
+    </linearGradient>
+    <radialGradient id="goldGlow" cx="85%" cy="40%" r="42%">
+      <stop offset="0%" stop-color="#C9A44C" stop-opacity="0.18"/>
+      <stop offset="62%" stop-color="#C9A44C" stop-opacity="0.03"/>
+      <stop offset="100%" stop-color="#C9A44C" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="topRule" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#C9A44C"/>
+      <stop offset="50%" stop-color="#DFC378"/>
+      <stop offset="100%" stop-color="#C9A44C" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="titleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#DCE1E8"/>
+    </linearGradient>
+    <clipPath id="clip">
+      <rect x="0" y="0" width="1280" height="390" rx="18"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#clip)">
+    <rect width="1280" height="390" fill="url(#bgGrad)"/>
+    <rect width="1280" height="390" fill="url(#goldGlow)"/>
+
+    <!-- Minimal pitch geometry -->
+    <g stroke="#FFFFFF" stroke-opacity="0.055" fill="none" stroke-width="1.4">
+      <circle cx="1095" cy="195" r="225"/>
+      <circle cx="1095" cy="195" r="118"/>
+      <circle cx="1095" cy="195" r="14" stroke="#C9A44C" stroke-opacity="0.32"/>
+      <line x1="870" y1="0" x2="870" y2="390"/>
+      <line x1="0" y1="312" x2="1280" y2="312" stroke-opacity="0.06"/>
+    </g>
+
+    <!-- Stylized numeral watermark -->
+    <text x="1092" y="276" text-anchor="middle"
+          font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
+          font-size="228" font-weight="800" letter-spacing="-10"
+          fill="#FFFFFF" fill-opacity="0.036">15</text>
+
+    <rect x="0" y="0" width="1280" height="3" fill="url(#topRule)"/>
+
+    <!-- Original AG monogram -->
+    <g transform="translate(64, 52)">
+      <rect x="0" y="0" width="38" height="38" rx="8" fill="#FFFFFF"/>
+      <text x="19" y="25" text-anchor="middle"
+            font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
+            font-size="16" font-weight="800" letter-spacing="0.4" fill="#0B0C10">AG</text>
+      <text x="52" y="24"
+            font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
+            font-size="12" font-weight="700" letter-spacing="3.2" fill="#B8C0CC">
+        REAL MADRID CF  ·  MIDFIELDER  ·  #15
+      </text>
+    </g>
+
+    <!-- Right pill -->
+    <g transform="translate(960, 52)">
+      <rect x="0" y="0" width="256" height="36" rx="18" fill="#FFFFFF" fill-opacity="0.04" stroke="#C9A44C" stroke-opacity="0.38"/>
+      <circle cx="20" cy="18" r="4" fill="#DFC378"/>
+      <text x="34" y="22.5"
+            font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
+            font-size="11.5" font-weight="700" letter-spacing="1.7" fill="#F7F8FA">
+        2026–27 SEASON  ·  VERIFIED
+      </text>
+    </g>
+
+    <text x="64" y="182"
+          font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
+          font-size="78" font-weight="800" letter-spacing="-2" fill="url(#titleGrad)">
+      ARDA GÜLER
+    </text>
+
+    <text x="66" y="222"
+          font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
+          font-size="15.5" font-weight="700" letter-spacing="3.6" fill="#DFC378">
+      THE TURKISH MAGICIAN — FOOTBALL PERFORMANCE TRACKER
+    </text>
+
+    <text x="66" y="264"
+          font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
+          font-size="16" font-weight="400" fill="#B8C0CC">
+      Tracking the performances, development, creativity, and statistical evolution of one of Europe’s most exciting Turkish football talents.
+    </text>
+
+    <line x1="64" y1="312" x2="1216" y2="312" stroke="#FFFFFF" stroke-opacity="0.09"/>
+    <text x="64" y="349"
+          font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
+          font-size="12" font-weight="700" letter-spacing="2.6" fill="#B8C0CC">
+      THE ART OF FOOTBALL, MEASURED.
+    </text>
+    <text x="1216" y="349" text-anchor="end"
+          font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif"
+          font-size="12" font-weight="500" letter-spacing="0.6" fill="#7B8494">
+      Snapshot: 2026-12-20  ·  La Liga: 17 apps / 1128 min
+    </text>
+
+    <rect x="0.75" y="0.75" width="1278.5" height="388.5" rx="17.5" fill="none" stroke="#242833" stroke-width="1.5"/>
+  </g>
+</svg>

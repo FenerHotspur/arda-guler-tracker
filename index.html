@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arda Güler — Football Performance Tracker</title>
+  <style>
+    :root {
+      --bg: #08090c; --surface: #101217; --elevated: #151820;
+      --border: #242833; --border-soft: rgba(255,255,255,0.08);
+      --white: #f7f8fa; --silver: #b8c0cc; --muted: #7b8494;
+      --gold: #c9a44c; --gold-soft: #dfc378;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background:
+        radial-gradient(ellipse 58% 36% at 88% 0%, rgba(201,164,76,0.12), transparent 68%),
+        radial-gradient(ellipse 46% 28% at 10% 0%, rgba(255,255,255,0.045), transparent 65%),
+        var(--bg);
+      color: var(--white); line-height: 1.5; min-height: 100vh; -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 1220px; margin: 0 auto; padding: 36px 24px 72px; }
+    .hero {
+      position: relative; overflow: hidden;
+      background: linear-gradient(135deg, #0e1015 0%, #090a0d 58%, #14110b 100%);
+      border: 1px solid var(--border); border-top: 2px solid var(--gold);
+      border-radius: 20px; padding: 46px 48px 34px; margin-bottom: 24px;
+    }
+    .hero-pitch { position: absolute; right: -40px; top: -20px; width: 420px; height: 420px; pointer-events: none; }
+    .hero-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; margin-bottom: 26px; position: relative; z-index: 2; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; font-size: 11.5px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--silver); }
+    .mono { width: 34px; height: 34px; border-radius: 8px; background: #fff; color: #0a0b0e; display: grid; place-items: center; font-size: 14px; font-weight: 800; }
+    .pill { display: inline-flex; align-items: center; gap: 8px; font-size: 11.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--white); background: rgba(255,255,255,0.04); border: 1px solid rgba(201,164,76,0.38); border-radius: 999px; padding: 7px 14px; }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--gold-soft); }
+    .hero h1 { position: relative; z-index: 2; font-size: clamp(38px, 6vw, 68px); font-weight: 800; letter-spacing: -0.03em; line-height: 0.98; background: linear-gradient(90deg, #ffffff 0%, #dce1e8 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero-sub { position: relative; z-index: 2; margin-top: 12px; font-size: 12.5px; font-weight: 700; letter-spacing: 0.24em; text-transform: uppercase; color: var(--gold-soft); }
+    .hero-desc { position: relative; z-index: 2; margin-top: 14px; max-width: 680px; font-size: 15.5px; color: var(--silver); }
+    .hero-foot { position: relative; z-index: 2; margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--border-soft); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 12px; color: var(--muted); }
+    .tagline { font-weight: 700; letter-spacing: 0.2em; text-transform: uppercase; color: var(--silver); }
+    .sec-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin: 28px 0 14px; }
+    .sec-head h2 { font-size: 13px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: var(--silver); }
+    .sec-head .meta { font-size: 12px; color: var(--muted); }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tabs button { background: rgba(255,255,255,0.04); color: var(--silver); border: 1px solid var(--border); border-radius: 999px; padding: 6px 14px; font-size: 12px; font-weight: 700; cursor: pointer; transition: 0.15s ease; }
+    .tabs button:hover { border-color: var(--gold-soft); color: #fff; }
+    .tabs button.active { background: var(--gold); border-color: var(--gold); color: #0a0b0e; }
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+    .kpi { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 18px; position: relative; overflow: hidden; }
+    .kpi.gold::after { content: ""; position: absolute; left: 0; top: 0; right: 0; height: 2px; background: var(--gold); }
+    .kpi-val { font-size: 29px; font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+    .kpi-val.na { font-size: 14px; font-weight: 600; color: var(--muted); padding-top: 9px; }
+    .kpi-lbl { font-size: 10.5px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-top: 7px; }
+    .charts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 24px; margin-bottom: 18px; }
+    .panel-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 16px; }
+    .panel-title { font-size: 14.5px; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; }
+    .panel-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .legend { display: flex; gap: 14px; font-size: 11.5px; font-weight: 700; color: var(--silver); }
+    .legend span { display: inline-flex; align-items: center; gap: 6px; }
+    .legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; }
+    .chart-box svg { width: 100%; height: auto; display: block; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 720px; font-variant-numeric: tabular-nums; }
+    th, td { padding: 11px 13px; text-align: right; border-bottom: 1px solid var(--border-soft); }
+    th:first-child, td:first-child, th.left, td.left { text-align: left; }
+    th { font-size: 10.5px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+    tbody tr:hover td { background: rgba(255,255,255,0.025); }
+    tbody tr.hl td { background: rgba(201,164,76,0.09); font-weight: 700; }
+    .badge { display: inline-block; font-size: 10.5px; font-weight: 700; padding: 3px 8px; border-radius: 999px; border: 1px solid var(--border); color: var(--silver); background: rgba(255,255,255,0.03); }
+    .badge.ucl { border-color: rgba(201,164,76,0.45); color: var(--gold-soft); }
+    .profile-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+    .prof { background: var(--elevated); border: 1px solid var(--border-soft); border-radius: 12px; padding: 14px 16px; }
+    .prof .k { font-size: 10.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+    .prof .v { font-size: 14.5px; font-weight: 700; }
+    .rec-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+    .rec { background: var(--elevated); border: 1px solid var(--border-soft); border-left: 2px solid var(--gold); border-radius: 12px; padding: 15px 17px; }
+    .rec-meta { display: flex; justify-content: space-between; font-size: 10.5px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-soft); margin-bottom: 6px; }
+    .rec-meta .date { color: var(--muted); font-weight: 600; }
+    .rec-title { font-size: 14.5px; font-weight: 700; margin-bottom: 4px; }
+    .rec-detail { font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+    #tooltip { position: fixed; pointer-events: none; background: rgba(11,12,16,0.96); border: 1px solid var(--border); border-top: 2px solid var(--gold); color: var(--white); padding: 8px 12px; border-radius: 8px; font-size: 12px; font-weight: 600; opacity: 0; transition: opacity 0.12s ease; z-index: 50; white-space: nowrap; }
+    footer { margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--border-soft); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; font-size: 12px; color: var(--muted); }
+    footer strong { color: var(--silver); }
+    @media (max-width: 900px) { .charts-grid { grid-template-columns: 1fr; } .hero { padding: 32px 24px 26px; } }
+    @media (max-width: 560px) { .wrap { padding: 20px 14px 48px; } .kpis { grid-template-columns: repeat(2, 1fr); } .hero-pitch { display: none; } }
+  </style>
+</head>
+<body>
+  <div id="tooltip"></div>
+  <div class="wrap">
+    <header class="hero">
+      <svg class="hero-pitch" viewBox="0 0 400 400" fill="none" aria-hidden="true">
+        <circle cx="240" cy="200" r="185" stroke="#fff" stroke-opacity="0.06" stroke-width="1.5"/>
+        <circle cx="240" cy="200" r="102" stroke="#fff" stroke-opacity="0.06" stroke-width="1.5"/>
+        <circle cx="240" cy="200" r="14" stroke="#C9A44C" stroke-opacity="0.34" stroke-width="1.5"/>
+        <text x="235" y="255" text-anchor="middle" font-size="180" font-weight="800" fill="#fff" fill-opacity="0.036">15</text>
+      </svg>
+      <div class="hero-top">
+        <div class="brand"><span class="mono">AG</span><span>Real Madrid CF · Midfielder · #15</span></div>
+        <div class="pill"><span class="dot"></span><span id="live-status">2026–27 Season</span></div>
+      </div>
+      <h1>ARDA GÜLER</h1>
+      <div class="hero-sub">The Turkish Magician — Football Performance Tracker</div>
+      <p class="hero-desc">Tracking the performances, development, creativity, and statistical evolution of one of Europe’s most exciting Turkish football talents.</p>
+      <div class="hero-foot">
+        <span class="tagline">The Art of Football, Measured.</span>
+        <span id="snapshot-meta">Snapshot: 2026-12-20</span>
+      </div>
+    </header>
+
+    <div class="sec-head">
+      <h2>Competition Snapshot</h2>
+      <div class="tabs" id="comp-tabs">
+        <button class="active" data-comp="la_liga">2026–27 La Liga</button>
+        <button data-comp="champions_league">2026–27 UCL</button>
+        <button data-comp="world_cup_2026">2026 World Cup</button>
+      </div>
+    </div>
+    <div class="kpis" id="kpi-grid"></div>
+
+    <div class="sec-head">
+      <h2>Performance Analytics</h2>
+      <span class="meta">La Liga dataset separated cleanly from cups &amp; Europe · Hover for exact values</span>
+    </div>
+    <div class="charts-grid">
+      <div class="panel" style="margin-bottom:0">
+        <div class="panel-head">
+          <div><div class="panel-title">Goals &amp; Assists Progression</div><div class="panel-sub">Real Madrid · La Liga seasons</div></div>
+          <div class="legend"><span><i style="background:#f7f8fa"></i>Goals</span><span><i style="background:#c9a44c"></i>Assists</span></div>
+        </div>
+        <div class="chart-box" id="chart-ga"></div>
+      </div>
+      <div class="panel" style="margin-bottom:0">
+        <div class="panel-head">
+          <div><div class="panel-title">Minutes &amp; Passing Accuracy</div><div class="panel-sub">Playing time vs. pass completion %</div></div>
+          <div class="legend"><span><i style="background:#f7f8fa"></i>Minutes</span><span><i style="background:#c9a44c"></i>Pass %</span></div>
+        </div>
+        <div class="chart-box" id="chart-min"></div>
+      </div>
+    </div>
+
+    <div class="sec-head">
+      <h2>Match Center (Recent Verified Appearances)</h2>
+      <span class="meta">Club &amp; international matches tagged separately</span>
+    </div>
+    <div class="panel">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th class="left">Date</th><th class="left">Competition</th><th class="left">Opponent</th>
+              <th>Min</th><th>G</th><th>A</th><th>Passes</th><th>Shots (SOT)</th>
+            </tr>
+          </thead>
+          <tbody id="match-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="sec-head">
+      <h2>Season-by-Season Club Career</h2>
+      <span class="meta">League, Cup, Europe &amp; Other · Through Dec 2026</span>
+    </div>
+    <div class="panel">
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th class="left">Club</th><th class="left">Season</th><th class="left">Division</th>
+              <th>League (A/G)</th><th>Cup (A/G)</th><th>Europe (A/G)</th><th>Other (A/G)</th><th>Total (A/G)</th>
+            </tr>
+          </thead>
+          <tbody id="career-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="sec-head">
+      <h2>Player Profile</h2>
+      <span class="meta">Verified club &amp; national team metadata</span>
+    </div>
+    <div class="panel">
+      <div class="profile-grid" id="profile-grid"></div>
+    </div>
+
+    <div class="sec-head">
+      <h2>Records &amp; Honours</h2>
+      <span class="meta">Verified milestones only</span>
+    </div>
+    <div class="panel">
+      <div class="rec-grid" id="rec-grid"></div>
+    </div>
+
+    <footer>
+      <div><strong>Arda Güler — The Art of Football, Measured.</strong> Independent fan analytics project; not affiliated with Real Madrid CF, UEFA, or FIFA.</div>
+      <div>Data source: <code>data/stats.json</code></div>
+    </footer>
+  </div>
+
+  <script>
+    const FALLBACK = {"player": {"name": "Arda Güler", "club": "Real Madrid CF", "number": 15, "position": "Attacking Midfielder", "nationality": "Turkish", "born": "2005-02-25", "birthplace": "Altındağ, Ankara, Türkiye", "height_cm": 176, "preferred_foot": "Left", "contract_until": "2032", "international_caps": 38, "international_goals": 8}, "last_updated": "2026-12-20", "sources": ["Google Sports Data (December 20, 2026 snapshot)", "Wikipedia — Arda Güler career tables (updated December 14, 2026)", "Real Madrid CF official 2026/27 squad numbers", "ESPN public athlete API (automated updater)"], "competitions_2026_27": {"la_liga": {"label": "2026–27 La Liga", "team": "Real Madrid CF", "scope": "Club · League", "apps": 17, "minutes": 1128, "goals": 5, "assists": 7, "shots": 26, "shots_on_target": 15, "chances_created": 53, "passes_completed": 585, "passes_total": 646, "pass_pct": 90, "dribbles_completed": 17, "crosses_successful": 30, "crosses_total": 91, "long_passes_successful": 28, "long_passes_total": 48, "was_fouled": 31, "yellow_cards": 1, "red_cards": 0, "xg": null, "xa": null, "key_passes": null}, "champions_league": {"label": "2026–27 UEFA Champions League", "team": "Real Madrid CF", "scope": "Club · European", "apps": 4, "minutes": 270, "goals": 1, "assists": 4, "shots": 3, "shots_on_target": 3, "chances_created": 10, "passes_completed": 162, "passes_total": 182, "pass_pct": 89, "dribbles_completed": 3, "crosses_successful": 9, "crosses_total": 28, "long_passes_successful": 3, "long_passes_total": 7, "was_fouled": 4, "yellow_cards": 0, "red_cards": 0, "xg": null, "xa": null, "key_passes": null}, "world_cup_2026": {"label": "2026 FIFA World Cup", "team": "Türkiye", "scope": "International · Tournament", "apps": 3, "minutes": 270, "goals": 1, "assists": 0, "shots": 9, "shots_on_target": 4, "chances_created": 6, "passes_completed": 167, "passes_total": 196, "pass_pct": 85, "dribbles_completed": 6, "crosses_successful": 3, "crosses_total": 16, "long_passes_successful": 1, "long_passes_total": 8, "was_fouled": 10, "yellow_cards": 0, "red_cards": 0, "xg": null, "xa": null, "key_passes": null}}, "real_madrid_la_liga_seasons": [{"season": "2023–24", "apps": 10, "minutes": 373, "goals": 6, "assists": 0, "shots": 10, "sot": 6, "passes_completed": 183, "passes_total": 207, "pass_pct": 88}, {"season": "2024–25", "apps": 28, "minutes": 1247, "goals": 3, "assists": 4, "shots": 23, "sot": 15, "passes_completed": 669, "passes_total": 719, "pass_pct": 93}, {"season": "2025–26", "apps": 33, "minutes": 2034, "goals": 4, "assists": 9, "shots": 37, "sot": 20, "passes_completed": 1111, "passes_total": 1221, "pass_pct": 90}, {"season": "2026–27", "apps": 17, "minutes": 1128, "goals": 5, "assists": 7, "shots": 26, "sot": 15, "passes_completed": 585, "passes_total": 646, "pass_pct": 90}], "real_madrid_ucl_seasons": [{"season": "2024–25", "apps": 7, "minutes": 142, "goals": 0, "assists": 0, "shots": 4, "sot": 1, "passes_completed": 78, "passes_total": 87, "pass_pct": 89}, {"season": "2025–26", "apps": 14, "minutes": 1033, "goals": 2, "assists": 4, "shots": 16, "sot": 9, "passes_completed": 508, "passes_total": 567, "pass_pct": 89}, {"season": "2026–27", "apps": 4, "minutes": 270, "goals": 1, "assists": 4, "shots": 3, "sot": 3, "passes_completed": 162, "passes_total": 182, "pass_pct": 89}], "career_club_table": [{"club": "Fenerbahçe", "season": "2021–22", "league": "Süper Lig", "lg_apps": 12, "lg_goals": 3, "cup_apps": 0, "cup_goals": 0, "eur_apps": 4, "eur_goals": 0, "other_apps": 0, "other_goals": 0, "total_apps": 16, "total_goals": 3}, {"club": "Fenerbahçe", "season": "2022–23", "league": "Süper Lig", "lg_apps": 20, "lg_goals": 4, "cup_apps": 5, "cup_goals": 1, "eur_apps": 10, "eur_goals": 1, "other_apps": 0, "other_goals": 0, "total_apps": 35, "total_goals": 6}, {"club": "Real Madrid", "season": "2023–24", "league": "La Liga", "lg_apps": 10, "lg_goals": 6, "cup_apps": 1, "cup_goals": 0, "eur_apps": 0, "eur_goals": 0, "other_apps": 1, "other_goals": 0, "total_apps": 12, "total_goals": 6}, {"club": "Real Madrid", "season": "2024–25", "league": "La Liga", "lg_apps": 28, "lg_goals": 3, "cup_apps": 6, "cup_goals": 2, "eur_apps": 7, "eur_goals": 0, "other_apps": 8, "other_goals": 1, "total_apps": 49, "total_goals": 6}, {"club": "Real Madrid", "season": "2025–26", "league": "La Liga", "lg_apps": 33, "lg_goals": 4, "cup_apps": 2, "cup_goals": 0, "eur_apps": 14, "eur_goals": 2, "other_apps": 2, "other_goals": 0, "total_apps": 51, "total_goals": 6}, {"club": "Real Madrid", "season": "2026–27", "league": "La Liga", "lg_apps": 17, "lg_goals": 5, "cup_apps": 0, "cup_goals": 0, "eur_apps": 4, "eur_goals": 1, "other_apps": 0, "other_goals": 0, "total_apps": 21, "total_goals": 6}], "recent_matches": [{"date": "2026-12-13", "competition": "La Liga", "opponent": "CA Osasuna", "venue": "H", "minutes": 79, "goals": 1, "assists": 1, "passes_completed": 42, "passes_total": 45, "shots": 2, "sot": 2, "tackles_won": null}, {"date": "2026-12-09", "competition": "Champions League", "opponent": "Arsenal FC", "venue": "A", "minutes": 90, "goals": 0, "assists": 0, "passes_completed": 48, "passes_total": 52, "shots": 0, "sot": 0, "tackles_won": 1}, {"date": "2026-12-06", "competition": "La Liga", "opponent": "Athletic Bilbao", "venue": "A", "minutes": 71, "goals": 0, "assists": 0, "passes_completed": 16, "passes_total": 17, "shots": 0, "sot": 0, "tackles_won": null}, {"date": "2026-12-02", "competition": "La Liga", "opponent": "Real Sociedad", "venue": "A", "minutes": 80, "goals": 1, "assists": 2, "passes_completed": 46, "passes_total": 49, "shots": 2, "sot": 1, "tackles_won": 2}, {"date": "2026-11-28", "competition": "La Liga", "opponent": "Deportivo Alavés", "venue": "H", "minutes": 60, "goals": 0, "assists": 0, "passes_completed": 56, "passes_total": 64, "shots": 0, "sot": 0, "tackles_won": 2}, {"date": "2026-11-24", "competition": "Champions League", "opponent": "PSV", "venue": "H", "minutes": 70, "goals": 0, "assists": 2, "passes_completed": 43, "passes_total": 49, "shots": 1, "sot": 1, "tackles_won": 3}, {"date": "2026-11-21", "competition": "La Liga", "opponent": "RC Celta de Vigo", "venue": "H", "minutes": 90, "goals": 0, "assists": 0, "passes_completed": 67, "passes_total": 72, "shots": 2, "sot": 0, "tackles_won": 2}, {"date": "2026-11-15", "competition": "UEFA Nations League", "opponent": "France", "venue": "A", "minutes": 90, "goals": 0, "assists": 1, "passes_completed": 34, "passes_total": 41, "shots": 2, "sot": 1, "tackles_won": 1}, {"date": "2026-11-12", "competition": "UEFA Nations League", "opponent": "Belgium", "venue": "H", "minutes": 90, "goals": 1, "assists": 0, "passes_completed": 43, "passes_total": 48, "shots": 3, "sot": 3, "tackles_won": 1}], "records_and_honors": [{"scope": "Euro", "date": "2024-06-18", "title": "Youngest player to score on Euro debut", "detail": "Netted at 19 yrs, 114 days at Euro 2024 — breaking Cristiano Ronaldo's record of 19 yrs, 128 days (Euro 2004)."}, {"scope": "Euro", "date": "2024-07", "title": "3rd teenager with a goal & assist in a single Euro", "detail": "Joined Cristiano Ronaldo and Wayne Rooney as the only teenagers to achieve both at one European Championship."}, {"scope": "World Cup", "date": "2026-06-26", "title": "Youngest World Cup goalscorer for Türkiye", "detail": "Scored in a 3–2 win over the United States at the 2026 FIFA World Cup and earned Man of the Match honors."}, {"scope": "UEFA", "date": "2026-05", "title": "Champions League Breakthrough Player of the Season", "detail": "Selected by UEFA's Technical Observer Group for 2025–26 after posting 2 goals and 4 assists in 14 UCL matches."}, {"scope": "Club", "date": "2026-11-18", "title": "Real Madrid contract extension through 2032", "detail": "Signed a long-term extension cementing his role in Real Madrid's midfield."}]};
+    const tip = document.getElementById("tooltip");
+    const showTip = (e, t) => { tip.textContent = t; tip.style.opacity = "1"; tip.style.left = Math.min(e.clientX + 14, innerWidth - 220) + "px"; tip.style.top = (e.clientY - 38) + "px"; };
+    const hideTip = () => { tip.style.opacity = "0"; };
+    const per90 = (val, min) => (min > 0) ? (val / (min / 90)).toFixed(2) : "—";
+
+    function renderKPIs(c) {
+      const items = [
+        { v: c.apps, l: "Appearances", g: true },
+        { v: c.minutes.toLocaleString() + "'", l: "Minutes Played" },
+        { v: c.goals, l: "Goals", g: true },
+        { v: c.assists, l: "Assists", g: true },
+        { v: per90(c.goals, c.minutes), l: "Goals / 90" },
+        { v: per90(c.assists, c.minutes), l: "Assists / 90" },
+        { v: `${c.shots} (${c.shots_on_target})`, l: "Shots (On Target)" },
+        { v: c.chances_created, l: "Chances Created", g: true },
+        { v: `${c.pass_pct}%`, l: `Pass Acc. (${c.passes_completed}/${c.passes_total})` },
+        { v: c.dribbles_completed, l: "Dribbles Completed" },
+        { v: "Not tracked", l: "xG / xA", na: true }
+      ];
+      document.getElementById("kpi-grid").innerHTML = items.map(i =>
+        `<div class="kpi ${i.g ? "gold" : ""}"><div class="kpi-val ${i.na ? "na" : ""}">${i.v}</div><div class="kpi-lbl">${i.l}</div></div>`
+      ).join("");
+    }
+
+    function renderCharts(seasons) {
+      const w = 540, h = 260, pl = 38, pr = 18, pt = 20, pb = 36, cw = w-pl-pr, ch = h-pt-pb;
+      const yp = v => pt + ch - (v / 11) * ch;
+      const gw = cw / seasons.length, bw = 20, bg = 6, tot = bw*2+bg;
+      let ga = `<svg viewBox="0 0 ${w} ${h}">`;
+      [0,2,4,6,8,10].forEach(t => { ga += `<line x1="${pl}" y1="${yp(t)}" x2="${w-pr}" y2="${yp(t)}" stroke="#1d212b"/><text x="${pl-8}" y="${yp(t)+4}" text-anchor="end" font-size="10.5" fill="#7b8494">${t}</text>`; });
+      seasons.forEach((s, i) => {
+        const gx = pl + i*gw + (gw-tot)/2, cx = pl + i*gw + gw/2;
+        ga += `<text x="${cx}" y="${h-12}" text-anchor="middle" font-size="10.5" font-weight="600" fill="#b8c0cc">${s.season}${i===seasons.length-1?"*":""}</text>`;
+        [["goals","#f7f8fa","Goals"],["assists","#c9a44c","Assists"]].forEach(([k,col,lbl], j) => {
+          const bx = gx + j*(bw+bg), by = yp(s[k]), bh = Math.max(0, yp(0)-by);
+          ga += `<rect x="${bx}" y="${by}" width="${bw}" height="${bh}" rx="4" fill="${col}" style="cursor:pointer" data-tip="${s.season} · ${lbl}: ${s[k]}"/>`;
+        });
+      });
+      ga += `</svg>`;
+      document.getElementById("chart-ga").innerHTML = ga;
+
+      const pr2 = 42, cw2 = w-pl-pr2;
+      const xp = i => pl + (i / Math.max(1, seasons.length-1)) * cw2;
+      const ym = v => pt + ch - (v / 2400) * ch;
+      const yp2 = v => pt + ch - ((v - 80) / 20) * ch;
+      let mp = `<svg viewBox="0 0 ${w} ${h}">`;
+      [0,600,1200,1800,2400].forEach(t => { mp += `<line x1="${pl}" y1="${ym(t)}" x2="${w-pr2}" y2="${ym(t)}" stroke="#1d212b"/><text x="${pl-8}" y="${ym(t)+4}" text-anchor="end" font-size="10" fill="#7b8494">${t}</text>`; });
+      [80,85,90,95,100].forEach(t => { mp += `<text x="${w-pr2+8}" y="${yp2(t)+4}" font-size="10" fill="#dfc378">${t}%</text>`; });
+      const dm = seasons.map((s,i)=>`${i===0?"M":"L"} ${xp(i)} ${ym(s.minutes)}`).join(" ");
+      const dp = seasons.map((s,i)=>`${i===0?"M":"L"} ${xp(i)} ${yp2(s.pass_pct)}`).join(" ");
+      mp += `<path d="${dm}" fill="none" stroke="#f7f8fa" stroke-width="2.4"/><path d="${dp}" fill="none" stroke="#c9a44c" stroke-width="2.4"/>`;
+      seasons.forEach((s,i) => {
+        mp += `<text x="${xp(i)}" y="${h-12}" text-anchor="middle" font-size="10.5" font-weight="600" fill="#b8c0cc">${s.season}${i===seasons.length-1?"*":""}</text>`;
+        mp += `<circle cx="${xp(i)}" cy="${ym(s.minutes)}" r="4.5" fill="#08090c" stroke="#f7f8fa" stroke-width="2" style="cursor:pointer" data-tip="${s.season} · Minutes: ${s.minutes}'"/>`;
+        mp += `<circle cx="${xp(i)}" cy="${yp2(s.pass_pct)}" r="4.5" fill="#08090c" stroke="#c9a44c" stroke-width="2" style="cursor:pointer" data-tip="${s.season} · Pass %: ${s.pass_pct}%"/>`;
+      });
+      mp += `</svg>`;
+      document.getElementById("chart-min").innerHTML = mp;
+
+      document.querySelectorAll("[data-tip]").forEach(el => {
+        el.addEventListener("mousemove", e => showTip(e, el.dataset.tip));
+        el.addEventListener("mouseleave", hideTip);
+      });
+    }
+
+    function render(data) {
+      document.getElementById("live-status").textContent = `2026–27 · Updated ${data.last_updated}`;
+      document.getElementById("snapshot-meta").textContent = `Snapshot: ${data.last_updated} · Real Madrid Contract through ${data.player.contract_until}`;
+      renderKPIs(data.competitions_2026_27.la_liga);
+      document.querySelectorAll("#comp-tabs button").forEach(btn => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#comp-tabs button").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          renderKPIs(data.competitions_2026_27[btn.dataset.comp]);
+        });
+      });
+      renderCharts(data.real_madrid_la_liga_seasons);
+
+      document.getElementById("match-body").innerHTML = data.recent_matches.map(m => `
+        <tr>
+          <td class="left">${m.date}</td>
+          <td class="left"><span class="badge ${m.competition.includes("Champions") ? "ucl" : ""}">${m.competition}</span></td>
+          <td class="left">${m.opponent} (${m.venue})</td>
+          <td>${m.minutes}'</td><td>${m.goals}</td><td>${m.assists}</td>
+          <td>${m.passes_completed}/${m.passes_total}</td><td>${m.shots} (${m.sot})</td>
+        </tr>
+      `).join("");
+
+      document.getElementById("career-body").innerHTML = data.career_club_table.map((r, i) => `
+        <tr class="${i === data.career_club_table.length-1 ? "hl" : ""}">
+          <td class="left">${r.club}</td><td class="left">${r.season}</td><td class="left">${r.league}</td>
+          <td>${r.lg_apps} / ${r.lg_goals}</td><td>${r.cup_apps} / ${r.cup_goals}</td>
+          <td>${r.eur_apps} / ${r.eur_goals}</td><td>${r.other_apps} / ${r.other_goals}</td>
+          <td>${r.total_apps} / ${r.total_goals}</td>
+        </tr>
+      `).join("");
+
+      const p = data.player;
+      document.getElementById("profile-grid").innerHTML = [
+        ["Name", p.name], ["Club", `${p.club} (#${p.number})`], ["Position", p.position],
+        ["Nationality", p.nationality], ["International", `${p.international_caps} caps · ${p.international_goals} goals`],
+        ["Playing Identity", "Creativity, technical ability, vision & attacking contribution"]
+      ].map(([k,v]) => `<div class="prof"><div class="k">${k}</div><div class="v">${v}</div></div>`).join("");
+
+      document.getElementById("rec-grid").innerHTML = data.records_and_honors.map(r => `
+        <div class="rec"><div class="rec-meta"><span>${r.scope}</span><span class="date">${r.date}</span></div><div class="rec-title">${r.title}</div><div class="rec-detail">${r.detail}</div></div>
+      `).join("");
+    }
+
+    fetch("./data/stats.json", { cache: "no-store" })
+      .then(r => r.ok ? r.json() : Promise.reject())
+      .then(render)
+      .catch(() => render(FALLBACK));
+  </script>
+</body>
+</html>
