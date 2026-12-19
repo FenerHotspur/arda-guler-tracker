@@ -164,6 +164,37 @@ Verified senior club career statistics separated by division, domestic cup, Euro
 - **Contract Extension Through 2032 (`@ardaguler`, Nov 18, 2026):** Marked his long-term Real Madrid renewal with a celebratory message to fans on Instagram. [Read via Goal.com](https://www.goal.com/en/news/official-real-madrid-extend-arda-gueler-s-contract/blt82fa7164fc476d8c)
 - **Erling Haaland's “Born For This Moment” Repost (`@erling`, Apr 16, 2026):** Haaland reposted Arda's iconic goal celebration against Bayern Munich, sparking a massive viral wave. [Read via Turkish-Football](https://turkish-football.com/born-for-this-moment-erling-haaland-stunned-by-real-madrids-arda-guler-against-bayern-munich/)
 
+## Loyal X (Twitter) Community *(Unranked)*
+
+> Listed in no particular order. X does not publish an official fan loyalty ranking; curated from public football coverage and community submissions.
+
+- [**@Gilld**](https://x.com/Gilld) — Community-nominated Arda Güler & Real Madrid watcher; quoted by *Real France* and *Fanatik EN*.
+- [**@MadridXtra**](https://x.com/MadridXtra) — Fast Real Madrid news, match stats, and Arda Güler creative-leader updates.
+- [**@xaosland**](https://x.com/xaosland) — Multilingual Real Madrid & Arda Güler matchday commentary.
+- [**@nur8992nur**](https://x.com/nur8992nur) — Turkish-language Arda Güler & Hala Madrid coverage.
+- [**@10ArdagulerFan**](https://x.com/10ArdagulerFan) — Independent dedicated Arda Güler fan & transfer-news account.
+
+## Best Reads & Tactical Articles
+
+- [**Arda Güler Scout Report At Real Madrid 2025/2026**](https://totalfootballanalysis.com/player-analysis/arda-guler-scout-report-real-madrid-2025-2026-analysis-tactics) — *Total Football Analysis* (Oct 31, 2025): Right half-space No. 10, tempo regulation, scanning, and pressing.
+- [**Xabi Alonso's New Florian Wirtz? — Real Madrid Scout Report**](https://totalfootballanalysis.com/player-analysis/arda-guler-scout-report-real-madrid-2025-2026-analysis) — *Total Football Analysis* (Jul 11, 2025): Tactical comparison with Wirtz's role under Xabi Alonso.
+- [**Arda Güler Scouting Report At Fenerbahçe**](https://totalfootballanalysis.com/article/arda-guler-202122-scout-report-tactical-analysis-tactics) — *Total Football Analysis* (Apr 29, 2025): Deep progression and Süper Lig conversion rate behind Mesut Özil.
+- [**The New Arda Güler: Physical Transformation That Shook Real Madrid**](https://www.fanatik.com.tr/en/the-new-arda-guler-physical-transformation-that-shook-real-madrid-2590296) — *Fanatik EN* (Aug 6, 2025): Strength and endurance leap into a 90-minute starter.
+- [**Turning Patience Into Leverage**](https://spanishfootballdesk.com/) — *The Spanish Football Desk* (Oct 18, 2026): Contract extension and midfield influence in La Liga.
+- [**Güler envoie un message à Mourinho (FR)**](https://real-france.fr/guler-envoie-un-message-a-mourinho/) — *Real France* (Sep 26, 2026): Post-Kroos and post-Modrić midfield era.
+
+## Technical DNA — Legends & Modern Benchmarks
+
+| Player | Profile | Why It Matches |
+| --- | --- | --- |
+| **Mesut Özil** | Past Legend · Left-footed No. 10 | Disguised final passes, effortless scanning, right half-space vision |
+| **Guti** | Past Legend · Real Madrid No. 14 | Unpredictable line-breaking through balls and Bernabéu flair |
+| **David Silva** | Past Legend · *El Mago* | Tight-space body feints and calm manipulation in crowded half-spaces |
+| **Luka Modrić** | Past Legend · Midfield Orchestrator | Press resistance and tempo regulation across deeper and advanced zones |
+| **Florian Wirtz** | Modern Benchmark · Attacking Midfielder | Closest tactical role comparison for Xabi Alonso's half-space creator |
+| **Martin Ødegaard** | Modern Benchmark · Left-footed Creator | Former Madrid prodigy turned right half-space conductor & set-piece leader |
+| **Isco** | Modern Benchmark · Between-the-Lines | Close control and unlocking low defensive blocks in La Liga |
+
 ## Data Sources & Methodology
 
 - **Snapshot data (Dec 20, 2026):** Google Sports Data, Wikipedia career tables (Dec 14, 2026), and Real Madrid CF official 2026/27 squad numbers.
