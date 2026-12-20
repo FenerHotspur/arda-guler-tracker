@@ -1,0 +1,124 @@
+{
+  "updated_at": "2026-12-20T22:20:00Z",
+  "philosophy": "Every player, tactician, and pioneer who shaped football deserves lasting recognition.",
+  "source_policy": "Verified public encyclopedia and official governing body HTTPS links only. No fabricated stats or quotes.",
+  "collections": [
+    {
+      "id": "forgotten-legends",
+      "en": "Forgotten Football Legends",
+      "tr": "Unutulmuş Futbol Efsaneleri"
+    },
+    {
+      "id": "turkish-legends",
+      "en": "Underrated Turkish Footballers",
+      "tr": "Değeri Az Bilinen Türk Futbolcular"
+    },
+    {
+      "id": "european-pioneers",
+      "en": "European Football Pioneers",
+      "tr": "Avrupa Futbolunun Öncüleri"
+    },
+    {
+      "id": "historic-teams",
+      "en": "Historic Players & Teams",
+      "tr": "Tarihi Oyuncular ve Takımlar"
+    },
+    {
+      "id": "tactical-evolution",
+      "en": "Football Culture & Tactical Evolution",
+      "tr": "Futbol Kültürü ve Taktik Evrim"
+    },
+    {
+      "id": "historic-matches",
+      "en": "Important Historical Matches",
+      "tr": "Tarihi Maçlar"
+    },
+    {
+      "id": "unsung-contributors",
+      "en": "Contributors Who Deserve Recognition",
+      "tr": "Hatırlanmayı Hak Eden İsimler"
+    }
+  ],
+  "profiles": [
+    {
+      "id": "lefter-kucukandonyadis",
+      "name": "Lefter Küçükandonyadis",
+      "collection": "turkish-legends",
+      "period": "1943–1965",
+      "role": "Forward · Turkish Legend",
+      "summary_en": "Known as 'Ordinaryüs', Lefter became one of the most celebrated figures in Turkish football history with Fenerbahçe and the Türkiye national team, also playing abroad in Italy and France.",
+      "summary_tr": "'Ordinaryüs' lakaplı Lefter, Fenerbahçe ve A Milli Takım tarihinin en büyük simgelerinden biri oldu; İtalya ve Fransa'da da forma giyerek Türk futbolunu temsil etti.",
+      "source_url": "https://en.wikipedia.org/wiki/Lefter_K%C3%BC%C3%A7%C3%BCkandonyadis"
+    },
+    {
+      "id": "metin-oktay",
+      "name": "Metin Oktay",
+      "collection": "turkish-legends",
+      "period": "1952–1969",
+      "role": "Striker · 'Taçsız Kral'",
+      "summary_en": "Iconic Turkish forward celebrated for his finishing, sportsmanship, and enduring cultural impact on Turkish football.",
+      "summary_tr": "Bitiriciliği, centilmenliği ve Türk futbol kültüründeki kalıcı etkisiyle 'Taçsız Kral' olarak anılan efsane golcü.",
+      "source_url": "https://en.wikipedia.org/wiki/Metin_Oktay"
+    },
+    {
+      "id": "matthias-sindelar",
+      "name": "Matthias Sindelar",
+      "collection": "forgotten-legends",
+      "period": "1918–1939",
+      "role": "Forward · 'Der Papierene'",
+      "summary_en": "Star of Austria's famed 1930s 'Wunderteam', whose intelligence, dribbling, and movement helped pioneer modern attacking play.",
+      "summary_tr": "1930'ların ünlü Avusturya 'Wunderteam' takımının yıldızı; zekâsı ve topsuz oyunuyla modern hücum futbolunun öncülerinden.",
+      "source_url": "https://en.wikipedia.org/wiki/Matthias_Sindelar"
+    },
+    {
+      "id": "nandor-hidegkuti",
+      "name": "Nándor Hidegkuti",
+      "collection": "tactical-evolution",
+      "period": "1935–1958",
+      "role": "Deep-Lying Forward · Tactical Pioneer",
+      "summary_en": "Engine of Hungary's 1950s 'Mighty Magyars', famously pioneering the deep-lying center-forward ('false nine') role.",
+      "summary_tr": "1950'ler Macaristan 'Mighty Magyars' takımında sahte 9 (derinde oynayan forvet) rolünü dünyaya tanıtan taktik öncü.",
+      "source_url": "https://en.wikipedia.org/wiki/N%C3%A1ndor_Hidegkuti"
+    },
+    {
+      "id": "garrincha",
+      "name": "Garrincha",
+      "collection": "historic-teams",
+      "period": "1953–1972",
+      "role": "Winger · World Cup Champion",
+      "summary_en": "Two-time World Cup winner with Brazil whose joy, dribbling artistry, and resilience defined football culture.",
+      "summary_tr": "Brezilya ile iki kez Dünya Kupası kazanan, çalım sanatı ve sahadaki neşesiyle futbol kültürünün simgesi olmuş kanat oyuncusu.",
+      "source_url": "https://en.wikipedia.org/wiki/Garrincha"
+    },
+    {
+      "id": "england-hungary-1953",
+      "name": "England 3–6 Hungary (1953)",
+      "collection": "historic-matches",
+      "period": "1953",
+      "role": "Historic Match · Wembley",
+      "summary_en": "Dubbed the 'Match of the Century', Hungary's victory at Wembley reshaped European tactical thinking around movement, pressing, and fluid positions.",
+      "summary_tr": "'Yüzyılın Maçı' olarak anılan Wembley zaferi, Avrupa futbolunun taktik anlayışını hareketlilik ve pozisyonel akışkanlık yönünde değiştirdi.",
+      "source_url": "https://en.wikipedia.org/wiki/Match_of_the_Century_(1953_football_match)"
+    },
+    {
+      "id": "santiago-bernabeu",
+      "name": "Santiago Bernabéu",
+      "collection": "unsung-contributors",
+      "period": "1911–1978",
+      "role": "Player · Coach · President",
+      "summary_en": "Played a pivotal role in establishing the European Cup and shaping modern European club football.",
+      "summary_tr": "Avrupa Şampiyon Kulüpler Kupası'nın kuruluşunda ve modern Avrupa kulüp futbolunun şekillenmesinde belirleyici rol oynadı.",
+      "source_url": "https://en.wikipedia.org/wiki/Santiago_Bernab%C3%A9u"
+    },
+    {
+      "id": "just-fontaine",
+      "name": "Just Fontaine",
+      "collection": "european-pioneers",
+      "period": "1950–1962",
+      "role": "Striker · World Cup Record Holder",
+      "summary_en": "Scored a record 13 goals in a single FIFA World Cup tournament (1958) before injury cut his playing career short.",
+      "summary_tr": "Tek bir Dünya Kupası'nda (1958) attığı 13 golle kırılması güç bir rekora imza atan Fransız golcü.",
+      "source_url": "https://en.wikipedia.org/wiki/Just_Fontaine"
+    }
+  ]
+}
