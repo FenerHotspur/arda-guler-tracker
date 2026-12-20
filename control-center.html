@@ -22,7 +22,7 @@
     a { color: inherit; }
     .wrap { max-width: 1180px; margin: 0 auto; padding: 0 22px; }
     header.top { position: sticky; top: 0; z-index: 20; background: rgba(6,7,10,0.88); backdrop-filter: blur(14px); border-bottom: 1px solid var(--border-soft); }
-    .top-in { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0; flex-wrap: wrap; }
+    .top-in { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 22px; flex-wrap: wrap; }
     .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-family: var(--font-display); font-size: 18px; font-weight: 700; letter-spacing: 0.04em; }
     .badge { display: inline-grid; place-items: center; width: 34px; height: 34px; border: 1px solid var(--gold); color: var(--gold); border-radius: 50%; font-size: 13px; }
     nav.nav { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; font-size: 12.5px; letter-spacing: 0.08em; text-transform: uppercase; }
@@ -160,7 +160,7 @@
           ops_t: "Individual Operations", ops_n: "Each opens the Master Autonomous Orchestrator page; pick the matching operation in GitHub's “Run workflow” menu.",
           ag_t: "8 Autonomous Agents", wf_t: "Scheduled Workflows", th_wf: "Workflow", th_sch: "Schedule (UTC)", th_link: "Actions Link",
           sch_upd: "Daily 08:30 + match nights 23:15", sch_daily: "Daily 09:45", sch_week: "Mon 07:20 / 1st 07:50", sch_manual: "Manual (workflow_dispatch)",
-          stats: "stats", issues: "issues", dispatch: "Dispatch",
+          stats: "stats", issues: "issues", dispatch: "Dispatch", healthy: "Healthy", warning: "Warning", degraded: "Degraded", critical: "Critical",
           op_all: ["Update Everything", "Runs verification, digest, health tests, rollback checks and all 8 agents."],
           op_research: ["Data Research", "Refreshes the daily football legend and latest verified match digest."],
           op_verify: ["Content Verification", "Validates the 7 collections, unique IDs and HTTPS sources."],
@@ -179,7 +179,7 @@
           ops_t: "Tekil Kontroller", ops_n: "Her biri Master Autonomous Orchestrator sayfasını açar; GitHub'ın “Run workflow” menüsünden ilgili işlemi seçin.",
           ag_t: "8 Otonom Ajan", wf_t: "Zamanlanmış İş Akışları", th_wf: "İş Akışı", th_sch: "Takvim (UTC)", th_link: "Actions Bağlantısı",
           sch_upd: "Her gün 08:30 + maç geceleri 23:15", sch_daily: "Her gün 09:45", sch_week: "Pzt 07:20 / Ayın 1'i 07:50", sch_manual: "Manuel (workflow_dispatch)",
-          stats: "istatistik", issues: "sorun", dispatch: "Başlat",
+          stats: "istatistik", issues: "sorun", dispatch: "Başlat", healthy: "Sağlıklı", warning: "Uyarı", degraded: "Bozulmuş", critical: "Kritik",
           op_all: ["Her Şeyi Güncelle", "Doğrulama, özet, sağlık testleri, geri alma kontrolleri ve 8 ajanı çalıştırır."],
           op_research: ["Veri Araştırması", "Günün futbol efsanesini ve son doğrulanmış maç özetini yeniler."],
           op_verify: ["İçerik Doğrulama", "7 koleksiyonu, benzersiz ID'leri ve HTTPS kaynakları denetler."],
@@ -217,7 +217,7 @@
           return `<div class="op"><h3>${esc(title)}</h3><p>${esc(desc)}</p><a href="${WF}" target="_blank" rel="noopener noreferrer">${esc(t("dispatch"))} (${op}) ↗</a></div>`;
         }).join("");
         if (health) {
-          document.getElementById("v_health").textContent = String(health.overall_status || "—").toUpperCase();
+          document.getElementById("v_health").textContent = health.overall_status ? t(health.overall_status) : "—";
           document.getElementById("s_health").textContent = `${t("issues")}: ${health.issue_count ?? "—"}`;
           document.getElementById("v_upd").textContent = String(health.generated_at || "—").slice(0, 10);
           document.getElementById("s_upd").textContent = `${t("stats")}: ${(health.data_integrity || {}).stats_updated || "—"}`;
