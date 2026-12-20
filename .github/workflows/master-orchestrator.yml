@@ -1,0 +1,99 @@
+name: Master Autonomous Orchestrator
+
+on:
+  workflow_dispatch:
+    inputs:
+      operation:
+        description: "Operation to execute"
+        required: true
+        default: "all"
+        type: choice
+        options:
+          - all
+          - research
+          - verify
+          - tests
+          - security
+          - repair
+          - agents
+          - report
+
+permissions:
+  contents: read
+
+concurrency:
+  group: arda-master-orchestrator
+  cancel-in-progress: false
+
+jobs:
+  orchestrate:
+    name: Master Control Execution (${{ github.event.inputs.operation || 'all' }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Run Content Verification & Heritage Validation
+        if: github.event.inputs.operation == 'all' || github.event.inputs.operation == 'verify'
+        run: python3 scripts/validate_football_heritage.py
+
+      - name: Run Data Research & Daily Digest
+        if: github.event.inputs.operation == 'all' || github.event.inputs.operation == 'research' || github.event.inputs.operation == 'report'
+        run: python3 scripts/daily_digest.py
+
+      - name: Run Website Health Tests & Live Probes
+        if: github.event.inputs.operation == 'all' || github.event.inputs.operation == 'tests' || github.event.inputs.operation == 'report'
+        run: python3 scripts/health_audit.py --mode daily --check-live --write-status
+
+      - name: Run Self-Repair & Rollback Verification
+        if: github.event.inputs.operation == 'all' || github.event.inputs.operation == 'repair'
+        run: |
+          python3 scripts/self_heal.py --snapshot
+          python3 scripts/self_heal.py --verify-manifest
+          python3 scripts/self_heal.py --simulate-failure
+
+      - name: Run 8 Autonomous Agents (incl. Security & Design Guardian)
+        if: github.event.inputs.operation == 'all' || github.event.inputs.operation == 'agents' || github.event.inputs.operation == 'security'
+        run: python3 scripts/agents_orchestrator.py --write
+
+      - name: Commit updated public dashboard JSONs only if changed
+        run: |
+          TARGET="HEALTH_STATUS.json MAINTENANCE_LOG.md data/daily_digest.json data/backup_manifest.json data/agent_activity.json"
+          if git diff --quiet -- $TARGET && \
+             [ -z "$(git ls-files --others --exclude-standard -- $TARGET)" ]; then
+            echo "No orchestration changes. Skipping commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add $TARGET
+          git commit -m "chore: master orchestrator (${{ github.event.inputs.operation || 'all' }}) $(date -u +%Y-%m-%d) [skip ci]"
+          git push origin main
+
+      - name: Upload execution summary artifact
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: master-orchestrator-outputs
+          path: |
+            HEALTH_STATUS.json
+            data/daily_digest.json
+            data/agent_activity.json
+          retention-days: 30

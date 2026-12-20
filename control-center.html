@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arda Güler Tracker — Master Control Center</title>
+  <meta name="description" content="Zero-token control center for the Arda Güler Tracker autonomous workflows and 8 agents." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #06070a; --surface: #0d0f14; --elevated: #13161d;
+      --border: rgba(255,255,255,0.09); --border-soft: rgba(255,255,255,0.06);
+      --white: #f8f9fb; --silver: #c2cad6; --muted: #7f8999;
+      --gold: #c9a44c; --gold-soft: #e2c980;
+      --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--white); font-family: var(--font-sans); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 22px; }
+    header.top { position: sticky; top: 0; z-index: 20; background: rgba(6,7,10,0.88); backdrop-filter: blur(14px); border-bottom: 1px solid var(--border-soft); }
+    .top-in { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-family: var(--font-display); font-size: 18px; font-weight: 700; letter-spacing: 0.04em; }
+    .badge { display: inline-grid; place-items: center; width: 34px; height: 34px; border: 1px solid var(--gold); color: var(--gold); border-radius: 50%; font-size: 13px; }
+    nav.nav { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; font-size: 12.5px; letter-spacing: 0.08em; text-transform: uppercase; }
+    nav.nav a { text-decoration: none; color: var(--silver); }
+    nav.nav a:hover, nav.nav a[aria-current="page"] { color: var(--gold-soft); }
+    .langs { display: inline-flex; border: 1px solid var(--border); border-radius: 999px; overflow: hidden; }
+    .lang-btn { background: transparent; border: 0; color: var(--muted); font: 600 11px var(--font-sans); padding: 6px 12px; cursor: pointer; letter-spacing: 0.08em; }
+    .lang-btn.active { background: var(--gold); color: #06070a; }
+    .hero { padding: 72px 0 40px; border-bottom: 1px solid var(--border-soft); }
+    .eyebrow { color: var(--gold); font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; font-weight: 600; }
+    h1 { font-family: var(--font-display); font-weight: 500; font-size: clamp(38px, 6vw, 66px); line-height: 1.05; margin: 14px 0 16px; }
+    h1 em { color: var(--gold-soft); font-style: italic; }
+    .lead { color: var(--silver); max-width: 720px; font-size: 16.5px; }
+    .policy { margin-top: 22px; color: var(--muted); font-size: 13px; border-left: 2px solid var(--gold); padding-left: 12px; }
+    section.block { padding: 48px 0; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 26px; }
+    .tab { background: var(--surface); border: 1px solid var(--border); color: var(--silver); padding: 8px 14px; border-radius: 999px; font: 600 12px var(--font-sans); cursor: pointer; }
+    .tab.active { border-color: var(--gold); color: var(--gold-soft); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 10px; }
+    .card .meta { display: flex; justify-content: space-between; gap: 8px; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); }
+    .card h3 { font-family: var(--font-display); font-size: 26px; font-weight: 600; line-height: 1.15; }
+    .card .role { color: var(--muted); font-size: 13px; }
+    .card p { color: var(--silver); font-size: 14.5px; }
+    .card .src { margin-top: auto; font-size: 12.5px; color: var(--gold-soft); text-decoration: none; }
+    .count { color: var(--muted); font-size: 13px; margin-bottom: 14px; }
+    footer { border-top: 1px solid var(--border-soft); padding: 26px 0 40px; color: var(--muted); font-size: 12.5px; }
+    @media (max-width: 640px) { nav.nav { gap: 12px; font-size: 11px; } .hero { padding-top: 44px; } }
+
+    .stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; margin-top: 26px; }
+    .stat { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 18px; }
+    .stat .k { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+    .stat .v { font-family: var(--font-display); font-size: 30px; margin: 6px 0 2px; }
+    .stat .s { font-size: 12.5px; color: var(--silver); }
+    .pill { display: inline-block; margin-top: 20px; padding: 6px 14px; border: 1px solid var(--gold); color: var(--gold-soft); border-radius: 999px; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; }
+    .pill.bad { border-color: #d97a6c; color: #f0a597; }
+    .spot { background: var(--elevated); border: 1px solid var(--border); border-radius: 20px; padding: 26px; margin-top: 22px; }
+    .spot h2 { font-family: var(--font-display); font-weight: 500; font-size: 34px; margin: 8px 0 10px; }
+    .spot p { color: var(--silver); }
+    .btn { display: inline-block; margin-top: 22px; background: var(--gold); color: #06070a; text-decoration: none; font-weight: 700; font-size: 13px; letter-spacing: 0.06em; padding: 12px 20px; border-radius: 999px; border: 0; cursor: pointer; }
+    .btn.ghost { background: transparent; color: var(--gold-soft); border: 1px solid var(--gold); margin-left: 8px; }
+    .ops { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; margin-top: 18px; }
+    .op { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 8px; }
+    .op h3 { font-family: var(--font-display); font-size: 22px; font-weight: 600; }
+    .op p { color: var(--silver); font-size: 13.5px; }
+    .op a { margin-top: auto; color: var(--gold-soft); font-size: 12.5px; text-decoration: none; }
+    .agent { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 18px; }
+    .agent .row { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+    .agent strong { font-size: 14px; }
+    .agent .st { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); }
+    .agent .st.fail, .agent .st.error { color: #f0a597; }
+    .agent .role { color: var(--muted); font-size: 12px; margin: 4px 0 8px; }
+    .agent p { color: var(--silver); font-size: 13.5px; }
+    h2.sec { font-family: var(--font-display); font-weight: 500; font-size: 32px; margin-bottom: 6px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 13.5px; }
+    th, td { text-align: left; padding: 12px 10px; border-bottom: 1px solid var(--border-soft); }
+    th { color: var(--gold); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; }
+    td a { color: var(--gold-soft); text-decoration: none; }
+    .note { color: var(--muted); font-size: 12.5px; margin-top: 12px; }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-in">
+      <a class="brand" href="./index.html"><span class="badge">AG</span><span>Arda Güler</span></a>
+      <nav class="nav" aria-label="Site navigation">
+        <a href="./index.html" data-i18n="nav_dash">Dashboard</a>
+        <a href="./heritage.html" data-i18n="nav_her">Heritage</a>
+        <a href="./status.html" data-i18n="nav_sts">Status</a>
+        <a href="./control-center.html" aria-current="page" data-i18n="nav_cc">Control Center</a>
+        <div class="langs" role="group" aria-label="Language selector">
+          <button class="lang-btn" type="button" data-lang="en">EN</button>
+          <button class="lang-btn" type="button" data-lang="tr">TR</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="eyebrow" data-i18n="eyebrow">Master Control Center · Zero-Token Architecture</div>
+        <h1 data-i18n-html="h1">Autonomous <em>Command Center.</em></h1>
+        <p class="lead" data-i18n="lead">Launch scheduled GitHub Actions workflows safely through GitHub's authenticated interface (zero client-side tokens). Monitor 8 autonomous agents, live health and the daily football heritage spotlight.</p>
+        <a class="btn" href="https://github.com/FenerHotspur/arda-guler-tracker/actions/workflows/master-orchestrator.yml" target="_blank" rel="noopener noreferrer" data-i18n="run_all">Run All Workflows ↗</a>
+        <a class="btn ghost" href="https://github.com/FenerHotspur/arda-guler-tracker/actions" target="_blank" rel="noopener noreferrer" data-i18n="logs">Live Actions Logs ↗</a>
+        <p class="note" data-i18n="safety">Security boundary: buttons open GitHub's protected workflow_dispatch page; your own GitHub session authorizes the run. No secret is ever stored in this browser.</p>
+        <div class="stats">
+          <div class="stat"><div class="k" data-i18n="k_health">Workflow Health</div><div class="v" id="v_health">—</div><div class="s" id="s_health">—</div></div>
+          <div class="stat"><div class="k" data-i18n="k_upd">Last Update</div><div class="v" id="v_upd">—</div><div class="s" id="s_upd">—</div></div>
+          <div class="stat"><div class="k" data-i18n="k_agents">Active Agents</div><div class="v" id="v_agents">—</div><div class="s" data-i18n="free">Free GitHub-native</div></div>
+          <div class="stat"><div class="k" data-i18n="k_spot">Daily Spotlight</div><div class="v" id="v_spot" style="font-size:24px">—</div><div class="s" id="s_spot">—</div></div>
+        </div>
+      </div>
+    </section>
+    <section class="block">
+      <div class="wrap">
+        <h2 class="sec" data-i18n="ops_t">Individual Operations</h2>
+        <p class="note" data-i18n="ops_n">Each opens the Master Autonomous Orchestrator page; pick the matching operation in GitHub's “Run workflow” menu.</p>
+        <div class="ops" id="ops"></div>
+      </div>
+    </section>
+    <section class="block">
+      <div class="wrap">
+        <h2 class="sec" data-i18n="ag_t">8 Autonomous Agents</h2>
+        <div class="ops" id="agents"></div>
+      </div>
+    </section>
+    <section class="block">
+      <div class="wrap">
+        <h2 class="sec" data-i18n="wf_t">Scheduled Workflows</h2>
+        <table>
+          <thead><tr><th data-i18n="th_wf">Workflow</th><th data-i18n="th_sch">Schedule (UTC)</th><th data-i18n="th_link">Actions Link</th></tr></thead>
+          <tbody>
+            <tr><td>Update Arda Guler Tracker</td><td data-i18n="sch_upd">Daily 08:30 + match nights 23:15</td><td><a href="https://github.com/FenerHotspur/arda-guler-tracker/actions/workflows/update-stats.yml" target="_blank" rel="noopener noreferrer">Run / Logs ↗</a></td></tr>
+            <tr><td>Daily Autonomous Maintenance</td><td data-i18n="sch_daily">Daily 09:45</td><td><a href="https://github.com/FenerHotspur/arda-guler-tracker/actions/workflows/daily-maintenance.yml" target="_blank" rel="noopener noreferrer">Run / Logs ↗</a></td></tr>
+            <tr><td>Weekly &amp; Monthly Repository Audit</td><td data-i18n="sch_week">Mon 07:20 / 1st 07:50</td><td><a href="https://github.com/FenerHotspur/arda-guler-tracker/actions/workflows/weekly-monthly-audit.yml" target="_blank" rel="noopener noreferrer">Run / Logs ↗</a></td></tr>
+            <tr><td>Master Autonomous Orchestrator</td><td data-i18n="sch_manual">Manual (workflow_dispatch)</td><td><a href="https://github.com/FenerHotspur/arda-guler-tracker/actions/workflows/master-orchestrator.yml" target="_blank" rel="noopener noreferrer">Run / Logs ↗</a></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap" data-i18n="foot">Arda Güler Tracker · Master Control Center · Free, GitHub-native, zero exposed tokens.</div></footer>
+  <script>
+    (function () {
+      const WF = "https://github.com/FenerHotspur/arda-guler-tracker/actions/workflows/master-orchestrator.yml";
+      const OPS = ["all", "research", "verify", "tests", "security", "repair", "agents", "report"];
+      const I18N = {
+        en: { nav_dash: "Dashboard", nav_her: "Heritage", nav_sts: "Status", nav_cc: "Control Center",
+          eyebrow: "Master Control Center · Zero-Token Architecture", h1: "Autonomous <em>Command Center.</em>",
+          lead: "Launch scheduled GitHub Actions workflows safely through GitHub's authenticated interface (zero client-side tokens). Monitor 8 autonomous agents, live health and the daily football heritage spotlight.",
+          run_all: "Run All Workflows ↗", logs: "Live Actions Logs ↗",
+          safety: "Security boundary: buttons open GitHub's protected workflow_dispatch page; your own GitHub session authorizes the run. No secret is ever stored in this browser.",
+          k_health: "Workflow Health", k_upd: "Last Update", k_agents: "Active Agents", k_spot: "Daily Spotlight", free: "Free GitHub-native",
+          ops_t: "Individual Operations", ops_n: "Each opens the Master Autonomous Orchestrator page; pick the matching operation in GitHub's “Run workflow” menu.",
+          ag_t: "8 Autonomous Agents", wf_t: "Scheduled Workflows", th_wf: "Workflow", th_sch: "Schedule (UTC)", th_link: "Actions Link",
+          sch_upd: "Daily 08:30 + match nights 23:15", sch_daily: "Daily 09:45", sch_week: "Mon 07:20 / 1st 07:50", sch_manual: "Manual (workflow_dispatch)",
+          stats: "stats", issues: "issues", dispatch: "Dispatch",
+          op_all: ["Update Everything", "Runs verification, digest, health tests, rollback checks and all 8 agents."],
+          op_research: ["Data Research", "Refreshes the daily football legend and latest verified match digest."],
+          op_verify: ["Content Verification", "Validates the 7 collections, unique IDs and HTTPS sources."],
+          op_tests: ["Run Site Tests", "Checks live pages, JSON schemas and internal links."],
+          op_security: ["Security Audit", "Scans HTML/Python for exposed secrets and workflow permissions."],
+          op_repair: ["Self-Repair", "Refreshes the SHA-256 manifest and runs the corruption rollback test."],
+          op_agents: ["Run Autonomous Agents", "Runs the 8 specialist agents and updates agent_activity.json."],
+          op_report: ["Generate Daily Report", "Writes HEALTH_STATUS.json and MAINTENANCE_LOG.md."],
+          foot: "Arda Güler Tracker · Master Control Center · Free, GitHub-native, zero exposed tokens." },
+        tr: { nav_dash: "Pano", nav_her: "Miras", nav_sts: "Durum", nav_cc: "Kontrol Merkezi",
+          eyebrow: "Ana Kontrol Merkezi · Sıfır Token Mimarisi", h1: "Otonom <em>Komuta Merkezi.</em>",
+          lead: "Zamanlanmış GitHub Actions iş akışlarını GitHub'ın kimlik doğrulamalı arayüzüyle güvenle başlatın (istemci tarafında sıfır token). 8 otonom ajanı, canlı sağlığı ve günlük futbol mirası seçkisini izleyin.",
+          run_all: "Tüm İş Akışlarını Çalıştır ↗", logs: "Canlı Actions Kayıtları ↗",
+          safety: "Güvenlik sınırı: Düğmeler GitHub'ın korumalı workflow_dispatch sayfasını açar; çalıştırmayı kendi GitHub oturumunuz yetkilendirir. Tarayıcıda hiçbir gizli anahtar tutulmaz.",
+          k_health: "İş Akışı Sağlığı", k_upd: "Son Güncelleme", k_agents: "Aktif Ajanlar", k_spot: "Günün Seçkisi", free: "Ücretsiz, GitHub-native",
+          ops_t: "Tekil Kontroller", ops_n: "Her biri Master Autonomous Orchestrator sayfasını açar; GitHub'ın “Run workflow” menüsünden ilgili işlemi seçin.",
+          ag_t: "8 Otonom Ajan", wf_t: "Zamanlanmış İş Akışları", th_wf: "İş Akışı", th_sch: "Takvim (UTC)", th_link: "Actions Bağlantısı",
+          sch_upd: "Her gün 08:30 + maç geceleri 23:15", sch_daily: "Her gün 09:45", sch_week: "Pzt 07:20 / Ayın 1'i 07:50", sch_manual: "Manuel (workflow_dispatch)",
+          stats: "istatistik", issues: "sorun", dispatch: "Başlat",
+          op_all: ["Her Şeyi Güncelle", "Doğrulama, özet, sağlık testleri, geri alma kontrolleri ve 8 ajanı çalıştırır."],
+          op_research: ["Veri Araştırması", "Günün futbol efsanesini ve son doğrulanmış maç özetini yeniler."],
+          op_verify: ["İçerik Doğrulama", "7 koleksiyonu, benzersiz ID'leri ve HTTPS kaynakları denetler."],
+          op_tests: ["Site Testlerini Çalıştır", "Canlı sayfaları, JSON şemalarını ve iç bağlantıları kontrol eder."],
+          op_security: ["Güvenlik Denetimi", "HTML/Python dosyalarında açık gizli anahtar ve iş akışı izinlerini tarar."],
+          op_repair: ["Kendi Kendine Onarım", "SHA-256 özetini yeniler ve bozulma geri alma testini çalıştırır."],
+          op_agents: ["Otonom Ajanları Çalıştır", "8 uzman ajanı çalıştırır ve agent_activity.json dosyasını günceller."],
+          op_report: ["Günlük Rapor Üret", "HEALTH_STATUS.json ve MAINTENANCE_LOG.md dosyalarını yazar."],
+          foot: "Arda Güler Tracker · Ana Kontrol Merkezi · Ücretsiz, GitHub-native, açıkta token yok." }
+      };
+      const LANG_KEY = "ag_lang";
+      const urlLang = new URLSearchParams(window.location.search).get("lang");
+      let lang = "en";
+      try { lang = (urlLang === "tr" || urlLang === "en") ? urlLang : (localStorage.getItem(LANG_KEY) || "en"); } catch (_) {}
+      if (lang !== "tr" && lang !== "en") lang = "en";
+      const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+      const t = (k) => (I18N[lang] && I18N[lang][k]) || I18N.en[k] || k;
+      function applyStatic() {
+        document.documentElement.lang = lang;
+        document.querySelectorAll("[data-i18n]").forEach((el) => { el.textContent = t(el.getAttribute("data-i18n")); });
+        document.querySelectorAll("[data-i18n-html]").forEach((el) => { el.innerHTML = t(el.getAttribute("data-i18n-html")); });
+        document.querySelectorAll(".lang-btn").forEach((b) => b.classList.toggle("active", b.dataset.lang === lang));
+      }
+      document.querySelectorAll(".lang-btn").forEach((b) => b.addEventListener("click", () => {
+        lang = b.dataset.lang;
+        try { localStorage.setItem(LANG_KEY, lang); } catch (_) {}
+        render();
+      }));
+      const getJSON = (u) => fetch(u, { cache: "no-store" }).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).catch(() => null);
+      let health = null, digest = null, agents = null;
+      function render() {
+        applyStatic();
+        document.getElementById("ops").innerHTML = OPS.map((op) => {
+          const [title, desc] = t("op_" + op);
+          return `<div class="op"><h3>${esc(title)}</h3><p>${esc(desc)}</p><a href="${WF}" target="_blank" rel="noopener noreferrer">${esc(t("dispatch"))} (${op}) ↗</a></div>`;
+        }).join("");
+        if (health) {
+          document.getElementById("v_health").textContent = String(health.overall_status || "—").toUpperCase();
+          document.getElementById("s_health").textContent = `${t("issues")}: ${health.issue_count ?? "—"}`;
+          document.getElementById("v_upd").textContent = String(health.generated_at || "—").slice(0, 10);
+          document.getElementById("s_upd").textContent = `${t("stats")}: ${(health.data_integrity || {}).stats_updated || "—"}`;
+        }
+        const lg = digest && digest.football_legend_of_the_day;
+        if (lg) { document.getElementById("v_spot").textContent = lg.name; document.getElementById("s_spot").textContent = lg.period || ""; }
+        if (agents) {
+          const list = agents.agents || [];
+          document.getElementById("v_agents").textContent = `${list.filter((a) => a.status === "pass").length} / ${list.length}`;
+          document.getElementById("agents").innerHTML = list.map((a) => `
+            <div class="agent"><div class="row"><strong>${esc(a.name)}</strong><span class="st ${esc(a.status)}">${esc(a.status)}</span></div>
+            <div class="role">${esc(a.role)}</div><p>${esc(a.summary)}</p></div>`).join("");
+        }
+      }
+      render();
+      Promise.all([getJSON("./HEALTH_STATUS.json"), getJSON("./data/daily_digest.json"), getJSON("./data/agent_activity.json")])
+        .then(([h, d, a]) => { health = h; digest = d; agents = a; render(); });
+    })();
+  </script>
+</body>
+</html>

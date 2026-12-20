@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-20T22:37:25Z",
+  "mode": "daily",
+  "overall_status": "healthy",
+  "site_url": "https://fenerhotspur.github.io/arda-guler-tracker/",
+  "data_integrity": {
+    "files_checked": 4,
+    "files_valid": 4,
+    "stats_updated": "2026-12-20",
+    "heritage_profiles": 8,
+    "heritage_collections": 7
+  },
+  "html_integrity": {
+    "pages_checked": 4,
+    "relative_refs_checked": 15
+  },
+  "live_checks": {
+    "skipped": true
+  },
+  "issue_count": 0,
+  "issues": [],
+  "last_successful_maintenance": "2026-12-20T22:37:25Z"
+}

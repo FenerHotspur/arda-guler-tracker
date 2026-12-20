@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arda Güler — Football Heritage Archive</title>
+  <meta name="description" content="Verified football heritage archive: forgotten legends, Turkish icons, European pioneers, historic teams, tactics and matches." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #06070a; --surface: #0d0f14; --elevated: #13161d;
+      --border: rgba(255,255,255,0.09); --border-soft: rgba(255,255,255,0.06);
+      --white: #f8f9fb; --silver: #c2cad6; --muted: #7f8999;
+      --gold: #c9a44c; --gold-soft: #e2c980;
+      --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--white); font-family: var(--font-sans); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 22px; }
+    header.top { position: sticky; top: 0; z-index: 20; background: rgba(6,7,10,0.88); backdrop-filter: blur(14px); border-bottom: 1px solid var(--border-soft); }
+    .top-in { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-family: var(--font-display); font-size: 18px; font-weight: 700; letter-spacing: 0.04em; }
+    .badge { display: inline-grid; place-items: center; width: 34px; height: 34px; border: 1px solid var(--gold); color: var(--gold); border-radius: 50%; font-size: 13px; }
+    nav.nav { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; font-size: 12.5px; letter-spacing: 0.08em; text-transform: uppercase; }
+    nav.nav a { text-decoration: none; color: var(--silver); }
+    nav.nav a:hover, nav.nav a[aria-current="page"] { color: var(--gold-soft); }
+    .langs { display: inline-flex; border: 1px solid var(--border); border-radius: 999px; overflow: hidden; }
+    .lang-btn { background: transparent; border: 0; color: var(--muted); font: 600 11px var(--font-sans); padding: 6px 12px; cursor: pointer; letter-spacing: 0.08em; }
+    .lang-btn.active { background: var(--gold); color: #06070a; }
+    .hero { padding: 72px 0 40px; border-bottom: 1px solid var(--border-soft); }
+    .eyebrow { color: var(--gold); font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; font-weight: 600; }
+    h1 { font-family: var(--font-display); font-weight: 500; font-size: clamp(38px, 6vw, 66px); line-height: 1.05; margin: 14px 0 16px; }
+    h1 em { color: var(--gold-soft); font-style: italic; }
+    .lead { color: var(--silver); max-width: 720px; font-size: 16.5px; }
+    .policy { margin-top: 22px; color: var(--muted); font-size: 13px; border-left: 2px solid var(--gold); padding-left: 12px; }
+    section.block { padding: 48px 0; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 26px; }
+    .tab { background: var(--surface); border: 1px solid var(--border); color: var(--silver); padding: 8px 14px; border-radius: 999px; font: 600 12px var(--font-sans); cursor: pointer; }
+    .tab.active { border-color: var(--gold); color: var(--gold-soft); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 10px; }
+    .card .meta { display: flex; justify-content: space-between; gap: 8px; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); }
+    .card h3 { font-family: var(--font-display); font-size: 26px; font-weight: 600; line-height: 1.15; }
+    .card .role { color: var(--muted); font-size: 13px; }
+    .card p { color: var(--silver); font-size: 14.5px; }
+    .card .src { margin-top: auto; font-size: 12.5px; color: var(--gold-soft); text-decoration: none; }
+    .count { color: var(--muted); font-size: 13px; margin-bottom: 14px; }
+    footer { border-top: 1px solid var(--border-soft); padding: 26px 0 40px; color: var(--muted); font-size: 12.5px; }
+    @media (max-width: 640px) { nav.nav { gap: 12px; font-size: 11px; } .hero { padding-top: 44px; } }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-in">
+      <a class="brand" href="./index.html"><span class="badge">AG</span><span>Arda Güler</span></a>
+      <nav class="nav" aria-label="Archive navigation">
+        <a href="./index.html" data-i18n="nav_dash">Dashboard</a>
+        <a href="./heritage.html" aria-current="page" data-i18n="nav_her">Heritage</a>
+        <a href="./status.html" data-i18n="nav_sts">Status</a>
+        <a href="./control-center.html" data-i18n="nav_cc">Control Center</a>
+        <div class="langs" role="group" aria-label="Language selector">
+          <button class="lang-btn" type="button" data-lang="en">EN</button>
+          <button class="lang-btn" type="button" data-lang="tr">TR</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="eyebrow" data-i18n="eyebrow">Football Heritage Archive · Verified Sources</div>
+        <h1 data-i18n-html="h1">The Game Before <em>the Number 15.</em></h1>
+        <p class="lead" data-i18n="lead">Forgotten legends, Turkish icons, European pioneers, historic teams, tactical revolutions and the people behind the pitch — the football heritage that frames Arda Güler's era.</p>
+        <p class="policy" id="policy"></p>
+      </div>
+    </section>
+
+    <section class="block">
+      <div class="wrap">
+        <div class="tabs" id="tabs" role="tablist" aria-label="Heritage collections"></div>
+        <div class="count" id="count"></div>
+        <div class="grid" id="grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap" data-i18n="foot">Arda Güler Tracker · Football Heritage Archive · Verified HTTPS sources only, zero fabricated stats or quotes.</div>
+  </footer>
+
+  <script>
+    (function () {
+      const LANG_KEY = "ag_lang";
+      const I18N = {
+        en: {
+          nav_dash: "Dashboard", nav_her: "Heritage", nav_sts: "Status", nav_cc: "Control Center",
+          eyebrow: "Football Heritage Archive · Verified Sources",
+          h1: "The Game Before <em>the Number 15.</em>",
+          lead: "Forgotten legends, Turkish icons, European pioneers, historic teams, tactical revolutions and the people behind the pitch — the football heritage that frames Arda Güler's era.",
+          foot: "Arda Güler Tracker · Football Heritage Archive · Verified HTTPS sources only, zero fabricated stats or quotes.",
+          all: "All Collections", profiles: "profiles", source: "Verified Source ↗", loading: "Loading archive…", error: "Archive could not be loaded."
+        },
+        tr: {
+          nav_dash: "Pano", nav_her: "Miras", nav_sts: "Durum", nav_cc: "Kontrol Merkezi",
+          eyebrow: "Futbol Miras Arşivi · Doğrulanmış Kaynaklar",
+          h1: "15 Numaradan Önce <em>Oyunun Hikâyesi.</em>",
+          lead: "Unutulmuş efsaneler, Türk futbolunun simgeleri, Avrupa'nın öncüleri, tarihi takımlar, taktik devrimler ve sahanın arkasındaki insanlar — Arda Güler çağını çerçeveleyen futbol mirası.",
+          foot: "Arda Güler Tracker · Futbol Miras Arşivi · Yalnızca doğrulanmış HTTPS kaynaklar, uydurma istatistik veya alıntı yok.",
+          all: "Tüm Koleksiyonlar", profiles: "profil", source: "Doğrulanmış Kaynak ↗", loading: "Arşiv yükleniyor…", error: "Arşiv yüklenemedi."
+        }
+      };
+      const urlLang = new URLSearchParams(window.location.search).get("lang");
+      let lang = "en";
+      try { lang = (urlLang === "tr" || urlLang === "en") ? urlLang : (localStorage.getItem(LANG_KEY) || "en"); } catch (_) {}
+      if (lang !== "tr" && lang !== "en") lang = "en";
+      let data = null;
+      let active = "all";
+      const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+      const t = (k) => (I18N[lang] && I18N[lang][k]) || I18N.en[k] || k;
+
+      function applyStatic() {
+        document.documentElement.lang = lang;
+        document.querySelectorAll("[data-i18n]").forEach((el) => { el.textContent = t(el.getAttribute("data-i18n")); });
+        document.querySelectorAll("[data-i18n-html]").forEach((el) => { el.innerHTML = t(el.getAttribute("data-i18n-html")); });
+        document.querySelectorAll(".lang-btn").forEach((b) => b.classList.toggle("active", b.dataset.lang === lang));
+      }
+
+      function render() {
+        applyStatic();
+        const grid = document.getElementById("grid");
+        if (!data) { grid.innerHTML = `<p class="count">${esc(t("loading"))}</p>`; return; }
+        const cols = data.collections || [];
+        const colName = (id) => { const c = cols.find((x) => x.id === id); return c ? (c[lang] || c.en) : id; };
+        document.getElementById("policy").textContent = data.source_policy || "";
+        const tabs = document.getElementById("tabs");
+        tabs.innerHTML = [`<button class="tab${active === "all" ? " active" : ""}" role="tab" data-col="all">${esc(t("all"))}</button>`]
+          .concat(cols.map((c) => `<button class="tab${active === c.id ? " active" : ""}" role="tab" data-col="${esc(c.id)}">${esc(c[lang] || c.en)}</button>`)).join("");
+        tabs.querySelectorAll(".tab").forEach((b) => b.addEventListener("click", () => { active = b.dataset.col; render(); }));
+        const list = (data.profiles || []).filter((p) => active === "all" || p.collection === active);
+        document.getElementById("count").textContent = `${list.length} ${t("profiles")}`;
+        grid.innerHTML = list.map((p) => `
+          <article class="card">
+            <div class="meta"><span>${esc(colName(p.collection))}</span><span>${esc(p.period)}</span></div>
+            <h3>${esc(p.name)}</h3>
+            <div class="role">${esc(p.role)}</div>
+            <p>${esc(lang === "tr" ? (p.summary_tr || p.summary_en) : p.summary_en)}</p>
+            <a class="src" href="${esc(p.source_url)}" target="_blank" rel="noopener noreferrer">${esc(t("source"))}</a>
+          </article>`).join("");
+      }
+
+      document.querySelectorAll(".lang-btn").forEach((b) => b.addEventListener("click", () => {
+        lang = b.dataset.lang;
+        try { localStorage.setItem(LANG_KEY, lang); } catch (_) {}
+        render();
+      }));
+
+      render();
+      fetch("./data/football_heritage_archive.json", { cache: "no-store" })
+        .then((r) => r.json())
+        .then((d) => { data = d; render(); })
+        .catch(() => { document.getElementById("grid").innerHTML = `<p class="count">${esc(t("error"))}</p>`; });
+    })();
+  </script>
+</body>
+</html>

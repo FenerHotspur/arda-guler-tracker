@@ -1,0 +1,63 @@
+name: Daily Autonomous Maintenance
+
+on:
+  schedule:
+    # Daily at 09:45 UTC (12:45 TRT) — runs after update-stats.yml (08:30 UTC)
+    - cron: "45 9 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: arda-daily-maintenance
+  cancel-in-progress: false
+
+jobs:
+  maintain:
+    name: Audit, Digest, Snapshot & Commit
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    permissions:
+      contents: write
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate Football Heritage archive
+        run: python3 scripts/validate_football_heritage.py
+
+      - name: Generate daily football digest
+        run: python3 scripts/daily_digest.py
+
+      - name: Run health audit (with live site probe)
+        run: python3 scripts/health_audit.py --mode daily --check-live --write-status
+
+      - name: Update SHA-256 backup manifest (only reached if validations pass)
+        run: python3 scripts/self_heal.py --snapshot
+
+      - name: Verify backup manifest
+        run: python3 scripts/self_heal.py --verify-manifest
+
+      - name: Commit updated status & digest only if changed
+        run: |
+          if git diff --quiet -- HEALTH_STATUS.json MAINTENANCE_LOG.md data/daily_digest.json data/backup_manifest.json && \
+             [ -z "$(git ls-files --others --exclude-standard -- HEALTH_STATUS.json MAINTENANCE_LOG.md data/daily_digest.json data/backup_manifest.json)" ]; then
+            echo "No maintenance output changes. Skipping commit."
+            exit 0
+          fi
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add HEALTH_STATUS.json MAINTENANCE_LOG.md data/daily_digest.json data/backup_manifest.json
+          git commit -m "chore: daily autonomous maintenance ($(date -u +%Y-%m-%d)) [skip ci]"
+          git push origin main

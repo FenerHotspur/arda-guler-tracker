@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-12-20T22:37:25Z",
+  "utc_date": "2026-12-20",
+  "utc_day_of_year": 354,
+  "source_policy": "Derived solely from verified repository archives (data/football_heritage_archive.json and data/stats.json). No fabricated live stats.",
+  "football_legend_of_the_day": {
+    "id": "matthias-sindelar",
+    "name": "Matthias Sindelar",
+    "collection": "forgotten-legends",
+    "collection_en": "Forgotten Football Legends",
+    "collection_tr": "Unutulmuş Futbol Efsaneleri",
+    "period": "1918–1939",
+    "role": "Forward · 'Der Papierene'",
+    "source_url": "https://en.wikipedia.org/wiki/Matthias_Sindelar",
+    "summary_en": "Star of Austria's famed 1930s 'Wunderteam', whose intelligence, dribbling, and movement helped pioneer modern attacking play.",
+    "summary_tr": "1930'ların ünlü Avusturya 'Wunderteam' takımının yıldızı; zekâsı ve topsuz oyunuyla modern hücum futbolunun öncülerinden."
+  },
+  "arda_latest_verified": {
+    "stats_updated_at": "2026-12-20",
+    "latest_match": {
+      "date": "2026-12-13",
+      "competition": "La Liga",
+      "opponent": "CA Osasuna",
+      "venue": "H",
+      "minutes": 79,
+      "goals": 1,
+      "assists": 1,
+      "passes_completed": 42,
+      "passes_total": 45,
+      "shots": 2,
+      "sot": 2,
+      "tackles_won": null
+    }
+  }
+}

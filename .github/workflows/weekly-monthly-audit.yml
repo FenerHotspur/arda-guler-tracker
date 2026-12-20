@@ -1,0 +1,112 @@
+name: Weekly & Monthly Repository Audit
+
+on:
+  schedule:
+    # Weekly Mondays 07:20 UTC
+    - cron: "20 7 * * 1"
+    # Monthly 1st day 07:50 UTC
+    - cron: "50 7 1 * *"
+  workflow_dispatch:
+    inputs:
+      audit_mode:
+        description: "Audit cadence"
+        required: false
+        default: "weekly"
+        type: choice
+        options:
+          - weekly
+          - monthly
+
+permissions:
+  contents: read
+
+concurrency:
+  group: arda-periodic-audit
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    name: Integrity, Recovery Simulation & Syntax Checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 1
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Validate Python scripts syntax
+        run: |
+          python3 -m py_compile scripts/*.py
+
+      - name: Run football heritage archive validator
+        run: python3 scripts/validate_football_heritage.py
+
+      - name: Verify SHA-256 backup manifest
+        run: python3 scripts/self_heal.py --verify-manifest
+
+      - name: Run simulated corruption & rollback test
+        run: python3 scripts/self_heal.py --simulate-failure
+
+      - name: Check inline JavaScript syntax in HTML pages
+        run: |
+          python3 - << 'EOF'
+          import re, subprocess, tempfile
+          from pathlib import Path
+          for name in ["index.html", "heritage.html", "status.html", "control-center.html"]:
+              p = Path(name)
+              if not p.exists():
+                  continue
+              html = p.read_text(encoding="utf-8", errors="replace")
+              scripts = re.findall(r"<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)</script>", html)
+              for idx, code in enumerate(scripts, 1):
+                  if not code.strip():
+                      continue
+                  with tempfile.NamedTemporaryFile("w", suffix=".js", delete=False, encoding="utf-8") as tf:
+                      tf.write(code)
+                      tmp_path = tf.name
+                  res = subprocess.run(["node", "--check", tmp_path], capture_output=True, text=True)
+                  Path(tmp_path).unlink(missing_ok=True)
+                  if res.returncode != 0:
+                      raise SystemExit(f"JS error in {name} script #{idx}:\n{res.stderr}")
+              print(f"OK JS syntax: {name} ({len(scripts)} inline block(s))")
+          EOF
+
+      - name: Validate GitHub Actions workflow YAML files
+        run: |
+          python3 - << 'EOF'
+          import sys
+          from pathlib import Path
+          try:
+              import yaml
+          except ImportError:
+              print("PyYAML not installed; skipping strict YAML parse.")
+              sys.exit(0)
+          for wf in sorted(Path(".github/workflows").glob("*.yml")):
+              yaml.safe_load(wf.read_text(encoding="utf-8"))
+              print(f"OK YAML: {wf}")
+          EOF
+
+      - name: Run full audit report
+        run: |
+          MODE="${{ github.event.inputs.audit_mode || (github.event.schedule == '50 7 1 * *' && 'monthly' || 'weekly') }}"
+          python3 scripts/health_audit.py --mode "$MODE" --check-live > audit_report.json
+
+      - name: Upload audit report artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: maintenance-audit-report
+          path: audit_report.json
+          retention-days: 30

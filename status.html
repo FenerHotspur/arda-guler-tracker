@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arda Güler Tracker — System Status</title>
+  <meta name="description" content="Read-only system health and daily football legend spotlight for the Arda Güler Tracker." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #06070a; --surface: #0d0f14; --elevated: #13161d;
+      --border: rgba(255,255,255,0.09); --border-soft: rgba(255,255,255,0.06);
+      --white: #f8f9fb; --silver: #c2cad6; --muted: #7f8999;
+      --gold: #c9a44c; --gold-soft: #e2c980;
+      --font-display: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { background: var(--bg); color: var(--white); font-family: var(--font-sans); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 22px; }
+    header.top { position: sticky; top: 0; z-index: 20; background: rgba(6,7,10,0.88); backdrop-filter: blur(14px); border-bottom: 1px solid var(--border-soft); }
+    .top-in { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; font-family: var(--font-display); font-size: 18px; font-weight: 700; letter-spacing: 0.04em; }
+    .badge { display: inline-grid; place-items: center; width: 34px; height: 34px; border: 1px solid var(--gold); color: var(--gold); border-radius: 50%; font-size: 13px; }
+    nav.nav { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; font-size: 12.5px; letter-spacing: 0.08em; text-transform: uppercase; }
+    nav.nav a { text-decoration: none; color: var(--silver); }
+    nav.nav a:hover, nav.nav a[aria-current="page"] { color: var(--gold-soft); }
+    .langs { display: inline-flex; border: 1px solid var(--border); border-radius: 999px; overflow: hidden; }
+    .lang-btn { background: transparent; border: 0; color: var(--muted); font: 600 11px var(--font-sans); padding: 6px 12px; cursor: pointer; letter-spacing: 0.08em; }
+    .lang-btn.active { background: var(--gold); color: #06070a; }
+    .hero { padding: 72px 0 40px; border-bottom: 1px solid var(--border-soft); }
+    .eyebrow { color: var(--gold); font-size: 12px; letter-spacing: 0.22em; text-transform: uppercase; font-weight: 600; }
+    h1 { font-family: var(--font-display); font-weight: 500; font-size: clamp(38px, 6vw, 66px); line-height: 1.05; margin: 14px 0 16px; }
+    h1 em { color: var(--gold-soft); font-style: italic; }
+    .lead { color: var(--silver); max-width: 720px; font-size: 16.5px; }
+    .policy { margin-top: 22px; color: var(--muted); font-size: 13px; border-left: 2px solid var(--gold); padding-left: 12px; }
+    section.block { padding: 48px 0; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 26px; }
+    .tab { background: var(--surface); border: 1px solid var(--border); color: var(--silver); padding: 8px 14px; border-radius: 999px; font: 600 12px var(--font-sans); cursor: pointer; }
+    .tab.active { border-color: var(--gold); color: var(--gold-soft); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px; }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 22px; display: flex; flex-direction: column; gap: 10px; }
+    .card .meta { display: flex; justify-content: space-between; gap: 8px; font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--gold); }
+    .card h3 { font-family: var(--font-display); font-size: 26px; font-weight: 600; line-height: 1.15; }
+    .card .role { color: var(--muted); font-size: 13px; }
+    .card p { color: var(--silver); font-size: 14.5px; }
+    .card .src { margin-top: auto; font-size: 12.5px; color: var(--gold-soft); text-decoration: none; }
+    .count { color: var(--muted); font-size: 13px; margin-bottom: 14px; }
+    footer { border-top: 1px solid var(--border-soft); padding: 26px 0 40px; color: var(--muted); font-size: 12.5px; }
+    @media (max-width: 640px) { nav.nav { gap: 12px; font-size: 11px; } .hero { padding-top: 44px; } }
+
+    .stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 16px; margin-top: 26px; }
+    .stat { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 18px; }
+    .stat .k { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+    .stat .v { font-family: var(--font-display); font-size: 30px; margin: 6px 0 2px; }
+    .stat .s { font-size: 12.5px; color: var(--silver); }
+    .pill { display: inline-block; margin-top: 20px; padding: 6px 14px; border: 1px solid var(--gold); color: var(--gold-soft); border-radius: 999px; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; }
+    .pill.bad { border-color: #d97a6c; color: #f0a597; }
+    .spot { background: var(--elevated); border: 1px solid var(--border); border-radius: 20px; padding: 26px; margin-top: 22px; }
+    .spot h2 { font-family: var(--font-display); font-weight: 500; font-size: 34px; margin: 8px 0 10px; }
+    .spot p { color: var(--silver); }
+    .btn { display: inline-block; margin-top: 22px; background: var(--gold); color: #06070a; text-decoration: none; font-weight: 700; font-size: 13px; letter-spacing: 0.06em; padding: 12px 20px; border-radius: 999px; border: 0; cursor: pointer; }
+    .btn.ghost { background: transparent; color: var(--gold-soft); border: 1px solid var(--gold); margin-left: 8px; }
+    .ops { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; margin-top: 18px; }
+    .op { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 18px; display: flex; flex-direction: column; gap: 8px; }
+    .op h3 { font-family: var(--font-display); font-size: 22px; font-weight: 600; }
+    .op p { color: var(--silver); font-size: 13.5px; }
+    .op a { margin-top: auto; color: var(--gold-soft); font-size: 12.5px; text-decoration: none; }
+    .agent { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 18px; }
+    .agent .row { display: flex; justify-content: space-between; gap: 10px; align-items: baseline; }
+    .agent strong { font-size: 14px; }
+    .agent .st { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); }
+    .agent .st.fail, .agent .st.error { color: #f0a597; }
+    .agent .role { color: var(--muted); font-size: 12px; margin: 4px 0 8px; }
+    .agent p { color: var(--silver); font-size: 13.5px; }
+    h2.sec { font-family: var(--font-display); font-weight: 500; font-size: 32px; margin-bottom: 6px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 16px; font-size: 13.5px; }
+    th, td { text-align: left; padding: 12px 10px; border-bottom: 1px solid var(--border-soft); }
+    th { color: var(--gold); font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; font-weight: 600; }
+    td a { color: var(--gold-soft); text-decoration: none; }
+    .note { color: var(--muted); font-size: 12.5px; margin-top: 12px; }
+  </style>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-in">
+      <a class="brand" href="./index.html"><span class="badge">AG</span><span>Arda Güler</span></a>
+      <nav class="nav" aria-label="Site navigation">
+        <a href="./index.html" data-i18n="nav_dash">Dashboard</a>
+        <a href="./heritage.html" data-i18n="nav_her">Heritage</a>
+        <a href="./status.html" aria-current="page" data-i18n="nav_sts">Status</a>
+        <a href="./control-center.html" data-i18n="nav_cc">Control Center</a>
+        <div class="langs" role="group" aria-label="Language selector">
+          <button class="lang-btn" type="button" data-lang="en">EN</button>
+          <button class="lang-btn" type="button" data-lang="tr">TR</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="eyebrow" data-i18n="eyebrow">Autonomous Platform Operations</div>
+        <h1 data-i18n-html="h1">System Health &amp; <em>Daily Spotlight</em></h1>
+        <p class="lead" data-i18n="lead">Read-only public status generated by scheduled GitHub Actions workflows. No credentials, tokens, or sensitive infrastructure details are exposed.</p>
+        <span class="pill" id="overall">—</span>
+        <div class="stats">
+          <div class="stat"><div class="k" data-i18n="k_run">Last Maintenance Run</div><div class="v" id="v_run">—</div><div class="s" id="s_run">—</div></div>
+          <div class="stat"><div class="k" data-i18n="k_stats">Latest Verified Stats</div><div class="v" id="v_stats">—</div><div class="s" id="s_stats">—</div></div>
+          <div class="stat"><div class="k" data-i18n="k_arch">Football Heritage Archive</div><div class="v" id="v_arch">—</div><div class="s" id="s_arch">—</div></div>
+          <div class="stat"><div class="k" data-i18n="k_live">Live Pages</div><div class="v" id="v_live">—</div><div class="s" id="s_live">—</div></div>
+        </div>
+      </div>
+    </section>
+    <section class="block">
+      <div class="wrap">
+        <div class="spot">
+          <div class="eyebrow" data-i18n="k_legend">Football Legend of the Day</div>
+          <h2 id="lg_name">—</h2>
+          <div class="role" id="lg_meta" style="color:var(--muted);font-size:13px;margin-bottom:10px">—</div>
+          <p id="lg_text">—</p>
+          <a class="btn ghost" style="margin-left:0" id="lg_src" href="#" target="_blank" rel="noopener noreferrer" data-i18n="source">Verified Source ↗</a>
+        </div>
+        <div class="spot">
+          <div class="eyebrow" data-i18n="k_match">Latest Verified Match</div>
+          <h2 id="m_title">—</h2>
+          <p id="m_text">—</p>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer><div class="wrap" data-i18n="foot">Arda Güler Tracker · Static autonomous architecture · Free, GitHub-native, zero exposed tokens.</div></footer>
+  <script>
+    (function () {
+      const I18N = {
+        en: { nav_dash: "Dashboard", nav_her: "Heritage", nav_sts: "Status", nav_cc: "Control Center",
+          eyebrow: "Autonomous Platform Operations", h1: "System Health &amp; <em>Daily Spotlight</em>",
+          lead: "Read-only public status generated by scheduled GitHub Actions workflows. No credentials, tokens, or sensitive infrastructure details are exposed.",
+          k_run: "Last Maintenance Run", k_stats: "Latest Verified Stats", k_arch: "Football Heritage Archive", k_live: "Live Pages",
+          k_legend: "Football Legend of the Day", k_match: "Latest Verified Match", source: "Verified Source ↗",
+          healthy: "Healthy", warning: "Warning", degraded: "Degraded", critical: "Critical", unknown: "Unknown",
+          mode: "mode", issues: "issues", json_valid: "JSON files valid", arch_sub: "collections / verified profiles", live_ok: "pages responding (HTTP 200)",
+          mins: "min", goals: "G", assists: "A", passes: "passes", none: "No data yet — the next scheduled run will populate this.",
+          foot: "Arda Güler Tracker · Static autonomous architecture · Free, GitHub-native, zero exposed tokens." },
+        tr: { nav_dash: "Pano", nav_her: "Miras", nav_sts: "Durum", nav_cc: "Kontrol Merkezi",
+          eyebrow: "Otonom Platform Operasyonları", h1: "Sistem Sağlığı ve <em>Günün Seçkisi</em>",
+          lead: "Zamanlanmış GitHub Actions iş akışlarıyla üretilen herkese açık, salt okunur durum sayfası. Gizli anahtar veya hassas altyapı bilgisi içermez.",
+          k_run: "Son Bakım Çalıştırması", k_stats: "Son Doğrulanmış İstatistik", k_arch: "Futbol Miras Arşivi", k_live: "Canlı Sayfalar",
+          k_legend: "Günün Futbol Efsanesi", k_match: "Son Doğrulanmış Maç", source: "Doğrulanmış Kaynak ↗",
+          healthy: "Sağlıklı", warning: "Uyarı", degraded: "Bozulmuş", critical: "Kritik", unknown: "Bilinmiyor",
+          mode: "mod", issues: "sorun", json_valid: "JSON dosyası geçerli", arch_sub: "koleksiyon / doğrulanmış profil", live_ok: "sayfa yanıt veriyor (HTTP 200)",
+          mins: "dk", goals: "G", assists: "A", passes: "pas", none: "Henüz veri yok — bir sonraki zamanlanmış çalıştırma bunu dolduracak.",
+          foot: "Arda Güler Tracker · Statik otonom mimari · Ücretsiz, GitHub-native, açıkta token yok." }
+      };
+      const LANG_KEY = "ag_lang";
+      const urlLang = new URLSearchParams(window.location.search).get("lang");
+      let lang = "en";
+      try { lang = (urlLang === "tr" || urlLang === "en") ? urlLang : (localStorage.getItem(LANG_KEY) || "en"); } catch (_) {}
+      if (lang !== "tr" && lang !== "en") lang = "en";
+      const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+      const t = (k) => (I18N[lang] && I18N[lang][k]) || I18N.en[k] || k;
+      function applyStatic() {
+        document.documentElement.lang = lang;
+        document.querySelectorAll("[data-i18n]").forEach((el) => { el.textContent = t(el.getAttribute("data-i18n")); });
+        document.querySelectorAll("[data-i18n-html]").forEach((el) => { el.innerHTML = t(el.getAttribute("data-i18n-html")); });
+        document.querySelectorAll(".lang-btn").forEach((b) => b.classList.toggle("active", b.dataset.lang === lang));
+      }
+      document.querySelectorAll(".lang-btn").forEach((b) => b.addEventListener("click", () => {
+        lang = b.dataset.lang;
+        try { localStorage.setItem(LANG_KEY, lang); } catch (_) {}
+        render();
+      }));
+      const getJSON = (u) => fetch(u, { cache: "no-store" }).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).catch(() => null);
+      let health = null, digest = null;
+      function render() {
+        applyStatic();
+        const ov = document.getElementById("overall");
+        const st = (health && health.overall_status) || "unknown";
+        ov.textContent = t(st);
+        ov.classList.toggle("bad", st === "degraded" || st === "critical");
+        if (health) {
+          document.getElementById("v_run").textContent = String(health.generated_at || "—").slice(0, 10);
+          document.getElementById("s_run").textContent = `${t("mode")}: ${health.mode || "—"} · ${t("issues")}: ${health.issue_count ?? "—"}`;
+          const di = health.data_integrity || {};
+          document.getElementById("v_stats").textContent = di.stats_updated || "—";
+          document.getElementById("s_stats").textContent = `${di.files_valid ?? "—"}/${di.files_checked ?? "—"} ${t("json_valid")}`;
+          document.getElementById("v_arch").textContent = `${di.heritage_collections ?? "—"} / ${di.heritage_profiles ?? "—"}`;
+          document.getElementById("s_arch").textContent = t("arch_sub");
+          const live = health.live_checks || {};
+          const pages = Object.keys(live).filter((k) => k !== "skipped");
+          const ok = pages.filter((k) => live[k] === 200).length;
+          document.getElementById("v_live").textContent = pages.length ? `${ok} / ${pages.length}` : "—";
+          document.getElementById("s_live").textContent = t("live_ok");
+        }
+        const lg = digest && digest.football_legend_of_the_day;
+        if (lg) {
+          document.getElementById("lg_name").textContent = lg.name;
+          document.getElementById("lg_meta").textContent = `${(lang === "tr" ? lg.collection_tr : lg.collection_en) || ""} · ${lg.period || ""} · ${lg.role || ""}`;
+          document.getElementById("lg_text").textContent = lang === "tr" ? (lg.summary_tr || lg.summary_en) : lg.summary_en;
+          document.getElementById("lg_src").href = lg.source_url || "#";
+        } else {
+          document.getElementById("lg_text").textContent = t("none");
+        }
+        const m = digest && digest.arda_latest_verified && digest.arda_latest_verified.latest_match;
+        if (m) {
+          document.getElementById("m_title").textContent = `${m.date} · ${m.opponent} (${m.venue})`;
+          document.getElementById("m_text").textContent = `${m.competition} · ${m.minutes} ${t("mins")} · ${m.goals} ${t("goals")} / ${m.assists} ${t("assists")} · ${m.passes_completed}/${m.passes_total} ${t("passes")}`;
+        } else {
+          document.getElementById("m_text").textContent = t("none");
+        }
+      }
+      render();
+      Promise.all([getJSON("./HEALTH_STATUS.json"), getJSON("./data/daily_digest.json")]).then(([h, d]) => { health = h; digest = d; render(); });
+    })();
+  </script>
+</body>
+</html>
