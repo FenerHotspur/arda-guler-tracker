@@ -207,7 +207,7 @@
         const m = digest && digest.arda_latest_verified && digest.arda_latest_verified.latest_match;
         if (m) {
           document.getElementById("m_title").textContent = `${m.date} · ${m.opponent} (${m.venue})`;
-          document.getElementById("m_text").textContent = `${m.competition} · ${m.minutes} ${t("mins")} · ${m.goals} ${t("goals")} / ${m.assists} ${t("assists")} · ${m.passes_completed}/${m.passes_total} ${t("passes")}`;
+          document.getElementById("m_text").textContent = `${m.competition} · ${m.minutes} ${t("mins")} · ${m.goals} ${t("goals")} / ${m.assists} ${t("assists")} · ${m.passes_total == null ? "—" : `${m.passes_completed ?? "—"}/${m.passes_total}`} ${t("passes")}`;
         } else {
           document.getElementById("m_text").textContent = t("none");
         }

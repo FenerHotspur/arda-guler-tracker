@@ -967,6 +967,9 @@
     const tip = document.getElementById("tooltip");
     const showTip = (e, t) => { tip.textContent = t; tip.style.opacity = "1"; tip.style.left = Math.min(e.clientX + 14, innerWidth - 220) + "px"; tip.style.top = (e.clientY - 38) + "px"; };
     const hideTip = () => { tip.style.opacity = "0"; };
+    const nv = (v) => v ?? "—";
+    // "a/b", or a single dash when neither half is available
+    const pair = (a, b, f = (x, y) => `${x}/${y}`) => (a == null && b == null) ? "—" : f(nv(a), nv(b));
     const per90 = (val, min) => (min > 0) ? (val / (min / 90)).toFixed(2) : "—";
 
     function renderKPIs(c) {
@@ -1048,7 +1051,7 @@
           <td class="left"><span class="badge ${m.competition.includes("Champions") ? "ucl" : ""}">${m.competition}</span></td>
           <td class="left">${m.opponent} (${m.venue})</td>
           <td>${m.minutes}'</td><td>${m.goals}</td><td>${m.assists}</td>
-          <td>${m.passes_completed}/${m.passes_total}</td><td>${m.shots} (${m.sot})</td>
+          <td>${pair(m.passes_completed, m.passes_total)}</td><td>${pair(m.shots, m.sot, (s, t) => `${s} (${t})`)}</td>
         </tr>
       `).join("");
 
@@ -1269,15 +1272,15 @@
         b.onclick = () => { tlIdx = Number(b.dataset.i); renderTimeline(P2_DATA); };
       });
       const m = ms[tlIdx] || ms[0];
-      const pct = m.passes_total ? Math.round((m.passes_completed / m.passes_total) * 100) + "%" : "N/A";
+      const pct = m.passes_total ? Math.round((m.passes_completed / m.passes_total) * 100) + "%" : "—";
       dtl.innerHTML = `<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:baseline;"><strong style="font-size:1.1rem;color:#F7F8FA;">vs ${m.opponent} (${m.venue === 'H' ? 'Home' : 'Away'})</strong><span style="font-size:0.78rem;color:#DFC378;font-weight:700;">${m.competition} · ${m.date}</span></div>
         <div class="tl-stats">
           <div class="tl-stat"><div class="v">${m.minutes}'</div><div class="l">Minutes</div></div>
           <div class="tl-stat"><div class="v">${m.goals}</div><div class="l">Goals</div></div>
           <div class="tl-stat"><div class="v">${m.assists}</div><div class="l">Assists</div></div>
-          <div class="tl-stat"><div class="v">${m.shots}/${m.sot}</div><div class="l">Shots / SOT</div></div>
-          <div class="tl-stat"><div class="v">${m.passes_completed}/${m.passes_total}</div><div class="l">Passes (${pct})</div></div>
-          <div class="tl-stat"><div class="v">${m.tackles_won === null ? '—' : m.tackles_won}</div><div class="l">Tackles Won</div></div>
+          <div class="tl-stat"><div class="v">${pair(m.shots, m.sot)}</div><div class="l">Shots / SOT</div></div>
+          <div class="tl-stat"><div class="v">${pair(m.passes_completed, m.passes_total)}</div><div class="l">Passes (${pct})</div></div>
+          <div class="tl-stat"><div class="v">${nv(m.tackles_won)}</div><div class="l">Tackles Won</div></div>
         </div>`;
     }
 
