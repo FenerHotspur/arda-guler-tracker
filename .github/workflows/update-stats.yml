@@ -4,8 +4,9 @@ on:
   schedule:
     # Daily comprehensive verification at 08:30 UTC (11:30 TRT)
     - cron: "30 8 * * *"
-    # Post-matchday check on Tue/Wed/Sat/Sun nights at 23:15 UTC
+    # Post-matchday checks on Tue/Wed/Sat/Sun nights (23:15 UTC + 00:30 UTC follow-up)
     - cron: "15 23 * * 0,2,3,6"
+    - cron: "30 0 * * 1,3,4,0"
   workflow_dispatch:
 
 permissions:
@@ -51,12 +52,14 @@ jobs:
 
       - name: Commit and push only if changed
         run: |
-          if git diff --quiet -- data/stats.json data/update_status.json data/update_log.json assets/; then
+          TARGETS="data/stats.json data/update_status.json data/update_log.json assets/"
+          if git diff --quiet -- $TARGETS && \
+             [ -z "$(git ls-files --others --exclude-standard -- $TARGETS)" ]; then
             echo "No changes detected. Skipping commit."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/stats.json data/update_status.json data/update_log.json assets/*.svg
-          git commit -m "chore(auto): update Arda Guler stats, status & charts ($(date -u +%Y-%m-%d)) [skip ci]"
+          git commit -m "chore(auto): update Arda Guler stats, status & charts ($(date -u +%Y-%m-%d))"
           git push origin main

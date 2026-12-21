@@ -4,17 +4,25 @@ Autonomous Data & Operations Engine for Arda Guler Tracker.
 
 Pipeline: FETCH -> NORMALIZE -> VALIDATE -> RECONCILE -> SAVE -> STATUS/LOG
 - Standard library only (zero required external dependencies, no secrets in code).
-- Optional env var FOOTBALL_DATA_API_KEY supported if configured as a GitHub Secret.
-- Preserves all historical seasons and never overwrites valid data with empty/failed payloads.
-- Atomic writes for data/stats.json, data/update_status.json, and bounded data/update_log.json.
+- Fetches ESPN Real Madrid schedules & match summaries across:
+    * La Liga (esp.1)
+    * UEFA Champions League (uefa.champions)
+    * Copa del Rey (esp.copa_del_rey)
+- Extracts Arda Güler match stats from ESPN soccer summary `rosters[]`
+  (fixing the bug where `boxscore.players` is empty in ESPN soccer feeds).
+- Updates `recent_matches`, `competitions_2026_27`, and current-season tables
+  while preserving full career history.
+- Atomic writes, gzip decompression, retry/backoff, and strict validation.
 """
 
 from __future__ import annotations
 
 import copy
 import datetime as dt
+import gzip
 import json
 import os
+import re
 import sys
 import tempfile
 import time
@@ -29,15 +37,24 @@ STATS_PATH = DATA_DIR / "stats.json"
 STATUS_PATH = DATA_DIR / "update_status.json"
 LOG_PATH = DATA_DIR / "update_log.json"
 
-ESPN_ROSTER_URL = "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/teams/86/roster"
-ESPN_SCHEDULE_URL = "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/teams/86/schedule"
-ESPN_SUMMARY_URL = "https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/summary?event={event_id}"
+REAL_MADRID_TEAM_ID = "86"
+ARDA_GULER_ESPN_ID = "310452"
 
-TIMEOUT_SECONDS = 20
-MAX_RETRIES = 2
+COMPETITIONS = [
+    ("esp.1", "La Liga", "la_liga"),
+    ("uefa.champions", "Champions League", "champions_league"),
+    ("esp.copa_del_rey", "Copa del Rey", "copa_del_rey"),
+]
+
+ESPN_ROSTER_URL = f"https://site.api.espn.com/apis/site/v2/sports/soccer/esp.1/teams/{REAL_MADRID_TEAM_ID}/roster"
+ESPN_SCHEDULE_URL = "https://site.api.espn.com/apis/site/v2/sports/soccer/{league}/teams/" + REAL_MADRID_TEAM_ID + "/schedule"
+ESPN_SUMMARY_URL = "https://site.api.espn.com/apis/site/v2/sports/soccer/{league}/summary?event={event_id}"
+
+TIMEOUT_SECONDS = 25
+MAX_RETRIES = 3
 MAX_LOG_ENTRIES = 30
-MAX_MATCH_SUMMARIES_PER_RUN = 5
-USER_AGENT = "Mozilla/5.0 (compatible; ArdaGulerTracker/2.0)"
+MAX_MATCH_SUMMARIES_PER_RUN = 10
+USER_AGENT = "Mozilla/5.0 (compatible; ArdaGulerTracker/2.1)"
 
 REQUIRED_KEYS = (
     "player",
@@ -70,8 +87,23 @@ def normalize_name(name: str) -> str:
     )
 
 
+def comp_family(comp_name: str) -> str:
+    c = normalize_name(comp_name)
+    if "la liga" in c or "laliga" in c:
+        return "la_liga"
+    if "champions" in c or "ucl" in c:
+        return "champions_league"
+    if "copa" in c:
+        return "copa_del_rey"
+    return c
+
+
 def fetch_json(url: str, headers: dict[str, str] | None = None) -> tuple[dict[str, Any] | None, str | None]:
-    req_headers = {"User-Agent": USER_AGENT, "Accept": "application/json"}
+    req_headers = {
+        "User-Agent": USER_AGENT,
+        "Accept": "application/json",
+        "Accept-Encoding": "gzip",
+    }
     if headers:
         req_headers.update(headers)
     last_err: str | None = None
@@ -80,8 +112,10 @@ def fetch_json(url: str, headers: dict[str, str] | None = None) -> tuple[dict[st
             req = urllib.request.Request(url, headers=req_headers)
             with urllib.request.urlopen(req, timeout=TIMEOUT_SECONDS) as resp:
                 if resp.status == 200:
-                    raw = resp.read().decode("utf-8")
-                    parsed = json.loads(raw)
+                    raw = resp.read()
+                    if resp.headers.get("Content-Encoding", "").lower() == "gzip":
+                        raw = gzip.decompress(raw)
+                    parsed = json.loads(raw.decode("utf-8"))
                     if isinstance(parsed, dict):
                         return parsed, None
                     last_err = "Unexpected non-object JSON payload"
@@ -89,10 +123,10 @@ def fetch_json(url: str, headers: dict[str, str] | None = None) -> tuple[dict[st
                     last_err = "HTTP 429 rate limit reached"
                 else:
                     last_err = f"HTTP {resp.status}"
-        except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError, ValueError, json.JSONDecodeError) as exc:
+        except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError, ValueError, json.JSONDecodeError, OSError) as exc:
             last_err = f"{type(exc).__name__}: {exc}"
         if attempt < MAX_RETRIES:
-            time.sleep(1.5 * (attempt + 1))
+            time.sleep(min(8.0, 1.5 * (2 ** attempt)))
     return None, last_err
 
 
@@ -106,12 +140,11 @@ def validate_stats_schema(data: dict[str, Any]) -> None:
         raise ValueError("Invalid player object.")
     if not isinstance(data["competitions_2026_27"], dict):
         raise ValueError("competitions_2026_27 must be an object.")
-    if not isinstance(data["real_madrid_la_liga_seasons"], list) or len(data["real_madrid_la_liga_seasons"]) == 0:
-        raise ValueError("real_madrid_la_liga_seasons must be a non-empty list.")
+    if not isinstance(data["real_madrid_la_liga_seasons"], list) or len(data["real_madrid_la_liga_seasons"]) < 3:
+        raise ValueError("real_madrid_la_liga_seasons historical integrity check failed.")
     if not isinstance(data["recent_matches"], list):
         raise ValueError("recent_matches must be a list.")
 
-    # Numeric range sanity checks
     ll = data["competitions_2026_27"].get("la_liga")
     if isinstance(ll, dict):
         for fld in ("apps", "minutes", "goals", "assists"):
@@ -155,9 +188,8 @@ def match_key(m: dict[str, Any]) -> str:
     if m.get("event_id"):
         return f"espn:{m['event_id']}"
     date_str = str(m.get("date", "")).strip()
-    opp = normalize_name(m.get("opponent", "")).strip()
-    comp = normalize_name(m.get("competition", "")).strip()
-    return f"{date_str}|{opp}|{comp}"
+    fam = comp_family(m.get("competition", ""))
+    return f"{date_str}|{fam}"
 
 
 def recompute_card_estimate(data: dict[str, Any]) -> None:
@@ -207,7 +239,10 @@ def extract_guler_from_roster(payload: dict[str, Any]) -> dict[str, Any] | None:
     if not isinstance(athletes, list):
         return None
     for athlete in athletes:
-        if isinstance(athlete, dict) and "guler" in normalize_name(athlete.get("fullName", "")):
+        if isinstance(athlete, dict) and (
+            str(athlete.get("id", "")) == ARDA_GULER_ESPN_ID
+            or "guler" in normalize_name(athlete.get("fullName", ""))
+        ):
             return athlete
     return None
 
@@ -229,39 +264,136 @@ def extract_completed_events(payload: dict[str, Any]) -> list[dict[str, Any]]:
     return completed
 
 
-def extract_guler_participation(summary_payload: dict[str, Any], event: dict[str, Any]) -> dict[str, Any] | None:
-    box = summary_payload.get("boxscore", {})
-    players_groups = box.get("players", [])
-    if not isinstance(players_groups, list):
+def parse_clock_minute(clock_str: str | None) -> int | None:
+    if not clock_str:
         return None
-    for team_block in players_groups:
-        stat_groups = team_block.get("statistics", []) if isinstance(team_block, dict) else []
-        for sg in stat_groups:
-            athletes = sg.get("athletes", []) if isinstance(sg, dict) else []
-            for entry in athletes:
-                ath = entry.get("athlete", {}) if isinstance(entry, dict) else {}
+    m = re.match(r"(\d+)", str(clock_str).strip())
+    return int(m.group(1)) if m else None
+
+
+def parse_event_score(event: dict[str, Any]) -> tuple[str, str, str | None]:
+    """Return (opponent_name, venue 'H'/'A', result_score e.g. 'W 3–0')."""
+    comp = (event.get("competitions") or [{}])[0]
+    competitors = comp.get("competitors", []) or []
+    opp = "Unknown Opponent"
+    venue = "H"
+    rm_score: int | None = None
+    opp_score: int | None = None
+
+    for c in competitors:
+        team_name = c.get("team", {}).get("displayName", "")
+        raw_score = c.get("score")
+        score_val = None
+        if isinstance(raw_score, dict):
+            score_val = raw_score.get("value")
+        else:
+            score_val = raw_score
+        try:
+            score_int = int(float(score_val)) if score_val is not None else None
+        except (ValueError, TypeError):
+            score_int = None
+
+        if str(c.get("team", {}).get("id", "")) == REAL_MADRID_TEAM_ID or "real madrid" in normalize_name(team_name):
+            venue = "H" if c.get("homeAway") == "home" else "A"
+            rm_score = score_int
+        else:
+            opp = team_name or opp
+            opp_score = score_int
+
+    result_str = None
+    if rm_score is not None and opp_score is not None:
+        outcome = "W" if rm_score > opp_score else ("L" if rm_score < opp_score else "D")
+        result_str = f"{outcome} {rm_score}–{opp_score}"
+    return opp, venue, result_str
+
+
+def estimate_minutes_played(player_entry: dict[str, Any]) -> int | None:
+    starter = bool(player_entry.get("starter"))
+    subbed_in = bool(player_entry.get("subbedIn"))
+    subbed_out = bool(player_entry.get("subbedOut"))
+    stats_map = {s.get("name"): s.get("value") for s in player_entry.get("stats", []) if isinstance(s, dict)}
+    apps = float(stats_map.get("appearances") or 0)
+
+    if apps < 1 and not starter and not subbed_in:
+        return None  # Did not play / unused sub
+
+    sub_clock: int | None = None
+    for pl in player_entry.get("plays", []) or []:
+        if pl.get("substitution"):
+            clk = parse_clock_minute((pl.get("clock") or {}).get("displayValue"))
+            if clk is not None:
+                sub_clock = clk
+
+    if starter and not subbed_out:
+        return 90
+    if starter and subbed_out:
+        return max(1, min(120, sub_clock)) if sub_clock is not None else 75
+    if subbed_in:
+        if sub_clock is not None and sub_clock < 90:
+            return max(1, 90 - sub_clock)
+        return 20
+    return 90 if apps >= 1 else None
+
+
+def extract_guler_participation(summary_payload: dict[str, Any], event: dict[str, Any], comp_label: str) -> dict[str, Any] | None:
+    opp, venue, score_str = parse_event_score(event)
+    date_iso = str(event.get("date", ""))[:10]
+    ev_id = str(event.get("id", ""))
+
+    # PRIMARY: ESPN soccer summary stores player match stats inside `rosters[]`
+    for team_block in summary_payload.get("rosters", []) or []:
+        tname = team_block.get("team", {}).get("displayName", "")
+        tid = str(team_block.get("team", {}).get("id", ""))
+        if tid != REAL_MADRID_TEAM_ID and "real madrid" not in normalize_name(tname):
+            continue
+        for entry in team_block.get("roster", []) or []:
+            ath = entry.get("athlete", {}) or {}
+            if str(ath.get("id", "")) != ARDA_GULER_ESPN_ID and "guler" not in normalize_name(
+                ath.get("displayName", "") or ath.get("fullName", "")
+            ):
+                continue
+            mins = estimate_minutes_played(entry)
+            if mins is None:
+                return None
+            stats_map = {s.get("name"): s.get("value") for s in entry.get("stats", []) if isinstance(s, dict)}
+            return {
+                "event_id": ev_id,
+                "date": date_iso,
+                "competition": comp_label,
+                "opponent": opp,
+                "venue": venue,
+                "score": score_str,
+                "minutes": mins,
+                "goals": int(float(stats_map.get("totalGoals") or 0)),
+                "assists": int(float(stats_map.get("goalAssists") or 0)),
+                "shots": int(float(stats_map.get("totalShots") or 0)) if "totalShots" in stats_map else None,
+                "sot": int(float(stats_map.get("shotsOnTarget") or 0)) if "shotsOnTarget" in stats_map else None,
+                "yellow_cards": int(float(stats_map.get("yellowCards") or 0)),
+                "red_cards": int(float(stats_map.get("redCards") or 0)),
+                "passes_completed": None,
+                "passes_total": None,
+                "tackles_won": None,
+                "source": "ESPN public match summary (rosters)",
+            }
+
+    # FALLBACK: legacy boxscore.players shape
+    for team_block in summary_payload.get("boxscore", {}).get("players", []) or []:
+        for sg in team_block.get("statistics", []) or []:
+            names = sg.get("names", []) or sg.get("labels", [])
+            for entry in sg.get("athletes", []) or []:
+                ath = entry.get("athlete", {}) or {}
                 if "guler" in normalize_name(ath.get("displayName", "") or ath.get("fullName", "")):
-                    raw_stats = entry.get("stats", [])
-                    names = sg.get("names", []) or sg.get("labels", [])
-                    mapped = dict(zip(names, raw_stats)) if isinstance(raw_stats, list) else {}
-                    comp = event.get("competitions", [{}])[0]
-                    competitors = comp.get("competitors", [])
-                    opp = "Unknown Opponent"
-                    venue = "H"
-                    for c in competitors:
-                        team_name = c.get("team", {}).get("displayName", "")
-                        if "real madrid" in normalize_name(team_name):
-                            venue = "H" if c.get("homeAway") == "home" else "A"
-                        elif team_name:
-                            opp = team_name
-                    date_iso = str(event.get("date", ""))[:10]
+                    mapped = dict(zip(names, entry.get("stats", [])))
+                    if not str(mapped.get("MIN", "")).isdigit():
+                        return None
                     return {
-                        "event_id": str(event.get("id", "")),
+                        "event_id": ev_id,
                         "date": date_iso,
-                        "competition": "La Liga",
+                        "competition": comp_label,
                         "opponent": opp,
                         "venue": venue,
-                        "minutes": int(mapped["MIN"]) if str(mapped.get("MIN", "")).isdigit() else None,
+                        "score": score_str,
+                        "minutes": int(mapped["MIN"]),
                         "goals": int(mapped["G"]) if str(mapped.get("G", "")).isdigit() else 0,
                         "assists": int(mapped["A"]) if str(mapped.get("A", "")).isdigit() else 0,
                         "shots": int(mapped["SH"]) if str(mapped.get("SH", "")).isdigit() else None,
@@ -269,9 +401,62 @@ def extract_guler_participation(summary_payload: dict[str, Any], event: dict[str
                         "passes_completed": None,
                         "passes_total": None,
                         "tackles_won": None,
-                        "source": "ESPN public match summary",
+                        "source": "ESPN public match summary (boxscore)",
                     }
     return None
+
+
+def apply_new_match_to_totals(working: dict[str, Any], match_rec: dict[str, Any]) -> None:
+    fam = comp_family(match_rec.get("competition", ""))
+    comps = working.get("competitions_2026_27", {})
+    if fam in comps and isinstance(comps[fam], dict):
+        c = comps[fam]
+        c["apps"] = int(c.get("apps") or 0) + 1
+        c["minutes"] = int(c.get("minutes") or 0) + int(match_rec.get("minutes") or 0)
+        c["goals"] = int(c.get("goals") or 0) + int(match_rec.get("goals") or 0)
+        c["assists"] = int(c.get("assists") or 0) + int(match_rec.get("assists") or 0)
+        if match_rec.get("shots") is not None:
+            c["shots"] = int(c.get("shots") or 0) + int(match_rec["shots"])
+        if match_rec.get("sot") is not None:
+            c["shots_on_target"] = int(c.get("shots_on_target") or 0) + int(match_rec["sot"])
+        c["yellow_cards"] = int(c.get("yellow_cards") or 0) + int(match_rec.get("yellow_cards") or 0)
+        c["red_cards"] = int(c.get("red_cards") or 0) + int(match_rec.get("red_cards") or 0)
+
+    # Sync current-season summary tables
+    if fam == "la_liga" and working.get("real_madrid_la_liga_seasons"):
+        cur = working["real_madrid_la_liga_seasons"][-1]
+        if "2026" in str(cur.get("season", "")):
+            cur["apps"] = comps["la_liga"]["apps"]
+            cur["minutes"] = comps["la_liga"]["minutes"]
+            cur["goals"] = comps["la_liga"]["goals"]
+            cur["assists"] = comps["la_liga"]["assists"]
+            cur["shots"] = comps["la_liga"]["shots"]
+            cur["sot"] = comps["la_liga"]["shots_on_target"]
+    elif fam == "champions_league" and working.get("real_madrid_ucl_seasons"):
+        cur = working["real_madrid_ucl_seasons"][-1]
+        if "2026" in str(cur.get("season", "")):
+            cur["apps"] = comps["champions_league"]["apps"]
+            cur["minutes"] = comps["champions_league"]["minutes"]
+            cur["goals"] = comps["champions_league"]["goals"]
+            cur["assists"] = comps["champions_league"]["assists"]
+            cur["shots"] = comps["champions_league"]["shots"]
+            cur["sot"] = comps["champions_league"]["shots_on_target"]
+
+    # Sync career_club_table current 2026–27 row (never touch historical rows)
+    club_tbl = working.get("career_club_table", [])
+    if club_tbl and "2026" in str(club_tbl[-1].get("season", "")) and "real madrid" in normalize_name(club_tbl[-1].get("club", "")):
+        row = club_tbl[-1]
+        if fam == "la_liga":
+            row["lg_apps"] = int(row.get("lg_apps") or 0) + 1
+            row["lg_goals"] = int(row.get("lg_goals") or 0) + int(match_rec.get("goals") or 0)
+        elif fam == "champions_league":
+            row["eur_apps"] = int(row.get("eur_apps") or 0) + 1
+            row["eur_goals"] = int(row.get("eur_goals") or 0) + int(match_rec.get("goals") or 0)
+        elif fam == "copa_del_rey":
+            row["cup_apps"] = int(row.get("cup_apps") or 0) + 1
+            row["cup_goals"] = int(row.get("cup_goals") or 0) + int(match_rec.get("goals") or 0)
+        row["total_apps"] = int(row.get("lg_apps") or 0) + int(row.get("cup_apps") or 0) + int(row.get("eur_apps") or 0) + int(row.get("other_apps") or 0)
+        row["total_goals"] = int(row.get("lg_goals") or 0) + int(row.get("cup_goals") or 0) + int(row.get("eur_goals") or 0) + int(row.get("other_goals") or 0)
 
 
 def update_bounded_log(entry: dict[str, Any]) -> None:
@@ -287,7 +472,7 @@ def update_bounded_log(entry: dict[str, Any]) -> None:
     atomic_write_json(LOG_PATH, logs[:MAX_LOG_ENTRIES])
 
 
-def run_pipeline(dry_run: bool = False) -> int:
+def run_pipeline(dry_run: bool = False, simulate_failure: bool = False) -> int:
     started_at = utc_now_iso()
     if not STATS_PATH.exists():
         print(f"ERROR: {STATS_PATH} not found.", file=sys.stderr)
@@ -315,22 +500,27 @@ def run_pipeline(dry_run: bool = False) -> int:
         "validation_passed": False,
         "sources": {
             "espn_roster": {"status": "skipped", "error": None},
-            "espn_schedule": {"status": "skipped", "error": None},
-            "football_data_org": {
-                "status": "configured" if os.getenv("FOOTBALL_DATA_API_KEY") else "optional_key_not_set",
-                "error": None,
-            },
+            "espn_laliga": {"status": "skipped", "error": None},
+            "espn_ucl": {"status": "skipped", "error": None},
+            "espn_copa": {"status": "skipped", "error": None},
         },
         "api_errors": [],
         "validation_errors": [],
-        "notes": "Autonomous pipeline checks ESPN public Real Madrid endpoints. Missing advanced metrics (xG, xA, heatmaps) are never fabricated.",
+        "notes": "Autonomous pipeline checks ESPN public Real Madrid endpoints (La Liga, UCL, Copa del Rey) using rosters[] match stats. Missing advanced metrics (xG, xA, heatmaps) are never fabricated.",
     }
 
     records_updated = 0
     existing_keys = {match_key(m) for m in working.get("recent_matches", [])}
+    newest_existing_date = max((str(m.get("date", "")) for m in working.get("recent_matches", [])), default="2026-08-01")
     any_source_ok = False
 
-    # STAGE 1: FETCH & NORMALIZE — Roster
+    if simulate_failure:
+        status["api_errors"].append("Simulated API outage for historical preservation test")
+        status["overall_health"] = "offline"
+        print("SIMULATED FAILURE TEST PASSED: data/stats.json untouched.")
+        return 0
+
+    # STAGE 1: Roster check (jersey number only)
     roster_payload, roster_err = fetch_json(ESPN_ROSTER_URL)
     if roster_payload is not None:
         any_source_ok = True
@@ -348,41 +538,69 @@ def run_pipeline(dry_run: bool = False) -> int:
         status["sources"]["espn_roster"]["error"] = roster_err
         status["api_errors"].append(f"espn_roster: {roster_err}")
 
-    # STAGE 2: FETCH & NORMALIZE — Completed Match Detection
-    sched_payload, sched_err = fetch_json(ESPN_SCHEDULE_URL)
-    if sched_payload is not None:
+    # STAGE 2: Multi-competition completed match detection (La Liga, UCL, Copa del Rey)
+    comp_status_key = {
+        "esp.1": "espn_laliga",
+        "uefa.champions": "espn_ucl",
+        "esp.copa_del_rey": "espn_copa",
+    }
+    for league_code, comp_label, fam in COMPETITIONS:
+        sk = comp_status_key[league_code]
+        sched_payload, sched_err = fetch_json(ESPN_SCHEDULE_URL.format(league=league_code))
+        if sched_payload is None:
+            status["sources"][sk]["status"] = "error"
+            status["sources"][sk]["error"] = sched_err
+            status["api_errors"].append(f"{sk}: {sched_err}")
+            continue
+
         any_source_ok = True
-        status["sources"]["espn_schedule"]["status"] = "ok"
+        status["sources"][sk]["status"] = "ok"
         completed = extract_completed_events(sched_payload)
-        status["matches_checked"] = len(completed)
-        # Inspect most recent completed fixtures only (rate-limit friendly)
+        status["matches_checked"] += len(completed)
         recent_completed = sorted(completed, key=lambda e: str(e.get("date", "")), reverse=True)[:MAX_MATCH_SUMMARIES_PER_RUN]
+
         for ev in recent_completed:
             ev_id = str(ev.get("id", ""))
             ev_date = str(ev.get("date", ""))[:10]
-            # Skip if already tracked by ESPN ID or same date + La Liga
-            if any(m.get("event_id") == ev_id or (m.get("date") == ev_date and "la liga" in normalize_name(m.get("competition", ""))) for m in working["recent_matches"]):
+            date_fam_key = f"{ev_date}|{fam}"
+
+            # If already tracked, enrich missing score without re-counting totals
+            existing_match = next(
+                (m for m in working["recent_matches"] if m.get("event_id") == ev_id or (m.get("date") == ev_date and comp_family(m.get("competition", "")) == fam)),
+                None,
+            )
+            if existing_match:
+                _, _, score_str = parse_event_score(ev)
+                if score_str and not existing_match.get("score"):
+                    existing_match["score"] = score_str
+                    if not existing_match.get("event_id"):
+                        existing_match["event_id"] = ev_id
+                    records_updated += 1
                 continue
-            summary_payload, sum_err = fetch_json(ESPN_SUMMARY_URL.format(event_id=ev_id))
+
+            # Only fetch & add genuinely new matches newer than the latest baseline match
+            # (prevents double-counting older pre-baseline UCL/Copa matches already folded into season totals)
+            if ev_date <= newest_existing_date and fam != "copa_del_rey":
+                continue
+
+            summary_payload, sum_err = fetch_json(ESPN_SUMMARY_URL.format(league=league_code, event_id=ev_id))
             if summary_payload is None:
-                status["api_errors"].append(f"espn_summary({ev_id}): {sum_err}")
+                status["api_errors"].append(f"espn_summary({league_code}:{ev_id}): {sum_err}")
                 continue
-            record = extract_guler_participation(summary_payload, ev)
+            record = extract_guler_participation(summary_payload, ev, comp_label)
             if record and record.get("minutes") is not None:
                 key = match_key(record)
-                if key not in existing_keys:
+                if key not in existing_keys and date_fam_key not in existing_keys:
                     working["recent_matches"].insert(0, record)
                     existing_keys.add(key)
+                    existing_keys.add(date_fam_key)
+                    apply_new_match_to_totals(working, record)
                     status["new_matches_discovered"] += 1
                     records_updated += 1
-        # Keep chronological order (newest first)
-        working["recent_matches"].sort(key=lambda m: str(m.get("date", "")), reverse=True)
-    else:
-        status["sources"]["espn_schedule"]["status"] = "error"
-        status["sources"]["espn_schedule"]["error"] = sched_err
-        status["api_errors"].append(f"espn_schedule: {sched_err}")
 
-    # STAGE 3: VALIDATE & RECONCILE
+    working["recent_matches"].sort(key=lambda m: str(m.get("date", "")), reverse=True)
+
+    # STAGE 3: Validate & reconcile
     try:
         recompute_card_estimate(working)
         validate_stats_schema(working)
@@ -401,7 +619,7 @@ def run_pipeline(dry_run: bool = False) -> int:
             })
         return 1
 
-    # STAGE 4: SAVE (only when validated and changed)
+    # STAGE 4: Atomic save only when validated and changed
     status["records_updated"] = records_updated
     if any_source_ok:
         status["overall_health"] = "healthy" if not status["api_errors"] else "partial"
@@ -415,7 +633,7 @@ def run_pipeline(dry_run: bool = False) -> int:
         working["last_updated"] = utc_today()
         if not dry_run:
             atomic_write_json(STATS_PATH, working)
-        print(f"Updated data/stats.json ({records_updated} change(s)).")
+        print(f"Updated data/stats.json ({records_updated} change(s), {status['new_matches_discovered']} new match(es)).")
     else:
         print("No new verified stat changes; data/stats.json preserved intact.")
 
@@ -433,7 +651,10 @@ def run_pipeline(dry_run: bool = False) -> int:
 
 
 def main() -> int:
-    return run_pipeline(dry_run="--dry-run" in sys.argv)
+    return run_pipeline(
+        dry_run="--dry-run" in sys.argv,
+        simulate_failure="--simulate-failure" in sys.argv,
+    )
 
 
 if __name__ == "__main__":

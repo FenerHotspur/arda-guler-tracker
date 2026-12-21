@@ -1392,7 +1392,7 @@
         src.textContent = Object.entries(st.sources).map(([k, v]) => `${k}: ${v.status}`).join(" · ");
       }
     }
-    fetch("data/update_status.json").then(r => r.ok ? r.json() : null).then(renderOps).catch(() => {});
+    fetch("data/update_status.json", { cache: "no-store" }).then(r => r.ok ? r.json() : null).then(renderOps).catch(() => {});
   </script>
 
   <script>

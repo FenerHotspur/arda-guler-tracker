@@ -13,7 +13,7 @@
     "international_caps": 38,
     "international_goals": 8
   },
-  "last_updated": "2026-12-20",
+  "last_updated": "2026-12-21",
   "sources": [
     "Google Sports Data (December 20, 2026 snapshot)",
     "Wikipedia — Arda Güler career tables (updated December 14, 2026)",
@@ -39,11 +39,11 @@
       "label": "2026–27 La Liga",
       "team": "Real Madrid CF",
       "scope": "Club · League",
-      "apps": 17,
-      "minutes": 1128,
+      "apps": 18,
+      "minutes": 1209,
       "goals": 5,
-      "assists": 7,
-      "shots": 26,
+      "assists": 8,
+      "shots": 27,
       "shots_on_target": 15,
       "chances_created": 53,
       "passes_completed": 585,
@@ -153,11 +153,11 @@
     },
     {
       "season": "2026–27",
-      "apps": 17,
-      "minutes": 1128,
+      "apps": 18,
+      "minutes": 1209,
       "goals": 5,
-      "assists": 7,
-      "shots": 26,
+      "assists": 8,
+      "shots": 27,
       "sot": 15,
       "passes_completed": 585,
       "passes_total": 646,
@@ -282,7 +282,7 @@
       "club": "Real Madrid",
       "season": "2026–27",
       "league": "La Liga",
-      "lg_apps": 17,
+      "lg_apps": 18,
       "lg_goals": 5,
       "cup_apps": 0,
       "cup_goals": 0,
@@ -290,11 +290,30 @@
       "eur_goals": 1,
       "other_apps": 0,
       "other_goals": 0,
-      "total_apps": 21,
+      "total_apps": 22,
       "total_goals": 6
     }
   ],
   "recent_matches": [
+    {
+      "event_id": "401882763",
+      "date": "2026-12-20",
+      "competition": "La Liga",
+      "opponent": "Deportivo",
+      "venue": "A",
+      "score": "W 3–0",
+      "minutes": 81,
+      "goals": 0,
+      "assists": 1,
+      "shots": 1,
+      "sot": 0,
+      "yellow_cards": 0,
+      "red_cards": 0,
+      "passes_completed": null,
+      "passes_total": null,
+      "tackles_won": null,
+      "source": "ESPN public match summary (rosters)"
+    },
     {
       "date": "2026-12-13",
       "competition": "La Liga",
@@ -307,7 +326,9 @@
       "passes_total": 45,
       "shots": 2,
       "sot": 2,
-      "tackles_won": null
+      "tackles_won": null,
+      "score": "W 5–0",
+      "event_id": "401882769"
     },
     {
       "date": "2026-12-09",
@@ -321,7 +342,9 @@
       "passes_total": 52,
       "shots": 0,
       "sot": 0,
-      "tackles_won": 1
+      "tackles_won": 1,
+      "score": "W 4–2",
+      "event_id": "401915367"
     },
     {
       "date": "2026-12-06",
@@ -335,7 +358,9 @@
       "passes_total": 17,
       "shots": 0,
       "sot": 0,
-      "tackles_won": null
+      "tackles_won": null,
+      "score": "D 1–1",
+      "event_id": "401882785"
     },
     {
       "date": "2026-12-02",
@@ -349,7 +374,9 @@
       "passes_total": 49,
       "shots": 2,
       "sot": 1,
-      "tackles_won": 2
+      "tackles_won": 2,
+      "score": "W 4–0",
+      "event_id": "401882698"
     },
     {
       "date": "2026-11-28",
@@ -363,7 +390,9 @@
       "passes_total": 64,
       "shots": 0,
       "sot": 0,
-      "tackles_won": 2
+      "tackles_won": 2,
+      "score": "L 1–2",
+      "event_id": "401882789"
     },
     {
       "date": "2026-11-24",
@@ -377,7 +406,9 @@
       "passes_total": 49,
       "shots": 1,
       "sot": 1,
-      "tackles_won": 3
+      "tackles_won": 3,
+      "score": "W 5–1",
+      "event_id": "401915298"
     },
     {
       "date": "2026-11-21",
@@ -391,7 +422,9 @@
       "passes_total": 72,
       "shots": 2,
       "sot": 0,
-      "tackles_won": 2
+      "tackles_won": 2,
+      "score": "W 2–1",
+      "event_id": "401882798"
     },
     {
       "date": "2026-11-15",
@@ -916,8 +949,8 @@
     }
   ],
   "player_card_estimate": {
-    "disclaimer": "Independent project-generated analytical estimate based solely on verified 2026–27 La Liga stats (1,128 min). NOT an official EA Sports FC or FIFA rating.",
-    "overall": 89,
+    "disclaimer": "Independent project-generated analytical estimate based solely on verified 2026–27 La Liga stats (1,209 min). NOT an official EA Sports FC or FIFA rating.",
+    "overall": 88,
     "season": "2026–27 La Liga",
     "attributes": [
       {
@@ -929,32 +962,32 @@
       {
         "code": "CRE",
         "label": "Creation",
-        "score": 92,
-        "formula": "Scaled from 4.23 chances created/90"
+        "score": 90,
+        "formula": "Scaled from 3.95 chances created/90"
       },
       {
         "code": "DRI",
         "label": "Dribbling",
-        "score": 83,
-        "formula": "Scaled from 1.36 dribbles completed/90"
+        "score": 82,
+        "formula": "Scaled from 1.27 dribbles completed/90"
       },
       {
         "code": "SHO",
         "label": "Shooting",
-        "score": 88,
-        "formula": "SOT% (57.7%) + goals/90 (0.40)"
+        "score": 87,
+        "formula": "SOT% (55.6%) + goals/90 (0.37)"
       },
       {
         "code": "IMP",
         "label": "Output",
         "score": 87,
-        "formula": "Scaled from 0.96 G+A/90"
+        "formula": "Scaled from 0.97 G+A/90"
       },
       {
         "code": "DSC",
         "label": "Discipline",
         "score": 92,
-        "formula": "95 minus card rate (0.08/90)"
+        "formula": "95 minus card rate (0.07/90)"
       }
     ]
   },

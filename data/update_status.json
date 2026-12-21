@@ -1,27 +1,31 @@
 {
-  "last_attempted_utc": "2026-12-21T02:05:03Z",
-  "last_successful_utc": "2026-12-21T02:05:03Z",
+  "last_attempted_utc": "2026-12-21T09:34:22Z",
+  "last_successful_utc": "2026-12-21T09:34:22Z",
   "overall_health": "healthy",
   "data_freshness": "fresh",
-  "matches_checked": 18,
-  "new_matches_discovered": 0,
-  "records_updated": 0,
+  "matches_checked": 25,
+  "new_matches_discovered": 1,
+  "records_updated": 8,
   "validation_passed": true,
   "sources": {
     "espn_roster": {
       "status": "ok",
       "error": null
     },
-    "espn_schedule": {
+    "espn_laliga": {
       "status": "ok",
       "error": null
     },
-    "football_data_org": {
-      "status": "optional_key_not_set",
+    "espn_ucl": {
+      "status": "ok",
+      "error": null
+    },
+    "espn_copa": {
+      "status": "ok",
       "error": null
     }
   },
   "api_errors": [],
   "validation_errors": [],
-  "notes": "Autonomous pipeline checks ESPN public Real Madrid endpoints. Missing advanced metrics (xG, xA, heatmaps) are never fabricated."
+  "notes": "Autonomous pipeline checks ESPN public Real Madrid endpoints (La Liga, UCL, Copa del Rey) using rosters[] match stats. Missing advanced metrics (xG, xA, heatmaps) are never fabricated."
 }
