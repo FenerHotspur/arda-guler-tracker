@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-21T01:10:07Z",
+  "generated_at": "2026-12-21T13:14:47Z",
   "utc_date": "2026-12-21",
   "utc_day_of_year": 355,
   "source_policy": "Derived solely from verified repository archives (data/football_heritage_archive.json and data/stats.json). No fabricated live stats.",
@@ -17,20 +17,25 @@
     "summary_tr": "1950'ler Macaristan 'Mighty Magyars' takımında sahte 9 (derinde oynayan forvet) rolünü dünyaya tanıtan taktik öncü."
   },
   "arda_latest_verified": {
-    "stats_updated_at": "2026-12-20",
+    "stats_updated_at": "2026-12-21",
     "latest_match": {
-      "date": "2026-12-13",
+      "event_id": "401882763",
+      "date": "2026-12-20",
       "competition": "La Liga",
-      "opponent": "CA Osasuna",
-      "venue": "H",
-      "minutes": 79,
-      "goals": 1,
+      "opponent": "Deportivo",
+      "venue": "A",
+      "score": "W 3–0",
+      "minutes": 81,
+      "goals": 0,
       "assists": 1,
-      "passes_completed": 42,
-      "passes_total": 45,
-      "shots": 2,
-      "sot": 2,
-      "tackles_won": null
+      "shots": 1,
+      "sot": 0,
+      "yellow_cards": 0,
+      "red_cards": 0,
+      "passes_completed": null,
+      "passes_total": null,
+      "tackles_won": null,
+      "source": "ESPN public match summary (rosters)"
     }
   }
 }
