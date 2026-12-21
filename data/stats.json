@@ -1089,5 +1089,151 @@
         "detail": "Reports note ongoing strength gains for crowded central duels and reducing heavy reliance on his left foot."
       }
     ]
+  },
+  "full_career_summary": {
+    "rows": [
+      {
+        "id": "genclerbirligi_academy",
+        "group": "academy",
+        "team": "Gençlerbirliği Academy",
+        "period": "2014–2019",
+        "apps": null,
+        "goals": null,
+        "assists": null,
+        "note": "No official appearance, goal or assist totals found in public sources.",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Arda_G%C3%BCler"
+        ]
+      },
+      {
+        "id": "fenerbahce_u19",
+        "group": "academy",
+        "team": "Fenerbahçe U19",
+        "period": "2020–2022",
+        "apps": 30,
+        "goals": 14,
+        "assists": 13,
+        "note": "U19 league: 22 apps, 10 goals in 2020–21 and 8 apps, 4 goals in 2021–22. Assists as reported by Milliyet.",
+        "sources": [
+          "https://www.mackolik.com/futbolcu/arda-g%C3%BCler/39gif4xfy8xddarasbsad56ok",
+          "https://www.milliyet.com.tr/skorer/dunyayi-fetheden-turk-yildiz-arda-guler-kimse-sasirmasin-6973435"
+        ]
+      },
+      {
+        "id": "fenerbahce_senior",
+        "group": "club",
+        "team": "Fenerbahçe",
+        "period": "2021–2023",
+        "apps": 51,
+        "goals": 9,
+        "assists": 12,
+        "note": "Assists as reported by Milliyet; Mackolik's match data credits 10.",
+        "sources": [
+          "https://en.wikipedia.org/wiki/Arda_G%C3%BCler",
+          "https://www.milliyet.com.tr/skorer/dunyayi-fetheden-turk-yildiz-arda-guler-kimse-sasirmasin-6973435"
+        ]
+      },
+      {
+        "id": "real_madrid",
+        "group": "club",
+        "team": "Real Madrid",
+        "period": "2023–present",
+        "apps": 134,
+        "goals": 24,
+        "assists": 36,
+        "assists_by_season": {
+          "2023–24": 0,
+          "2024–25": 10,
+          "2025–26": 14,
+          "2026–27": 12
+        },
+        "cup_assists_current": 0,
+        "note": "All competitions. Updates automatically after each new match.",
+        "sources": [
+          "https://www.mackolik.com/futbolcu/arda-g%C3%BCler/39gif4xfy8xddarasbsad56ok"
+        ]
+      },
+      {
+        "id": "turkiye_senior",
+        "group": "national",
+        "team": "Türkiye",
+        "period": "2022–present",
+        "apps": 38,
+        "goals": 8,
+        "assists": null,
+        "as_of": "2026-11-15",
+        "note": "No official assist total found; National Football Teams lists 10.",
+        "sources": [
+          "https://www.national-football-teams.com/player/89352/Arda_Guler.html"
+        ],
+        "competitions": [
+          {
+            "label": "UEFA Euro 2024",
+            "apps": 5,
+            "goals": 1,
+            "assists": null
+          },
+          {
+            "label": "UEFA Euro 2024 qualifying",
+            "apps": 3,
+            "goals": 1,
+            "assists": null
+          },
+          {
+            "label": "2026 World Cup qualifying (incl. play-offs)",
+            "apps": 7,
+            "goals": 1,
+            "assists": null
+          },
+          {
+            "label": "2026 FIFA World Cup",
+            "apps": 3,
+            "goals": 1,
+            "assists": null
+          },
+          {
+            "label": "Nations League 2024–25 (incl. play-off)",
+            "apps": 7,
+            "goals": 2,
+            "assists": null
+          },
+          {
+            "label": "Nations League 2026–27",
+            "apps": 5,
+            "goals": 1,
+            "assists": null
+          },
+          {
+            "label": "Friendlies",
+            "apps": 8,
+            "goals": 1,
+            "assists": null
+          }
+        ]
+      }
+    ],
+    "totals": {
+      "academy": {
+        "label": "Academy total (recorded)",
+        "apps": 30,
+        "goals": 14,
+        "assists": 13,
+        "note": "Fenerbahçe U19 only. Kept apart from senior figures."
+      },
+      "senior_club": {
+        "label": "Senior club total",
+        "apps": 185,
+        "goals": 33,
+        "assists": 48,
+        "note": "Fenerbahçe + Real Madrid."
+      },
+      "senior_overall": {
+        "label": "Senior career total",
+        "apps": 223,
+        "goals": 41,
+        "assists": null,
+        "note": "Club + Türkiye. Academy excluded."
+      }
+    }
   }
 }

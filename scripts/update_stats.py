@@ -459,8 +459,46 @@ def apply_new_match_to_totals(working: dict[str, Any], match_rec: dict[str, Any]
         elif fam == "copa_del_rey":
             row["cup_apps"] = int(row.get("cup_apps") or 0) + 1
             row["cup_goals"] = int(row.get("cup_goals") or 0) + int(match_rec.get("goals") or 0)
+            for r in (working.get("full_career_summary") or {}).get("rows", []):
+                if r.get("id") == "real_madrid":  # cups have no competitions_2026_27 block to hold assists
+                    r["cup_assists_current"] = int(r.get("cup_assists_current") or 0) + int(match_rec.get("assists") or 0)
         row["total_apps"] = int(row.get("lg_apps") or 0) + int(row.get("cup_apps") or 0) + int(row.get("eur_apps") or 0) + int(row.get("other_apps") or 0)
         row["total_goals"] = int(row.get("lg_goals") or 0) + int(row.get("cup_goals") or 0) + int(row.get("eur_goals") or 0) + int(row.get("other_goals") or 0)
+
+
+def sync_full_career_summary(data: dict[str, Any]) -> bool:
+    """Rebuild the club and total rows of full_career_summary from the verified tables.
+
+    Apps and goals come from career_club_table. Real Madrid assists are the closed seasons in
+    assists_by_season plus the running season (competitions_2026_27 + cup_assists_current).
+    A total that includes an unknown value stays null. Returns True when something changed.
+    """
+    fcs = data.get("full_career_summary")
+    if not isinstance(fcs, dict):
+        return False
+    before = json.dumps(fcs, sort_keys=True)
+    rows = {r["id"]: r for r in fcs["rows"]}
+
+    for row_id, club in (("fenerbahce_senior", "fenerbahce"), ("real_madrid", "real madrid")):
+        seasons = [r for r in data.get("career_club_table", []) if club in normalize_name(r.get("club", ""))]
+        rows[row_id]["apps"] = sum(int(r.get("total_apps") or 0) for r in seasons)
+        rows[row_id]["goals"] = sum(int(r.get("total_goals") or 0) for r in seasons)
+
+    rm = rows["real_madrid"]
+    comps = data.get("competitions_2026_27", {})
+    current = sum(int((comps.get(c) or {}).get("assists") or 0) for c in ("la_liga", "champions_league"))
+    rm["assists_by_season"]["2026–27"] = current + int(rm.get("cup_assists_current") or 0)
+    rm["assists"] = sum(rm["assists_by_season"].values())
+
+    def total(ids: tuple[str, ...], field: str) -> int | None:
+        vals = [rows[i].get(field) for i in ids]
+        return None if any(v is None for v in vals) else sum(vals)
+
+    clubs = ("fenerbahce_senior", "real_madrid")
+    for field in ("apps", "goals", "assists"):
+        fcs["totals"]["senior_club"][field] = total(clubs, field)
+        fcs["totals"]["senior_overall"][field] = total(clubs + ("turkiye_senior",), field)
+    return json.dumps(fcs, sort_keys=True) != before
 
 
 def update_bounded_log(entry: dict[str, Any]) -> None:
@@ -607,6 +645,8 @@ def run_pipeline(dry_run: bool = False, simulate_failure: bool = False) -> int:
     # STAGE 3: Validate & reconcile
     try:
         recompute_card_estimate(working)
+        if sync_full_career_summary(working):
+            records_updated += 1
         validate_stats_schema(working)
         status["validation_passed"] = True
     except Exception as exc:
