@@ -1,11 +1,11 @@
 {
-  "last_attempted_utc": "2026-12-21T09:34:22Z",
-  "last_successful_utc": "2026-12-21T09:34:22Z",
+  "last_attempted_utc": "2026-12-21T13:14:21Z",
+  "last_successful_utc": "2026-12-21T13:14:21Z",
   "overall_health": "healthy",
   "data_freshness": "fresh",
   "matches_checked": 25,
-  "new_matches_discovered": 1,
-  "records_updated": 8,
+  "new_matches_discovered": 0,
+  "records_updated": 0,
   "validation_passed": true,
   "sources": {
     "espn_roster": {
