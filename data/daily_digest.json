@@ -1,20 +1,20 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-20T22:47:13Z",
-  "utc_date": "2026-12-20",
-  "utc_day_of_year": 354,
+  "generated_at": "2026-12-21T01:10:07Z",
+  "utc_date": "2026-12-21",
+  "utc_day_of_year": 355,
   "source_policy": "Derived solely from verified repository archives (data/football_heritage_archive.json and data/stats.json). No fabricated live stats.",
   "football_legend_of_the_day": {
-    "id": "matthias-sindelar",
-    "name": "Matthias Sindelar",
-    "collection": "forgotten-legends",
-    "collection_en": "Forgotten Football Legends",
-    "collection_tr": "Unutulmuş Futbol Efsaneleri",
-    "period": "1918–1939",
-    "role": "Forward · 'Der Papierene'",
-    "source_url": "https://en.wikipedia.org/wiki/Matthias_Sindelar",
-    "summary_en": "Star of Austria's famed 1930s 'Wunderteam', whose intelligence, dribbling, and movement helped pioneer modern attacking play.",
-    "summary_tr": "1930'ların ünlü Avusturya 'Wunderteam' takımının yıldızı; zekâsı ve topsuz oyunuyla modern hücum futbolunun öncülerinden."
+    "id": "nandor-hidegkuti",
+    "name": "Nándor Hidegkuti",
+    "collection": "tactical-evolution",
+    "collection_en": "Football Culture & Tactical Evolution",
+    "collection_tr": "Futbol Kültürü ve Taktik Evrim",
+    "period": "1935–1958",
+    "role": "Deep-Lying Forward · Tactical Pioneer",
+    "source_url": "https://en.wikipedia.org/wiki/N%C3%A1ndor_Hidegkuti",
+    "summary_en": "Engine of Hungary's 1950s 'Mighty Magyars', famously pioneering the deep-lying center-forward ('false nine') role.",
+    "summary_tr": "1950'ler Macaristan 'Mighty Magyars' takımında sahte 9 (derinde oynayan forvet) rolünü dünyaya tanıtan taktik öncü."
   },
   "arda_latest_verified": {
     "stats_updated_at": "2026-12-20",
