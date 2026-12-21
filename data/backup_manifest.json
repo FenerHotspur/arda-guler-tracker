@@ -1,22 +1,22 @@
 {
   "schema_version": "1.0",
-  "created_at": "2026-12-21T13:20:04Z",
+  "created_at": "2026-12-21T15:50:11Z",
   "files": {
     "data/stats.json": {
-      "sha256": "835692fa2981dd25f836f29407e8dd39a0196aa0519008b5ca0cfbbe183e3c84",
-      "bytes": 34567
+      "sha256": "c43a119e637cce36b338bf3ff0a80fa8d94f0a53e59589ff647ee8a73f02d699",
+      "bytes": 38804
     },
     "data/football_heritage_archive.json": {
       "sha256": "5eef314848b2144c58d5860d3414ca250c0e3c6f01f66493bdaaaa6cc2693027",
       "bytes": 5919
     },
     "data/update_status.json": {
-      "sha256": "e7f1b603d22c5c01bd4b0b7fed6139f66136756827373e2f2c38597cfb52c133",
+      "sha256": "c2bce114ba52aa370096f82cf745bcddf8cc261727ed38c327f0ad66d346fe42",
       "bytes": 809
     },
     "data/update_log.json": {
-      "sha256": "6b5254f01cb6e6167a661b40ad9c5b1121326cc0d27bd590f7a62809cf048747",
-      "bytes": 2004
+      "sha256": "d490984235b12061e352aebc8e9fb0726d50907d035d6f2c18c5393bd9b1cc6b",
+      "bytes": 2366
     }
   }
 }
