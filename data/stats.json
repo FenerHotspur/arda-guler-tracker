@@ -41,6 +41,7 @@
       "scope": "Club · League",
       "apps": 18,
       "minutes": 1209,
+      "advanced_stats_minutes": 1128,
       "goals": 5,
       "assists": 8,
       "shots": 27,
@@ -950,7 +951,7 @@
   ],
   "player_card_estimate": {
     "disclaimer": "Independent project-generated analytical estimate based solely on verified 2026–27 La Liga stats (1,209 min). NOT an official EA Sports FC or FIFA rating.",
-    "overall": 88,
+    "overall": 89,
     "season": "2026–27 La Liga",
     "attributes": [
       {
@@ -962,14 +963,14 @@
       {
         "code": "CRE",
         "label": "Creation",
-        "score": 90,
-        "formula": "Scaled from 3.95 chances created/90"
+        "score": 92,
+        "formula": "Scaled from 4.23 chances created/90 (1,128 min measured)"
       },
       {
         "code": "DRI",
         "label": "Dribbling",
-        "score": 82,
-        "formula": "Scaled from 1.27 dribbles completed/90"
+        "score": 83,
+        "formula": "Scaled from 1.36 dribbles completed/90 (1,128 min measured)"
       },
       {
         "code": "SHO",

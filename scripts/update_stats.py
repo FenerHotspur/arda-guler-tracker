@@ -199,8 +199,12 @@ def recompute_card_estimate(data: dict[str, Any]) -> None:
     if ll.get("shots") in (None, 0) or ll.get("pass_pct") is None:
         return
     mins90 = ll["minutes"] / 90.0
-    ch_p90 = (ll.get("chances_created") or 0) / mins90
-    dr_p90 = (ll.get("dribbles_completed") or 0) / mins90
+    # ESPN rosters[] has no chances created / dribbles, so those totals only cover the minutes
+    # they were measured over. Refresh advanced_stats_minutes whenever those totals are refreshed.
+    adv_minutes = ll.get("advanced_stats_minutes") or ll["minutes"]
+    adv90 = adv_minutes / 90.0
+    ch_p90 = (ll.get("chances_created") or 0) / adv90
+    dr_p90 = (ll.get("dribbles_completed") or 0) / adv90
     ga_p90 = ((ll.get("goals") or 0) + (ll.get("assists") or 0)) / mins90
     sot_pct = ((ll.get("shots_on_target") or 0) / ll["shots"]) * 100.0
     card_p90 = ((ll.get("yellow_cards") or 0) + (ll.get("red_cards") or 0) * 2) / mins90
@@ -221,12 +225,12 @@ def recompute_card_estimate(data: dict[str, Any]) -> None:
             f"Independent project-generated analytical estimate based solely on verified "
             f"2026–27 La Liga stats ({ll['minutes']:,} min). NOT an official EA Sports FC or FIFA rating."
         ),
-        "overall": int(round(sum(scores.values()) / len(scores))),
+        "overall": int(sum(scores.values()) / len(scores) + 0.5),  # half-up; round() sends 88.5 to 88
         "season": "2026–27 La Liga",
         "attributes": [
             {"code": "PAS", "label": "Passing", "score": scores["PAS"], "formula": f"Direct pass completion ({ll['pass_pct']}%)"},
-            {"code": "CRE", "label": "Creation", "score": scores["CRE"], "formula": f"Scaled from {ch_p90:.2f} chances created/90"},
-            {"code": "DRI", "label": "Dribbling", "score": scores["DRI"], "formula": f"Scaled from {dr_p90:.2f} dribbles completed/90"},
+            {"code": "CRE", "label": "Creation", "score": scores["CRE"], "formula": f"Scaled from {ch_p90:.2f} chances created/90 ({adv_minutes:,} min measured)"},
+            {"code": "DRI", "label": "Dribbling", "score": scores["DRI"], "formula": f"Scaled from {dr_p90:.2f} dribbles completed/90 ({adv_minutes:,} min measured)"},
             {"code": "SHO", "label": "Shooting", "score": scores["SHO"], "formula": f"SOT% ({sot_pct:.1f}%) + goals/90 ({(ll.get('goals') or 0)/mins90:.2f})"},
             {"code": "IMP", "label": "Output", "score": scores["IMP"], "formula": f"Scaled from {ga_p90:.2f} G+A/90"},
             {"code": "DSC", "label": "Discipline", "score": scores["DSC"], "formula": f"95 minus card rate ({card_p90:.2f}/90)"},
