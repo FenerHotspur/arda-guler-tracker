@@ -3,6 +3,7 @@
 ## 2026-12-21 — Full Career Totals
 - Added `full_career_summary` to `data/stats.json` (academy, senior club, Türkiye by competition, separate totals) with a source for every row; unverified values are `null` and render as `—`.
 - Added the Full Career Totals section to `index.html`; the Career menu link opens it. `FALLBACK` synced with `data/stats.json`.
+- Added assists for Türkiye by competition, per club season, and in every senior total.
 - `update_stats.py` rebuilds the club rows and totals after each new match.
 
 ## 2026-12-21 — Autonomous layer

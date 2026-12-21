@@ -1127,11 +1127,16 @@
         "apps": 51,
         "goals": 9,
         "assists": 12,
-        "note": "Assists as reported by Milliyet; Mackolik's match data credits 10.",
+        "note": "Assists: 5 in 2021–22, 7 in 2022–23. Mackolik's stricter count is 10.",
         "sources": [
           "https://en.wikipedia.org/wiki/Arda_G%C3%BCler",
-          "https://www.milliyet.com.tr/skorer/dunyayi-fetheden-turk-yildiz-arda-guler-kimse-sasirmasin-6973435"
-        ]
+          "https://www.milliyet.com.tr/skorer/dunyayi-fetheden-turk-yildiz-arda-guler-kimse-sasirmasin-6973435",
+          "https://www.vavel.com/en-us/data/arda-guler/stats/"
+        ],
+        "assists_by_season": {
+          "2021–22": 5,
+          "2022–23": 7
+        }
       },
       {
         "id": "real_madrid",
@@ -1160,9 +1165,9 @@
         "period": "2022–present",
         "apps": 38,
         "goals": 8,
-        "assists": null,
+        "assists": 10,
         "as_of": "2026-11-15",
-        "note": "No official assist total found; National Football Teams lists 10.",
+        "note": "Assists counted from the match reports of all 38 caps.",
         "sources": [
           "https://www.national-football-teams.com/player/89352/Arda_Guler.html"
         ],
@@ -1171,43 +1176,43 @@
             "label": "UEFA Euro 2024",
             "apps": 5,
             "goals": 1,
-            "assists": null
+            "assists": 2
           },
           {
             "label": "UEFA Euro 2024 qualifying",
             "apps": 3,
             "goals": 1,
-            "assists": null
+            "assists": 0
           },
           {
             "label": "2026 World Cup qualifying (incl. play-offs)",
             "apps": 7,
             "goals": 1,
-            "assists": null
+            "assists": 4
           },
           {
             "label": "2026 FIFA World Cup",
             "apps": 3,
             "goals": 1,
-            "assists": null
+            "assists": 0
           },
           {
             "label": "Nations League 2024–25 (incl. play-off)",
             "apps": 7,
             "goals": 2,
-            "assists": null
+            "assists": 1
           },
           {
             "label": "Nations League 2026–27",
             "apps": 5,
             "goals": 1,
-            "assists": null
+            "assists": 1
           },
           {
             "label": "Friendlies",
             "apps": 8,
             "goals": 1,
-            "assists": null
+            "assists": 2
           }
         ]
       }
@@ -1231,7 +1236,7 @@
         "label": "Senior career total",
         "apps": 223,
         "goals": 41,
-        "assists": null,
+        "assists": 58,
         "note": "Club + Türkiye. Academy excluded."
       }
     }

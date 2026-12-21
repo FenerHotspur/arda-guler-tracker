@@ -488,7 +488,8 @@ def sync_full_career_summary(data: dict[str, Any]) -> bool:
     comps = data.get("competitions_2026_27", {})
     current = sum(int((comps.get(c) or {}).get("assists") or 0) for c in ("la_liga", "champions_league"))
     rm["assists_by_season"]["2026–27"] = current + int(rm.get("cup_assists_current") or 0)
-    rm["assists"] = sum(rm["assists_by_season"].values())
+    for row_id in ("fenerbahce_senior", "real_madrid"):
+        rows[row_id]["assists"] = sum(rows[row_id]["assists_by_season"].values())
 
     def total(ids: tuple[str, ...], field: str) -> int | None:
         vals = [rows[i].get(field) for i in ids]
