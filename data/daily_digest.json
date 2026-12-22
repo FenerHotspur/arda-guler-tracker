@@ -1,20 +1,20 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-21T19:26:59Z",
-  "utc_date": "2026-12-21",
-  "utc_day_of_year": 355,
+  "generated_at": "2026-12-22T17:14:55Z",
+  "utc_date": "2026-12-22",
+  "utc_day_of_year": 356,
   "source_policy": "Derived solely from verified repository archives (data/football_heritage_archive.json and data/stats.json). No fabricated live stats.",
   "football_legend_of_the_day": {
-    "id": "nandor-hidegkuti",
-    "name": "Nándor Hidegkuti",
-    "collection": "tactical-evolution",
-    "collection_en": "Football Culture & Tactical Evolution",
-    "collection_tr": "Futbol Kültürü ve Taktik Evrim",
-    "period": "1935–1958",
-    "role": "Deep-Lying Forward · Tactical Pioneer",
-    "source_url": "https://en.wikipedia.org/wiki/N%C3%A1ndor_Hidegkuti",
-    "summary_en": "Engine of Hungary's 1950s 'Mighty Magyars', famously pioneering the deep-lying center-forward ('false nine') role.",
-    "summary_tr": "1950'ler Macaristan 'Mighty Magyars' takımında sahte 9 (derinde oynayan forvet) rolünü dünyaya tanıtan taktik öncü."
+    "id": "garrincha",
+    "name": "Garrincha",
+    "collection": "historic-teams",
+    "collection_en": "Historic Players & Teams",
+    "collection_tr": "Tarihi Oyuncular ve Takımlar",
+    "period": "1953–1972",
+    "role": "Winger · World Cup Champion",
+    "source_url": "https://en.wikipedia.org/wiki/Garrincha",
+    "summary_en": "Two-time World Cup winner with Brazil whose joy, dribbling artistry, and resilience defined football culture.",
+    "summary_tr": "Brezilya ile iki kez Dünya Kupası kazanan, çalım sanatı ve sahadaki neşesiyle futbol kültürünün simgesi olmuş kanat oyuncusu."
   },
   "arda_latest_verified": {
     "stats_updated_at": "2026-12-21",
