@@ -91,7 +91,12 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add $TARGET
           git commit -m "chore: master orchestrator (${{ github.event.inputs.operation || 'all' }}) $(date -u +%Y-%m-%d)"
-          git push origin main
+          for i in 1 2 3 4 5; do
+            if git pull --rebase origin main && git push origin main; then break; fi
+            git rebase --abort 2>/dev/null || true
+            if [ "$i" = 5 ]; then echo '::error::push failed after 5 attempts'; exit 1; fi
+            sleep $((i * 5))
+          done
 
       - name: Upload execution summary artifact
         uses: actions/upload-artifact@v6
