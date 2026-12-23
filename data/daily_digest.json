@@ -1,20 +1,20 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-22T17:14:55Z",
-  "utc_date": "2026-12-22",
-  "utc_day_of_year": 356,
+  "generated_at": "2026-12-23T15:38:24Z",
+  "utc_date": "2026-12-23",
+  "utc_day_of_year": 357,
   "source_policy": "Derived solely from verified repository archives (data/football_heritage_archive.json and data/stats.json). No fabricated live stats.",
   "football_legend_of_the_day": {
-    "id": "garrincha",
-    "name": "Garrincha",
-    "collection": "historic-teams",
-    "collection_en": "Historic Players & Teams",
-    "collection_tr": "Tarihi Oyuncular ve Takımlar",
-    "period": "1953–1972",
-    "role": "Winger · World Cup Champion",
-    "source_url": "https://en.wikipedia.org/wiki/Garrincha",
-    "summary_en": "Two-time World Cup winner with Brazil whose joy, dribbling artistry, and resilience defined football culture.",
-    "summary_tr": "Brezilya ile iki kez Dünya Kupası kazanan, çalım sanatı ve sahadaki neşesiyle futbol kültürünün simgesi olmuş kanat oyuncusu."
+    "id": "england-hungary-1953",
+    "name": "England 3–6 Hungary (1953)",
+    "collection": "historic-matches",
+    "collection_en": "Important Historical Matches",
+    "collection_tr": "Tarihi Maçlar",
+    "period": "1953",
+    "role": "Historic Match · Wembley",
+    "source_url": "https://en.wikipedia.org/wiki/Match_of_the_Century_(1953_football_match)",
+    "summary_en": "Dubbed the 'Match of the Century', Hungary's victory at Wembley reshaped European tactical thinking around movement, pressing, and fluid positions.",
+    "summary_tr": "'Yüzyılın Maçı' olarak anılan Wembley zaferi, Avrupa futbolunun taktik anlayışını hareketlilik ve pozisyonel akışkanlık yönünde değiştirdi."
   },
   "arda_latest_verified": {
     "stats_updated_at": "2026-12-21",
