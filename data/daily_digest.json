@@ -1,20 +1,20 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-23T16:52:19Z",
-  "utc_date": "2026-12-23",
-  "utc_day_of_year": 357,
+  "generated_at": "2026-12-24T16:52:03Z",
+  "utc_date": "2026-12-24",
+  "utc_day_of_year": 358,
   "source_policy": "Derived solely from verified repository archives (data/football_heritage_archive.json and data/stats.json). No fabricated live stats.",
   "football_legend_of_the_day": {
-    "id": "england-hungary-1953",
-    "name": "England 3–6 Hungary (1953)",
-    "collection": "historic-matches",
-    "collection_en": "Important Historical Matches",
-    "collection_tr": "Tarihi Maçlar",
-    "period": "1953",
-    "role": "Historic Match · Wembley",
-    "source_url": "https://en.wikipedia.org/wiki/Match_of_the_Century_(1953_football_match)",
-    "summary_en": "Dubbed the 'Match of the Century', Hungary's victory at Wembley reshaped European tactical thinking around movement, pressing, and fluid positions.",
-    "summary_tr": "'Yüzyılın Maçı' olarak anılan Wembley zaferi, Avrupa futbolunun taktik anlayışını hareketlilik ve pozisyonel akışkanlık yönünde değiştirdi."
+    "id": "santiago-bernabeu",
+    "name": "Santiago Bernabéu",
+    "collection": "unsung-contributors",
+    "collection_en": "Contributors Who Deserve Recognition",
+    "collection_tr": "Hatırlanmayı Hak Eden İsimler",
+    "period": "1911–1978",
+    "role": "Player · Coach · President",
+    "source_url": "https://en.wikipedia.org/wiki/Santiago_Bernab%C3%A9u",
+    "summary_en": "Played a pivotal role in establishing the European Cup and shaping modern European club football.",
+    "summary_tr": "Avrupa Şampiyon Kulüpler Kupası'nın kuruluşunda ve modern Avrupa kulüp futbolunun şekillenmesinde belirleyici rol oynadı."
   },
   "arda_latest_verified": {
     "stats_updated_at": "2026-12-21",
