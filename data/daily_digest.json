@@ -1,20 +1,20 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-24T16:52:03Z",
-  "utc_date": "2026-12-24",
-  "utc_day_of_year": 358,
+  "generated_at": "2026-12-25T16:52:00Z",
+  "utc_date": "2026-12-25",
+  "utc_day_of_year": 359,
   "source_policy": "Derived solely from verified repository archives (data/football_heritage_archive.json and data/stats.json). No fabricated live stats.",
   "football_legend_of_the_day": {
-    "id": "santiago-bernabeu",
-    "name": "Santiago Bernabéu",
-    "collection": "unsung-contributors",
-    "collection_en": "Contributors Who Deserve Recognition",
-    "collection_tr": "Hatırlanmayı Hak Eden İsimler",
-    "period": "1911–1978",
-    "role": "Player · Coach · President",
-    "source_url": "https://en.wikipedia.org/wiki/Santiago_Bernab%C3%A9u",
-    "summary_en": "Played a pivotal role in establishing the European Cup and shaping modern European club football.",
-    "summary_tr": "Avrupa Şampiyon Kulüpler Kupası'nın kuruluşunda ve modern Avrupa kulüp futbolunun şekillenmesinde belirleyici rol oynadı."
+    "id": "just-fontaine",
+    "name": "Just Fontaine",
+    "collection": "european-pioneers",
+    "collection_en": "European Football Pioneers",
+    "collection_tr": "Avrupa Futbolunun Öncüleri",
+    "period": "1950–1962",
+    "role": "Striker · World Cup Record Holder",
+    "source_url": "https://en.wikipedia.org/wiki/Just_Fontaine",
+    "summary_en": "Scored a record 13 goals in a single FIFA World Cup tournament (1958) before injury cut his playing career short.",
+    "summary_tr": "Tek bir Dünya Kupası'nda (1958) attığı 13 golle kırılması güç bir rekora imza atan Fransız golcü."
   },
   "arda_latest_verified": {
     "stats_updated_at": "2026-12-21",
