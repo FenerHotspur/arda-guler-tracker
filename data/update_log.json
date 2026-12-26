@@ -1,5 +1,13 @@
 [
   {
+    "timestamp": "2026-12-26T15:00:40Z",
+    "result": "healthy",
+    "matches_checked": 25,
+    "new_matches_discovered": 0,
+    "records_updated": 0,
+    "api_errors": 0
+  },
+  {
     "timestamp": "2026-12-25T15:52:28Z",
     "result": "healthy",
     "matches_checked": 25,
