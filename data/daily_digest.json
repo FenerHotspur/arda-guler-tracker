@@ -1,20 +1,20 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-25T16:52:00Z",
-  "utc_date": "2026-12-25",
-  "utc_day_of_year": 359,
+  "generated_at": "2026-12-26T15:54:05Z",
+  "utc_date": "2026-12-26",
+  "utc_day_of_year": 360,
   "source_policy": "Derived solely from verified repository archives (data/football_heritage_archive.json and data/stats.json). No fabricated live stats.",
   "football_legend_of_the_day": {
-    "id": "just-fontaine",
-    "name": "Just Fontaine",
-    "collection": "european-pioneers",
-    "collection_en": "European Football Pioneers",
-    "collection_tr": "Avrupa Futbolunun Öncüleri",
-    "period": "1950–1962",
-    "role": "Striker · World Cup Record Holder",
-    "source_url": "https://en.wikipedia.org/wiki/Just_Fontaine",
-    "summary_en": "Scored a record 13 goals in a single FIFA World Cup tournament (1958) before injury cut his playing career short.",
-    "summary_tr": "Tek bir Dünya Kupası'nda (1958) attığı 13 golle kırılması güç bir rekora imza atan Fransız golcü."
+    "id": "lefter-kucukandonyadis",
+    "name": "Lefter Küçükandonyadis",
+    "collection": "turkish-legends",
+    "collection_en": "Underrated Turkish Footballers",
+    "collection_tr": "Değeri Az Bilinen Türk Futbolcular",
+    "period": "1943–1965",
+    "role": "Forward · Turkish Legend",
+    "source_url": "https://en.wikipedia.org/wiki/Lefter_K%C3%BC%C3%A7%C3%BCkandonyadis",
+    "summary_en": "Known as 'Ordinaryüs', Lefter became one of the most celebrated figures in Turkish football history with Fenerbahçe and the Türkiye national team, also playing abroad in Italy and France.",
+    "summary_tr": "'Ordinaryüs' lakaplı Lefter, Fenerbahçe ve A Milli Takım tarihinin en büyük simgelerinden biri oldu; İtalya ve Fransa'da da forma giyerek Türk futbolunu temsil etti."
   },
   "arda_latest_verified": {
     "stats_updated_at": "2026-12-21",
