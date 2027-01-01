@@ -1,20 +1,20 @@
 {
   "schema_version": "1.0",
-  "generated_at": "2026-12-31T17:30:30Z",
-  "utc_date": "2026-12-31",
-  "utc_day_of_year": 365,
+  "generated_at": "2027-01-01T17:43:36Z",
+  "utc_date": "2027-01-01",
+  "utc_day_of_year": 1,
   "source_policy": "Derived solely from verified repository archives (data/football_heritage_archive.json and data/stats.json). No fabricated live stats.",
   "football_legend_of_the_day": {
-    "id": "england-hungary-1953",
-    "name": "England 3–6 Hungary (1953)",
-    "collection": "historic-matches",
-    "collection_en": "Important Historical Matches",
-    "collection_tr": "Tarihi Maçlar",
-    "period": "1953",
-    "role": "Historic Match · Wembley",
-    "source_url": "https://en.wikipedia.org/wiki/Match_of_the_Century_(1953_football_match)",
-    "summary_en": "Dubbed the 'Match of the Century', Hungary's victory at Wembley reshaped European tactical thinking around movement, pressing, and fluid positions.",
-    "summary_tr": "'Yüzyılın Maçı' olarak anılan Wembley zaferi, Avrupa futbolunun taktik anlayışını hareketlilik ve pozisyonel akışkanlık yönünde değiştirdi."
+    "id": "metin-oktay",
+    "name": "Metin Oktay",
+    "collection": "turkish-legends",
+    "collection_en": "Underrated Turkish Footballers",
+    "collection_tr": "Değeri Az Bilinen Türk Futbolcular",
+    "period": "1952–1969",
+    "role": "Striker · 'Taçsız Kral'",
+    "source_url": "https://en.wikipedia.org/wiki/Metin_Oktay",
+    "summary_en": "Iconic Turkish forward celebrated for his finishing, sportsmanship, and enduring cultural impact on Turkish football.",
+    "summary_tr": "Bitiriciliği, centilmenliği ve Türk futbol kültüründeki kalıcı etkisiyle 'Taçsız Kral' olarak anılan efsane golcü."
   },
   "arda_latest_verified": {
     "stats_updated_at": "2026-12-21",
