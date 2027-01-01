@@ -1,5 +1,13 @@
 [
   {
+    "timestamp": "2027-01-01T16:50:32Z",
+    "result": "healthy",
+    "matches_checked": 25,
+    "new_matches_discovered": 0,
+    "records_updated": 0,
+    "api_errors": 0
+  },
+  {
     "timestamp": "2026-12-31T16:35:59Z",
     "result": "healthy",
     "matches_checked": 25,
@@ -225,14 +233,6 @@
   },
   {
     "timestamp": "2026-12-21T13:19:37Z",
-    "result": "healthy",
-    "matches_checked": 25,
-    "new_matches_discovered": 0,
-    "records_updated": 0,
-    "api_errors": 0
-  },
-  {
-    "timestamp": "2026-12-21T13:14:45Z",
     "result": "healthy",
     "matches_checked": 25,
     "new_matches_discovered": 0,
